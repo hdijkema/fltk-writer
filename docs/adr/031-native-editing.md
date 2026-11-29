@@ -47,3 +47,15 @@ positions and selected text, including NBSP, combining marks and ZWJ emoji.
 This deliberately qualifies basic lexical movement only. Full dictionary/UAX29
 segmentation and visual-bidi navigation remain separate work; the initial open
 navigation qualification above must not be read as absence of this basic command.
+
+## Word deletion uses conservative structural boundaries
+
+Reuse the same Unicode token classifier and existing replace transaction. Movement
+can skip blank paragraphs; deletion inside a paragraph is clamped to its edge.
+Only a subsequent edge command joins one adjacent paragraph. This avoids silently
+removing several blank paragraphs or words from another paragraph. A selected range
+is deleted exactly, with direction retained for undo. Do not register an expanded
+selection before mutation: keep the original live range for exact caret restoration.
+Boundary no-ops publish no revision/history but close typing/composition. Native
+read-only deletion keys are consumed without mutation; normal typing/deletion still
+uses FLTK compose before shortcuts to preserve AltGr. No new dependency or format.

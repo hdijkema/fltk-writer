@@ -63,6 +63,13 @@ preferred vertical x/click hint, reveals when current geometry arrives and damag
 only overlays. Word classification/profile limits belong to the core contract;
 this is not physical visual-bidi or dictionary navigation.
 
+Ctrl+Backspace/Delete routes to TextEditor::erase_word(-1/+1); plain keys retain
+whole-grapheme deletion. The adapter resets FLTK composition and preferred vertical
+x, then uses moved for local overlay damage and later caret reveal. Read-only
+views consume deletion keys without mutating/bubbling them to an outer shortcut.
+The command requires no current layout and follows the core's conservative
+paragraph deletion policy, which differs from navigation over empty paragraphs.
+
 Typelior's native repaint scenario also compares partial paint to a forced complete
 paint after wrapping, deletion/history, glyph/page-size changes and selection. It
 checks real window clips, retained pending pixels, offscreen/idle no-ops and local

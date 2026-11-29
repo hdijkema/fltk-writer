@@ -661,8 +661,16 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
                 if (key == 'y' || shift) data.session->document()->redo(); else data.session->document()->undo();
                 data.moved(); return 1;
             }
-            if (data.editable && key == FL_BackSpace) { data.editor.erase_backward(); data.moved(); return 1; }
-            if (data.editable && key == FL_Delete) { data.editor.erase_forward(); data.moved(); return 1; }
+            if (key == FL_BackSpace || key == FL_Delete) {
+                Fl::compose_reset();
+                if (data.editable) {
+                    if (control) data.editor.erase_word(key == FL_BackSpace ? -1 : 1);
+                    else if (key == FL_BackSpace) data.editor.erase_backward();
+                    else data.editor.erase_forward();
+                    data.goal_x.reset(); data.moved();
+                }
+                return 1;
+            }
             if (data.editable && (key == FL_Enter || key == FL_KP_Enter)) {
                 if (shift) data.editor.soft_break(); else data.editor.insert("\n");
                 data.moved(); return 1;

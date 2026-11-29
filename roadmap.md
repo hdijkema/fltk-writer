@@ -27,6 +27,14 @@ turjan-docengine repository owns the engine, fltk-writer owns native widgets, an
 Typelior owns application workflows/storage and integration/reference experiments.
 Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
 
+Next larger functional slice after the current editing round: initial editable
+tables and inline images, using the existing canonical structure foundation.
+This starts the first part of 6.1 alongside remaining 4.1/4.2 work; completing every
+keyboard/platform or advanced typography task is not a prerequisite. Current
+structure support does not yet provide cell layout/editing or image pixels/paste.
+Floating images, text wrapping, merged/splitting table rows and advanced styles
+follow the initial slice. These are planned priorities, not delivered features.
+
 | Phase | Status | Delivered or next result |
 | --- | --- | --- |
 | 1. Component foundation | Complete | Atomic UTF-8 document, snapshots/history, diagnostic shared views and installed packages |
@@ -192,6 +200,9 @@ Word/rich-object compatibility remain later work.
 - [x] Add logical Ctrl+Left/Right word movement and Ctrl+Shift selection using the
   pinned Unicode categories, with grapheme safety, paragraph skipping/table barriers
   and native/headless tests. No dictionary/UAX29 or visual-bidi claim is made.
+- [x] Add Ctrl+Backspace/Delete with exact selection deletion, paragraph-clamped
+  word spans, one-separator edge joins, atomic undo/redo/reference restoration and
+  no-op table/document barriers; qualify headless/native command paths.
 - [x] Add coherent checkpoint/frontier import and host-owned versioned SQLite
   recovery: background coalescing, durable publication, recent history, corruption
   fallback and stale-process protection. Normal app startup restores its local document.
@@ -242,6 +253,18 @@ Word/rich-object compatibility remain later work.
 ## 6. Rich objects, advanced structure and review
 
 ### 6.1 Tables, images and secondary stories
+
+The first table/inline-image slice is the next larger functional priority, allowed
+to overlap remaining 4.1/4.2 and advanced typography work. Initial acceptance:
+
+- [ ] Edit text in cell stories and navigate/select within cells while preserving
+  story ownership, stable IDs, range transforms and shared history.
+- [ ] Lay out and paint basic rectangular tables with cell text, widths, row
+  heights and borders from one canonical result; verify screen/PDF geometry.
+- [ ] Own/persist image resources and lay out inline images at authored dimensions
+  before enabling image paste; retain existing checkpoint read compatibility.
+- [ ] Verify insert/edit/undo and recovery of synthetic tables/images through the
+  actual app. Rich splitting/merged cells/floating wrap remain later extensions.
 
 - [ ] Add image clipboard negotiation/insertion with owned image resources,
   history/recovery and native-paste tests once image layout is available.
@@ -332,6 +355,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Typing flicker and excessive repaint fixed | [ADR-034](docs/adr/034-incremental-repaint.md); retained pending pages, dirty glyph regions/tiles and local caret damage; native partial/full pixel comparison |
 | 2026-11-29 | Themed filled selection and selected-paragraph alignment | Actual light/dark/pale selection pixel checks; left/center/right/justify across selected paragraphs, boundary/reversal/atomic undo and centered layout verified in source/installed app smoke |
 | 2026-11-29 | Neutral light/dark scrollbars and logical word navigation | Native theme captures inspected; Ctrl word movement/selection qualified with installed headless 3/3, native 4/4 and source/installed Typelior 9/9 each; dictionary/visual navigation remains open |
+| 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership
 

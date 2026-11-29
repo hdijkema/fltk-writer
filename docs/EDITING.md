@@ -25,6 +25,14 @@ paragraph style. Clipboard text preserves whitespace and normalizes CRLF/CR to
 paragraph boundaries; plain text cannot preserve the soft/hard-break distinction.
 Rich clipboard formats are not implemented.
 
+Ctrl+Backspace/Delete deletes one logical word/punctuation span using the existing
+Unicode token policy, or exactly the current selection. Within a paragraph it
+stops at that paragraph's start/end; at an edge it joins exactly one adjacent
+paragraph without deleting its words. It never skips several empty paragraphs as
+word navigation can. Table/document boundaries are no-ops, with no new revision or
+undo entry. Each deletion is one undoable transaction with exact caret/selection,
+paragraph identity/style and reference restoration. No-op still closes typing.
+
 `Document::new_edit_group` allocates a transient document-local token.
 `edit_grouped` merges consecutive history entries for that token while publishing
 every individual revision normally. Another command/view, undo or redo closes the

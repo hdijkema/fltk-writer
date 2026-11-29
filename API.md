@@ -283,6 +283,9 @@ provides caret painting/reveal plus read-only mode. See [EDITING.md](docs/EDITIN
 for exact support and the outstanding platform/input qualification.
 Ctrl+Left/Right uses the engine's basic logical word navigation, with Shift
 extending the view's selection. These commands do not require current page geometry.
+Ctrl+Backspace/Delete deletes a word span, clamped to the current paragraph, or
+joins one separator at its edge. Selection deletion takes precedence. The core
+erase_word command provides atomic undo and no-op table/document boundaries.
 
 Document::checkpoint returns a coherent immutable state plus allocator frontier.
 Document(checkpoint) validates/deep-copies that state into a fresh owner/history.
