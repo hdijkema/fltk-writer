@@ -127,3 +127,12 @@ remove the current table atomically; undo restores cell text and existing live
 selections. Nested interactive insertion and whole-table text selection remain open.
 Typelior supplies the Insert/Table dialog (1..16 rows/columns) and Table/Delete
 table menu. The engine command permits 1..64; layout has additional page-fit limits.
+
+## Insert rows/columns (2026-11-30)
+
+Cell-context commands insert rows above/below and columns left/right, preserving
+all existing text/IDs. The editor enters the corresponding new cell, inherits
+neighbor paragraph formatting and retains exact selection metadata for undo.
+Typelior exposes these through Table tools and the Table menu; the view wrappers
+enforce read-only state. Dimension/index limits reject without publication.
+Row/column deletion, merges, custom widths and nested editing/layout remain open.

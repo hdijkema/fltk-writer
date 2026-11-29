@@ -302,3 +302,9 @@ row-major inside cells; Ctrl+A selects the current cell text. Cross-cell text
 selection is not yet supported. Engine LayoutPage::cells supplies the rectangles
 used for text hit-testing, clipping and grid paint. Changed grids join existing
 glyph/overlay tile damage. [Exact profile](../../turjan-docengine/docs/LAYOUT.md).
+
+The paged view also exposes insert_table_row(after) and
+insert_table_column(after). They require an editable cell context, delegate canonical
+validation/history, enter/reveal the corresponding new cell and notify the host.
+false inserts above/left; true below/right. Cross-window undo preserves original
+caret identity. Existing equal-column layout recomputes widths after column growth.

@@ -92,3 +92,12 @@ inputs and invalidates changed old/new grid rectangles including half border wid
 Unchanged grid tiles are retained. Native tests compare partial versus forced full
 paint after table insertion, row growth, selection, removal and undo. This remains
 incremental repaint over full coalesced background layout.
+
+## Row/column command wrappers
+
+insert_table_row(after)/insert_table_column(after) enforce editable(), delegate to
+the headless editor, clear preferred horizontal navigation and use the ordinary
+moved/reveal/callback path. They do not maintain another table or style model.
+Native tests qualify cross-window undo and rejection by a read-only view. Repaint
+compares partial/full output after row insertion and column-width recomputation,
+then undo; canonical grid damage remains the only paint authority.

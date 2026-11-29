@@ -492,6 +492,16 @@ void Fl_Paged_Writer_View::remove_table() {
     data_->editor.remove_table(); data_->goal_x.reset(); data_->moved();
 }
 
+// Same owner-thread/read-only/notification contract as whole-table insertion.
+void Fl_Paged_Writer_View::insert_table_row(bool after) {
+    if (!data_->editable) throw std::logic_error("View is read-only");
+    data_->editor.insert_table_row(after); data_->goal_x.reset(); data_->moved();
+}
+void Fl_Paged_Writer_View::insert_table_column(bool after) {
+    if (!data_->editable) throw std::logic_error("View is read-only");
+    data_->editor.insert_table_column(after); data_->goal_x.reset(); data_->moved();
+}
+
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
 // is available to isolated tests; normal application commands use clipboard 1.
 void Fl_Paged_Writer_View::copy_selection(int clipboard) {

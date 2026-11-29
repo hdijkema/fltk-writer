@@ -15,7 +15,7 @@ attempt to finish all those features before basic editing works.
 
 ## Progress at a glance
 
-Last updated: **2026-11-29**. Current position: phases 1 and 2 are complete within
+Last updated: **2026-11-30**. Current position: phases 1 and 2 are complete within
 their stated scope; **3.1 is complete for the initial basic body-text profile**. Canonical topology,
 shaping, paragraph bidi/fallback, line/page flow and geometry queries are implemented.
 **3.2 is complete for the initial native body-text viewport. 4.1 is in progress:**
@@ -359,6 +359,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | First editable rectangular tables delivered | [ADR-035](docs/adr/035-editable-tables.md); headless 5/5, layout/PDF 7/7, native 4/4, source/installed app 11/11 each; v1 recovery unchanged. Inline images and rich tables remain open |
 | 2026-11-29 | Image resource foundation delivered | [ADR-036](docs/adr/036-owned-image-resources.md); owned RGBA8, shared immutable snapshots/history, deep import and conditional v2 recovery. Inline layout, paint and native input remain open |
 | 2026-11-29 | Reusable native ribbon introduced | fltk-ribbon source/installed 1/1 each; Typelior source/installed 12/12 each; Home/Insert/View/Table tools, context, collapse/focus, light/dark and narrow overflow verified |
+| 2026-11-30 | Table row/column insertion | [ADR-037](docs/adr/037-table-row-column-insertion.md); four ribbon/menu commands, stable existing IDs, exact undo and grown-table recovery; model 6/6, layout/PDF 7/7, native 4/4, app source/installed 12/12 each |
 | 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership
@@ -396,3 +397,17 @@ still explicitly rejects them. Word-style nested tables remain a required featur
 not an intentional permanent limitation of the first rectangular-table profile.
 See [component API](../fltk-ribbon/API.md) and
 [application evidence](../typelior/docs/PHASE4-PROGRESS.md).
+
+## Table operations delivered (2026-11-30)
+
+- [x] Insert rows above/below and columns left/right through canonical commands,
+  native Table tools/menu, stable existing IDs and atomic caret/selection undo.
+- [x] Qualify late-caret maps, read-only/cross-window commands, canonical width
+  recomputation, partial/full grid paint, ribbon callbacks and grown-table recovery.
+- [ ] Delete rows/columns with complete nested ownership/history restoration.
+- [ ] Nested interactive table insertion and recursive cell layout/hit-testing.
+- [ ] Custom column widths, merged cells, repeated headers and split-row pagination.
+
+The first primitive/editor insert operations cap resulting dimensions at 64 each;
+actual layout still enforces available page width and whole-row height. Existing
+format fields/SQLite compatibility remain unchanged. [ADR-037](docs/adr/037-table-row-column-insertion.md).

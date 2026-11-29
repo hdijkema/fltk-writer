@@ -39,3 +39,12 @@ insert_table(rows, columns) and remove_table() delegate to the canonical TextEdi
 require an editable view and propagate invalid-context errors. They update local
 selection/reveal and notify the ordinary host callback. UI dimensions/dialog policy
 belong to Typelior. No table model or storage is owned by the widget.
+
+## Row/column command wrappers
+
+insert_table_row(after)/insert_table_column(after) enforce editable(), delegate to
+the headless editor, clear preferred horizontal navigation and use the ordinary
+moved/reveal/callback path. They do not maintain another table or style model.
+Native tests qualify cross-window undo and rejection by a read-only view. Repaint
+compares partial/full output after row insertion and column-width recomputation,
+then undo; canonical grid damage remains the only paint authority.
