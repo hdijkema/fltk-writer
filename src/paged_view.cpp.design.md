@@ -56,6 +56,13 @@ candidate/cancellation, external clipboard, full visual-bidi/word movement and
 other platforms remain unqualified. Native/headless Typelior scenarios test the
 implemented paths and screen/PDF geometry independently.
 
+Ctrl+Left/Right now routes to TextEditor::move_word, with Shift extending the
+tracked selection. Ordinary arrows retain grapheme movement. These logical commands
+require no current page geometry and work during pending layout; moved resets the
+preferred vertical x/click hint, reveals when current geometry arrives and damages
+only overlays. Word classification/profile limits belong to the core contract;
+this is not physical visual-bidi or dictionary navigation.
+
 Typelior's native repaint scenario also compares partial paint to a forced complete
 paint after wrapping, deletion/history, glyph/page-size changes and selection. It
 checks real window clips, retained pending pixels, offscreen/idle no-ops and local

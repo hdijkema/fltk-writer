@@ -40,6 +40,12 @@ with contrasting glyphs. Mouse dragging selects; Shift extends from the anchor. 
 logical graphemes, Home/End use line boundaries, Ctrl+Home/End use document ends,
 and Up/Down keep a preferred physical x across lines/pages. Shift extends these
 movements. PageUp/PageDown and scrollbars navigate the viewport.
+Ctrl+Left/Right moves by basic logical word/punctuation tokens; Ctrl+Shift extends
+the selection. Complete graphemes, internal apostrophes, Unicode spaces and paragraph
+boundaries are handled without a current layout. Empty paragraphs are skipped and
+tables are barriers. Existing nonextended selections first collapse toward motion.
+Classification uses pinned Unicode letter/mark/number/connector categories, not
+dictionary or complete UAX29 segmentation; unspaced CJK/Thai runs are not segmented.
 
 Caret/hit geometry comes only from the current LayoutResult. Vertical/line
 navigation waits for a current result in the sense that a key received while it
@@ -47,7 +53,7 @@ is unavailable currently has no effect; queued vertical navigation is still open
 Logical typing/deletion/horizontal movement remain available during background
 layout. The preceding complete page stays visible while recomputation is pending;
 the pending message appears only before the first layout. Input latency,
-word navigation, visual bidi navigation, drag autoscroll and rich character-run
+dictionary word navigation, visual bidi navigation, drag autoscroll and rich character-run
 formatting are not yet qualified/implemented.
 
 Typelior's alignment commands now act on all touched body paragraphs atomically,

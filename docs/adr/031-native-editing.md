@@ -32,3 +32,18 @@ profile. Actual OS candidate UI/dead-key delivery, CJK fallback coverage, full
 marked-text cancellation, external system clipboard, visual bidi/word navigation
 and queued vertical motion during pending layout remain open. Do not mark step
 4.1 fully qualified from synthetic event payloads alone. See EDITING.md.
+
+## Basic logical word navigation
+
+Reuse the core's existing utf8proc Unicode categories and grapheme boundaries for
+a compact paragraph-aware token movement policy. Ctrl+Left/Right and Shift extension
+call the headless command without depending on current layout, platform locale or
+a second text buffer. Internal apostrophes join letter/number/mark/connector runs;
+spaces and empty paragraphs are skipped, while tables remain hard barriers.
+Existing selections collapse toward motion unless extending. Document/history and
+other views' selections stay unchanged. Native/headless tests exercise actual byte
+positions and selected text, including NBSP, combining marks and ZWJ emoji.
+
+This deliberately qualifies basic lexical movement only. Full dictionary/UAX29
+segmentation and visual-bidi navigation remain separate work; the initial open
+navigation qualification above must not be read as absence of this basic command.

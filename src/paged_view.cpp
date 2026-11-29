@@ -366,7 +366,8 @@ void Fl_Paged_Writer_View::Data::moved() {
 void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
     Fl::compose_reset(); editor.break_group();
     if (key == FL_Left || key == FL_Right) {
-        editor.move_horizontal(key == FL_Left ? -1 : 1, extend);
+        if (control) editor.move_word(key == FL_Left ? -1 : 1, extend);
+        else editor.move_horizontal(key == FL_Left ? -1 : 1, extend);
         goal_x.reset(); moved(); return;
     }
     auto range = editor.selection();

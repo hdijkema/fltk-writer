@@ -189,6 +189,9 @@ Word/rich-object compatibility remain later work.
   Copy host-translated labels/menu items at runtime; gettext can supply the callback.
 - [x] Render filled, theme-dependent selections with contrasting glyphs; align all
   selected body paragraphs (left/center/right/justify) in one undoable operation.
+- [x] Add logical Ctrl+Left/Right word movement and Ctrl+Shift selection using the
+  pinned Unicode categories, with grapheme safety, paragraph skipping/table barriers
+  and native/headless tests. No dictionary/UAX29 or visual-bidi claim is made.
 - [x] Add coherent checkpoint/frontier import and host-owned versioned SQLite
   recovery: background coalescing, durable publication, recent history, corruption
   fallback and stale-process protection. Normal app startup restores its local document.
@@ -197,7 +200,7 @@ Word/rich-object compatibility remain later work.
 - [ ] Qualify real Windows IME/dead-key/candidate UI, cancellation/CJK font coverage
   and external system clipboard. Current tests cover the FLTK event adapter and
   in-process clipboard only; other platforms remain unqualified.
-- [ ] Refine word/visual-bidi navigation, pending-layout vertical keys and drag
+- [ ] Refine dictionary/visual-bidi navigation, pending-layout vertical keys and drag
   autoscroll. Bundle/select actual translation catalogs and qualify the full input flow.
 - Acceptance is **partly achieved** for [the initial editing profile](docs/EDITING.md).
   Automated basic editing and recovery are implemented; the open qualification
@@ -328,6 +331,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Independent Turjan++ engine extracted | [ADR-033](docs/adr/033-independent-engine.md); minimal/full/isolated engine builds, independent widgets and source/installed app 9/9; byte-identical pre-extraction checkpoint |
 | 2026-11-29 | Typing flicker and excessive repaint fixed | [ADR-034](docs/adr/034-incremental-repaint.md); retained pending pages, dirty glyph regions/tiles and local caret damage; native partial/full pixel comparison |
 | 2026-11-29 | Themed filled selection and selected-paragraph alignment | Actual light/dark/pale selection pixel checks; left/center/right/justify across selected paragraphs, boundary/reversal/atomic undo and centered layout verified in source/installed app smoke |
+| 2026-11-29 | Neutral light/dark scrollbars and logical word navigation | Native theme captures inspected; Ctrl word movement/selection qualified with installed headless 3/3, native 4/4 and source/installed Typelior 9/9 each; dictionary/visual navigation remains open |
 
 ## Application test ownership
 
