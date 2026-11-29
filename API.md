@@ -241,7 +241,7 @@ convert twips to its output units, subtract font offset_y, and never reshape/ref
 
 The [exact basic profile](docs/LAYOUT.md) includes natural lines/pages, tabs/soft
 breaks, spacing/indents/alignment, bidi/fallback and basic rectangular tables.
-It rejects anchored objects, nested tables, oversized rows, inline
+It rejects anchored objects, oversized rows, inline
 fields and RTL/justified tabs explicitly. Word fidelity, arbitrary script/font
 qualification and incremental layout are not implied. The separately documented
 native page widget below consumes this exact initial profile.
@@ -308,3 +308,9 @@ insert_table_column(after). They require an editable cell context, delegate cano
 validation/history, enter/reveal the corresponding new cell and notify the host.
 false inserts above/left; true below/right. Cross-window undo preserves original
 caret identity. Existing equal-column layout recomputes widths after column growth.
+
+Nested insert_table is supported at a collapsed cell caret. The engine measures
+inner rows inside parent content width and returns all canonical cell rectangles.
+The existing viewport, grid damage and renderer paths handle them; hits resolve to
+the deepest containing story. Inner row/column/delete commands use that cell's
+owner, and Tab exits into the parent cell. See the engine's 16-level/whole-row limits.

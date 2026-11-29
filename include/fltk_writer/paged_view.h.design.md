@@ -48,3 +48,9 @@ moved/reveal/callback path. They do not maintain another table or style model.
 Native tests qualify cross-window undo and rejection by a read-only view. Repaint
 compares partial/full output after row insertion and column-width recomputation,
 then undo; canonical grid damage remains the only paint authority.
+
+## Nested insertion
+
+insert_table accepts a collapsed body/cell caret and delegates nested authoring to
+the engine, preserving editable()/reveal/callback behavior. Native hit testing uses
+the deepest canonical cell; no separate nested grid is owned by the widget.

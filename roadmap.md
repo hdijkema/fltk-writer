@@ -360,6 +360,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Image resource foundation delivered | [ADR-036](docs/adr/036-owned-image-resources.md); owned RGBA8, shared immutable snapshots/history, deep import and conditional v2 recovery. Inline layout, paint and native input remain open |
 | 2026-11-29 | Reusable native ribbon introduced | fltk-ribbon source/installed 1/1 each; Typelior source/installed 12/12 each; Home/Insert/View/Table tools, context, collapse/focus, light/dark and narrow overflow verified |
 | 2026-11-30 | Table row/column insertion | [ADR-037](docs/adr/037-table-row-column-insertion.md); four ribbon/menu commands, stable existing IDs, exact undo and grown-table recovery; model 6/6, layout/PDF 7/7, native 4/4, app source/installed 12/12 each |
+| 2026-11-30 | Nested tables delivered | [ADR-038](docs/adr/038-nested-cell-tables.md); inner-owner commands, parent caret/Tab exits, recursive whole-row layout, deepest hits and independent nested PDF proof; model 6/6, layout 7/7, native 4/4, app source/installed 12/12 each |
 | 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership
@@ -392,9 +393,9 @@ The initial 3.1 body-text profile and 3.2 native painting/scroll/zoom are delive
 - [ ] Add key-tip overlays, full accessibility qualification, style/font galleries
   and the additional controls as their actual engine commands become available.
 
-Canonical topology already represents nested tables; interactive insertion/layout
-still explicitly rejects them. Word-style nested tables remain a required feature,
-not an intentional permanent limitation of the first rectangular-table profile.
+Nested table insertion/layout is now implemented within the documented 16-level,
+whole-outer-row profile. It reuses existing canonical topology; richer table behavior
+and Word fidelity qualification remain open.
 See [component API](../fltk-ribbon/API.md) and
 [application evidence](../typelior/docs/PHASE4-PROGRESS.md).
 
@@ -405,9 +406,23 @@ See [component API](../fltk-ribbon/API.md) and
 - [x] Qualify late-caret maps, read-only/cross-window commands, canonical width
   recomputation, partial/full grid paint, ribbon callbacks and grown-table recovery.
 - [ ] Delete rows/columns with complete nested ownership/history restoration.
-- [ ] Nested interactive table insertion and recursive cell layout/hit-testing.
+- [x] Nested interactive table insertion and recursive cell layout/hit-testing,
++  bounded to 16 levels with whole outer-row pagination and independent output proof.
 - [ ] Custom column widths, merged cells, repeated headers and split-row pagination.
 
 The first primitive/editor insert operations cap resulting dimensions at 64 each;
 actual layout still enforces available page width and whole-row height. Existing
 format fields/SQLite compatibility remain unchanged. [ADR-037](docs/adr/037-table-row-column-insertion.md).
+
+## Nested table delivery (2026-11-30)
+
+- [x] Insert tables inside cells with parent-caret undo, inner-owner commands and
+  first/last-cell Tab exits into the parent story.
+- [x] Recursively measure nested content width/height, grow and paginate whole outer
+  rows, and resolve hits to the deepest canonical cell (maximum 16 table levels).
+- [x] Verify actual nested app editing/history, partial/full native paint, isolated
+  recovery and independent nested PDF/raster text/cell geometry.
+- [ ] Split oversized outer rows, support merged/custom-width cells and rich
+  selections across nested tables; qualify Word compatibility on a declared corpus.
+
+No new persisted fields or dependencies. [ADR-038](docs/adr/038-nested-cell-tables.md).

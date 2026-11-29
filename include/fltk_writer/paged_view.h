@@ -47,7 +47,7 @@ public:
     void editable(bool enabled);
     TextEditor& editor() noexcept; // Owner-thread commands; refresh redraws published edits.
     void insert_text(std::string_view text); // Same command boundary as native input/paste.
-    ObjectId insert_table(std::size_t rows, std::size_t columns); // Body caret; atomic split/insertion and first-cell reveal.
+    ObjectId insert_table(std::size_t rows, std::size_t columns); // Body/cell caret; atomic split/insertion and first-cell reveal.
     void remove_table(); // Current cell's table; read-only rejects; shared undo restores it.
     void insert_table_row(bool after); // Cell context; enter new row, reveal and notify.
     void insert_table_column(bool after); // Cell context; enter new column, reveal and notify.

@@ -124,7 +124,7 @@ Shift+Tab visit cells row-major and exit to adjacent body paragraphs at outer ed
 they do not add rows. Select-all and plain copy/paste operate within the current
 cell. Shift dragging/navigation cannot extend through another story. The host may
 remove the current table atomically; undo restores cell text and existing live
-selections. Nested interactive insertion and whole-table text selection remain open.
+selections. Nested insertion is supported; whole-table text selection remains open.
 Typelior supplies the Insert/Table dialog (1..16 rows/columns) and Table/Delete
 table menu. The engine command permits 1..64; layout has additional page-fit limits.
 
@@ -135,4 +135,14 @@ all existing text/IDs. The editor enters the corresponding new cell, inherits
 neighbor paragraph formatting and retains exact selection metadata for undo.
 Typelior exposes these through Table tools and the Table menu; the view wrappers
 enforce read-only state. Dimension/index limits reject without publication.
-Row/column deletion, merges, custom widths and nested editing/layout remain open.
+Row/column deletion, merges, custom widths and split rows remain open.
+
+## Nested tables (2026-11-30)
+
+Insert/Table now accepts a collapsed cell caret and inserts an inner table between
+the split parent paragraphs. Inner text/row/column/delete actions target the nearest
+owner. Tab from inner edges exits to the parent prefix/suffix. Clicks choose the
+deepest canonical cell; shared-window undo retains exact parent/inner caret values.
+Depth is limited to 16 table levels. Entire outer rows stay together and reject if
+too tall; table-wide/cross-story text selection, merges, custom widths and row splits
+remain open. There is no format migration: existing canonical topology is reused.
