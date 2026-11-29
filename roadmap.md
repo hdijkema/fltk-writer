@@ -187,6 +187,8 @@ Word/rich-object compatibility remain later work.
   undo/redo/cut/copy/paste, whole-paragraph bold/italic/size/alignment, zoom and status.
 - [x] Reuse fltk-css for Office light/dark chrome and preserve authored layout.
   Copy host-translated labels/menu items at runtime; gettext can supply the callback.
+- [x] Render filled, theme-dependent selections with contrasting glyphs; align all
+  selected body paragraphs (left/center/right/justify) in one undoable operation.
 - [x] Add coherent checkpoint/frontier import and host-owned versioned SQLite
   recovery: background coalescing, durable publication, recent history, corruption
   fallback and stale-process protection. Normal app startup restores its local document.
@@ -203,6 +205,8 @@ Word/rich-object compatibility remain later work.
 
 ### 4.2 Basic DOCX roundtrip and AI proposal proof
 
+- [ ] Add semantic hyperlinks: targets/ranges, editing and activation, undo and
+  DOCX relationship preservation; define host policy for automatic URL detection.
 - Read/write a declared initial DOCX profile: paragraphs, styles, breaks, tabs and
   page setup. Introduce loss/preservation reports before advanced objects arrive.
 - Connect one optional host-selected AI provider to snapshot-based proposals and
@@ -236,6 +240,8 @@ Word/rich-object compatibility remain later work.
 
 ### 6.1 Tables, images and secondary stories
 
+- [ ] Add image clipboard negotiation/insertion with owned image resources,
+  history/recovery and native-paste tests once image layout is available.
 - Complete tables/spans/repeating headers/page splits; inline/floating images,
   anchors, contours/wrap sides, z-order and editable text boxes.
 - Add lists, columns, headers/footers, notes, fields, bookmarks, cross-references,
@@ -321,6 +327,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Phase 4.1 initial editing/recovery and Typelior shell | [Editing contract](docs/EDITING.md), shared native windows and [SQLite recovery](../typelior/docs/RECOVERY.md); platform qualification remains open |
 | 2026-11-29 | Independent Turjan++ engine extracted | [ADR-033](docs/adr/033-independent-engine.md); minimal/full/isolated engine builds, independent widgets and source/installed app 9/9; byte-identical pre-extraction checkpoint |
 | 2026-11-29 | Typing flicker and excessive repaint fixed | [ADR-034](docs/adr/034-incremental-repaint.md); retained pending pages, dirty glyph regions/tiles and local caret damage; native partial/full pixel comparison |
+| 2026-11-29 | Themed filled selection and selected-paragraph alignment | Actual light/dark/pale selection pixel checks; left/center/right/justify across selected paragraphs, boundary/reversal/atomic undo and centered layout verified in source/installed app smoke |
 
 ## Application test ownership
 

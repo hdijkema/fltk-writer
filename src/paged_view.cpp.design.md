@@ -25,6 +25,15 @@ are removed while layout is pending. Caret reveal no longer repaints when scroll
 is unnecessary. All damage coordinates are absolute FLTK logical pixels, clipped
 to Canvas before propagation to the window.
 
+Selection fills the logical boxes with a themed background and contrasting glyphs,
+rather than rectangle outlines. update_palette resolves the view's inherited FLTK
+selection_color plus fl_contrast(FL_WHITE, background), including indexed RGB changes.
+Changed colors evict only selected tile variants and damage current selections.
+draw_tiles uses identical canonical positions with the renderer's temporary palette,
+clipped to selection rectangles. Selected and ordinary tile variants share one
+16 MiB LRU/cache accounting; changed glyph ink invalidates both. Theme colors do
+not enter Document, history, canonical layout, PDF or the normal paper raster.
+
 The shared forward/inverse transform uses zoom*96/1440 twips-to-logical-pixels,
 fixed page gaps and borders. Paper origins round within half a logical pixel.
 Only visible pages and 256-logical-pixel tiles are sampled at monitor density.

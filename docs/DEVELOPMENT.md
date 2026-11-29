@@ -51,6 +51,9 @@ stale geometry to interaction. Publication invalidates only changed outline boun
 and intersecting tiles; overlays use separate rectangular damage. The existing
 FLTK clip limits actual drawing. See [ADR-034](adr/034-incremental-repaint.md) and
 Typelior's native repaint test. Background layout is still complete, not incremental.
+Selection colors use the standard widget selection_color property and FLTK contrast.
+Both palette variants use Cairo glyph painting and share one bounded tile cache;
+the app's CSS determines its theme accents, with no engine style mutation.
 All tests use synthetic data/explicit paths; no normal user recovery, ZC4 database,
 key, Word process or native system clipboard is used by mandatory tests.
 

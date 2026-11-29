@@ -35,8 +35,8 @@ No background worker is allowed to write the Document.
 
 ## Caret and input boundary
 
-The native canvas shows a blinking insertion caret and transient selection
-outlines. Mouse dragging selects; Shift extends from the anchor. Left/Right move
+The native canvas shows a blinking insertion caret and filled themed selections
+with contrasting glyphs. Mouse dragging selects; Shift extends from the anchor. Left/Right move
 logical graphemes, Home/End use line boundaries, Ctrl+Home/End use document ends,
 and Up/Down keep a preferred physical x across lines/pages. Shift extends these
 movements. PageUp/PageDown and scrollbars navigate the viewport.
@@ -45,9 +45,17 @@ Caret/hit geometry comes only from the current LayoutResult. Vertical/line
 navigation waits for a current result in the sense that a key received while it
 is unavailable currently has no effect; queued vertical navigation is still open.
 Logical typing/deletion/horizontal movement remain available during background
-layout. Full recomputation can briefly display the pending message. Input latency,
+layout. The preceding complete page stays visible while recomputation is pending;
+the pending message appears only before the first layout. Input latency,
 word navigation, visual bidi navigation, drag autoscroll and rich character-run
 formatting are not yet qualified/implemented.
+
+Typelior's alignment commands now act on all touched body paragraphs atomically,
+with a caret targeting one paragraph and an endpoint at the following paragraph's
+start excluding it. Reversed selections work. Left, center, right and justified
+alignment have toolbar/menu entries; character-format buttons still operate on
+the active whole paragraph. Hyperlink recognition/activation and image clipboard
+insertion remain unimplemented, explicitly tracked in roadmap phases 4.2 and 6.1.
 
 FLTK `compose` supplies UTF-8 replacement bytes. The adapter calls it before
 shortcut interpretation to preserve AltGr text, and uses `fl_set_spot` for the

@@ -39,6 +39,14 @@ Track old/new overlay rectangles separately. Blinking/navigation/selection damag
 those rectangles, not paper caches. Unchanged scroll and idle refresh are no-ops.
 Painting samples tiles only when they intersect FLTK's actual paint clip.
 
+Selection presentation now fills logical selection boxes using the view's ordinary
+FLTK selection_color and contrasting text. Reuse Cairo's positioned-glyph painter
+with a temporary palette, instead of inverting pixels or duplicating text drawing.
+Normal/selected tile variants share the same LRU bound. Theme changes evict only
+selected variants. Typelior's CSS supplies light/dark accents; authored styles and
+normal/PDF colors remain independent. Native pixel checks include a pale custom
+accent that requires dark selected text.
+
 ## Verification and remaining work
 
 Typelior owns native repaint regression tests: pending exposure retains identical

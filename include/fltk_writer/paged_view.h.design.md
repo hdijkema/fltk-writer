@@ -27,4 +27,8 @@ only intersecting tiles and visible rectangles; caret/selection overlays have th
 own damage. Idle polling and unchanged scrolling do not redraw. dark_workspace
 affects surrounding chrome, never authored paper/font/page inputs. cached_bytes
 counts owned RGB tiles, excluding native/font caches and temporary new rasters.
+Inherited selection_color supplies the background; FLTK contrast resolves selected
+text (white on the supplied blue themes, dark on a pale custom accent). Themes can
+set ordinary FLTK selection colors without a new writer-specific styling API.
+Selected palette variants share the same RGB cache bound as ordinary paper.
 See VIEWPORT.md and EDITING.md for ownership, support and performance limits.

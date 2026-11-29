@@ -20,6 +20,7 @@ struct PixelRectangle {
 struct Overlay {
     PixelRectangle rectangle;
     bool caret;
+    std::size_t page;
     bool operator==(const Overlay&) const = default;
 };
 
@@ -56,6 +57,7 @@ struct Fl_Paged_Writer_View::Data {
         int x, y, width, height;
         RasterImage raster;
         std::unique_ptr<Fl_RGB_Image> image;
+        bool selected;
     };
     Fl_Paged_Writer_View& view;
     std::shared_ptr<LayoutSession> session;
@@ -75,6 +77,9 @@ struct Fl_Paged_Writer_View::Data {
     std::list<std::unique_ptr<Tile>> tiles; // Front is most recently used.
     std::size_t bytes = 0;
     std::vector<Overlay> overlays;
+    RasterPalette selection_palette;
+    std::array<unsigned char, 6> selection_colors{};
+    bool palette_ready = false;
     std::string failure;
     std::string layout_failure;
     std::string pending_label = "Laying out document...";
@@ -108,6 +113,8 @@ struct Fl_Paged_Writer_View::Data {
     void damage(PixelRectangle rectangle);
     void update_overlays();
     void replace_layout(std::shared_ptr<const LayoutResult> result);
+    void draw_tiles(std::size_t page, bool selected = false);
+    void update_palette();
 
 
     // Keep scroll positions in logical pixels; the raster device scale only affects
@@ -126,9 +133,9 @@ struct Fl_Paged_Writer_View::Data {
 
     // Page-aligned tiles survive scrolling and never allocate an entire zoomed page.
     // FLTK receives high-resolution image data with a separate logical drawing size.
-    Tile& tile(std::size_t page, int x, int y, int width, int height) {
+    Tile& tile(std::size_t page, int x, int y, int width, int height, bool selected) {
         auto found = std::find_if(tiles.begin(), tiles.end(), [&](const auto& t) {
-            return t->page == page && t->x == x && t->y == y && t->width == width && t->height == height;
+            return t->page == page && t->x == x && t->y == y && t->width == width && t->height == height && t->selected == selected;
         });
         if (found != tiles.end()) {
             tiles.splice(tiles.begin(), tiles, found);
@@ -136,8 +143,10 @@ struct Fl_Paged_Writer_View::Data {
         }
         auto value = std::make_unique<Tile>();
         value->page = page; value->x = x; value->y = y; value->width = width; value->height = height;
+        value->selected = selected;
+        const auto palette = selected ? selection_palette : RasterPalette{};
         value->raster = renderer.rasterize(*layout, page, x / scale(), y / scale(),
-            static_cast<int>(std::ceil(width * device)), static_cast<int>(std::ceil(height * device)), scale() * device);
+            static_cast<int>(std::ceil(width * device)), static_cast<int>(std::ceil(height * device)), scale() * device, palette);
         value->image = std::make_unique<Fl_RGB_Image>(value->raster.rgb.data(), value->raster.width, value->raster.height, 3);
         value->image->scale(width, height, 0, 1);
         const auto size = value->raster.rgb.size();
@@ -150,6 +159,42 @@ struct Fl_Paged_Writer_View::Data {
         return **tiles.begin();
     }
 };
+
+// Follow the ordinary FLTK widget selection color, including CSS/global palette
+// updates. Resolve RGB values because indexed colors can change without a new ID.
+void Fl_Paged_Writer_View::Data::update_palette() {
+    std::array<unsigned char, 6> colors{};
+    const auto background = view.selection_color();
+    Fl::get_color(background, colors[0], colors[1], colors[2]);
+    Fl::get_color(fl_contrast(FL_WHITE, background), colors[3], colors[4], colors[5]);
+    if (palette_ready && colors == selection_colors) return;
+    selection_colors = colors; palette_ready = true;
+    for (std::size_t i = 0; i < 3; ++i) {
+        selection_palette.paper[i] = colors[i] / 255.;
+        selection_palette.ink[i] = colors[i + 3] / 255.;
+    }
+    for (auto tile = tiles.begin(); tile != tiles.end();) {
+        if ((*tile)->selected) { bytes -= (*tile)->raster.rgb.size(); tile = tiles.erase(tile); }
+        else ++tile;
+    }
+    for (const auto& overlay : overlays) if (!overlay.caret) damage(overlay.rectangle);
+}
+
+// Paper and selected-ink variants share one bounded LRU. The selection clip, not
+// another layout, chooses which palette reaches the screen.
+void Fl_Paged_Writer_View::Data::draw_tiles(std::size_t page, bool selected) {
+    const auto rect = page_rectangle(page);
+    const int px = static_cast<int>(std::round(rect.x)), py = static_cast<int>(std::round(rect.y));
+    const int pw = static_cast<int>(std::ceil(rect.width)), ph = static_cast<int>(std::ceil(rect.height));
+    const int tx = std::max(0, (canvas->x() - px) / tile_size) * tile_size;
+    const int ty = std::max(0, (canvas->y() - py) / tile_size) * tile_size;
+    for (int row = ty; row < ph && py + row < canvas->y() + canvas->h(); row += tile_size)
+        for (int col = tx; col < pw && px + col < canvas->x() + canvas->w(); col += tile_size) {
+            const int width = std::min(tile_size, pw - col), height = std::min(tile_size, ph - row);
+            if (!fl_not_clipped(px + col, py + row, width, height)) continue;
+            tile(page, col, row, width, height, selected).image->draw(px + col, py + row);
+        }
+}
 
 // Presentation alone may use the retained result. Public geometry/hit APIs still
 // require the current snapshot, so an old picture cannot authorize a stale edit.
@@ -182,7 +227,7 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
                 next.push_back({{static_cast<int>(std::round(rect.x + box.x * scale())),
                     static_cast<int>(std::round(rect.y + box.y * scale())),
                     std::max(1, static_cast<int>(std::ceil(box.width * scale()))),
-                    std::max(1, static_cast<int>(std::ceil(box.height * scale())))}, false});
+                    std::max(1, static_cast<int>(std::ceil(box.height * scale())))}, false, box.page});
             }
         }
         if (editable && Fl::focus() == canvas) {
@@ -192,7 +237,7 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
                 const int x = static_cast<int>(std::round(rect.x + line.carets[hit->stop].x * scale()));
                 const int y = static_cast<int>(std::round(rect.y + line.top * scale()));
                 const int height = std::max(1, static_cast<int>(std::ceil(line.height * scale())));
-                if (blink && collapsed) next.push_back({{x, y, 1, height + 1}, true});
+                if (blink && collapsed) next.push_back({{x, y, 1, height + 1}, true, hit->page});
                 fl_set_spot(FL_HELVETICA, height, x, y + height, 1, height, canvas->window());
             }
         }
@@ -441,6 +486,7 @@ void Fl_Paged_Writer_View::scroll_to(double x, double y) {
 // Keep the last complete picture during pending work; interaction still rejects
 // stale geometry. An idle poll itself must never cause a paint or cache eviction.
 void Fl_Paged_Writer_View::refresh() {
+    data_->update_palette();
     auto result = data_->session->result();
     const auto failure = data_->session->error();
     if (failure != data_->layout_failure) {
@@ -534,6 +580,7 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
     fl_color(data.dark ? fl_rgb_color(40, 43, 48) : fl_rgb_color(222, 226, 231));
     fl_rectf(x(), y(), w(), h());
     try {
+        data.update_palette();
         const auto screen_scale = window() ? std::clamp(double(Fl::screen_scale(window()->screen_num())), 1., 4.) : 1.;
         if (screen_scale != data.device) { data.device = screen_scale; data.clear_cache(); }
         if (data.layout) {
@@ -544,21 +591,18 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
                 const int px = static_cast<int>(std::round(rect.x)), py = static_cast<int>(std::round(rect.y));
                 const int pw = static_cast<int>(std::ceil(rect.width)), ph = static_cast<int>(std::ceil(rect.height));
                 fl_color(fl_rgb_color(130, 135, 142)); fl_rect(px - 1, py - 1, pw + 2, ph + 2);
-                const int tx = std::max(0, (x() - px) / tile_size) * tile_size;
-                const int ty = std::max(0, (y() - py) / tile_size) * tile_size;
-                for (int row = ty; row < ph && py + row < y() + h(); row += tile_size) {
-                    for (int col = tx; col < pw && px + col < x() + w(); col += tile_size) {
-                        if (!fl_not_clipped(px + col, py + row, std::min(tile_size, pw - col), std::min(tile_size, ph - row))) continue;
-                        auto& tile = data.tile(page, col, row, std::min(tile_size, pw - col), std::min(tile_size, ph - row));
-                        tile.image->draw(px + col, py + row);
-                    }
-                }
+                data.draw_tiles(page);
             }
             if (data.current()) for (const auto& overlay : data.overlays) {
                 const auto& r = overlay.rectangle;
                 fl_color(overlay.caret ? FL_BLACK : fl_rgb_color(70, 120, 210));
                 if (overlay.caret) fl_line(r.x, r.y, r.x, r.y + r.height - 1);
-                else fl_rect(r.x, r.y, r.width, r.height);
+                else {
+                    fl_push_clip(r.x, r.y, r.width, r.height);
+                    try { data.draw_tiles(overlay.page, true); }
+                    catch (...) { fl_pop_clip(); throw; }
+                    fl_pop_clip();
+                }
             }
         } else {
             auto message = data.view.error();

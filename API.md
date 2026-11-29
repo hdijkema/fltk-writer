@@ -262,6 +262,9 @@ The last complete page picture stays visible while pending. A new result damages
 changed glyph bounds and reuses unaffected tiles; caret/selection overlays damage
 their own rectangles. This does not make stale geometry available for interaction
 and does not change the engine's complete background pagination.
+Filled selection uses the inherited FLTK selection_color and contrasting glyphs;
+the host's theme controls its accent. Palette variants share the existing cache
+limit and never modify authored styles or normal/PDF output.
 
 The separate headless `fltk-writer::renderer` target exposes `render.h`:
 `PageRenderer::rasterize` returns owned clipped RGB pixels and `write_pdf` writes

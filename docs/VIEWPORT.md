@@ -49,7 +49,10 @@ logical pixel for drawing. Zoom never calls the layout engine or changes breaks.
 Monitor scale changes only raster density. Moving between monitor scales is
 implemented; a multiple-monitor DPI campaign has not been performed.
 
-Mouse press/drag creates a tracked text selection, displayed as rectangle outlines.
+Mouse press/drag creates a tracked text selection, displayed with a filled themed
+background and contrasting text. The inherited selection_color property is the
+styling entry point; FLTK contrast chooses legible white/dark glyphs. The host's
+CSS/theme sets colors; dark_workspace alone controls the surrounding canvas.
 Edits/undo transform it through the existing Document authority. On layout refresh,
 endpoints snap to current grapheme boundaries if an edit joined combining marks.
 Ctrl+wheel zooms; wheel and native scrollbars move; PageUp/Down scroll by a viewport.
@@ -81,6 +84,10 @@ separate old/new overlay damage. Drawing skips tiles outside FLTK's actual clip.
 Page-size changes, zoom, scrolling, resize/theme changes and window exposure can
 still repaint the complete visible canvas. See [ADR-034](adr/034-incremental-repaint.md).
 Incremental repaint does not imply incremental shaping or pagination.
+Selected glyph tiles use a temporary renderer palette and share the same LRU limit.
+Changing selection colors evicts selected variants only; canonical/PDF colors do
+not change. Native tests inspect actual light/dark/pale-selection pixels and compare
+partial versus complete paints, including selection clearing.
 
 ## Build and package boundary
 

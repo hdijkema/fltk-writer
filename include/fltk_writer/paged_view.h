@@ -15,6 +15,8 @@ struct PageRectangle { double x, y, width, height; }; // Absolute FLTK logical p
 // internals: Poll shared background layout; cache only visible 256-pixel tiles
 //            within 16 MiB per view. Retain the last picture while pending, then
 //            damage changed glyph ink/overlays only; interaction needs current layout.
+//            Inherited selection_color() supplies the themed selection background;
+//            FLTK contrast chooses its text color. Neither changes authored output.
 class Fl_Paged_Writer_View : public Fl_Group {
 public:
     Fl_Paged_Writer_View(int x, int y, int width, int height,
