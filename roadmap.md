@@ -29,7 +29,8 @@ Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
 
 The first part of 6.1 is delivered: editable rectangular tables, story-local cell
 commands/navigation, atomic history, equal-column whole-row pagination and matching
-screen/PDF geometry. Inline image resources/layout/paste are next. This work overlaps
+screen/PDF geometry. Owned image resources/history/recovery are also implemented;
+inline image layout/paint/input remain next. This work overlaps
 remaining 4.1/4.2 qualification; floating wrap, merged/split rows and advanced styles
 remain later. [Evidence and limits](../typelior/docs/PHASE4-PROGRESS.md#first-editable-rectangular-tables-2026-11-29).
 
@@ -40,7 +41,7 @@ remain later. [Evidence and limits](../typelior/docs/PHASE4-PROGRESS.md#first-ed
 | 3. Headless layout/paginated view | Complete for initial basic body profile | Canonical topology/layout, shared background worker, native page painting/scroll/zoom/selection and independent bitmap/PDF/screen proof |
 | 4. Usable editor/interoperability | 4.1 in progress | Native basic text commands/caret, shared windows, Office chrome and SQLite recovery implemented; platform input qualification remains open; 4.2 DOCX/AI planned |
 | 5. Incremental layout/book typography | Planned | Measured incremental behavior, Dutch book rules and qualified book PDF output |
-| 6. Rich objects/review | Planned; early structure probe complete | Production tables/floats/text boxes/notes, comments and tracked changes |
+| 6. Rich objects/review | 6.1 in progress | Initial editable rectangular tables and owned image resources delivered; inline image layout/input, rich tables/floats, secondary stories and review remain open |
 | 7. Scheme/AI programmability | Planned; stale-write rejection implemented | Shared document commands for Scheme and optional AI providers |
 | 8. Anathrion/release qualification | Planned | ZC4 adapter, preserved SQLite compatibility, portability and distribution qualification |
 
@@ -252,15 +253,17 @@ Word/rich-object compatibility remain later work.
 
 ### 6.1 Tables, images and secondary stories
 
-The first table/inline-image slice is the next larger functional priority, allowed
-to overlap remaining 4.1/4.2 and advanced typography work. Initial acceptance:
+The first table/inline-image slice is in progress alongside remaining 4.1/4.2
+and advanced typography work. Initial acceptance:
 
 - [x] Edit text in cell stories and navigate/select within cells while preserving
   story ownership, stable IDs, range transforms and shared history.
 - [x] Lay out and paint basic rectangular tables with cell text, widths, row
   heights and borders from one canonical result; verify screen/PDF geometry.
-- [ ] Own/persist image resources and lay out inline images at authored dimensions
-  before enabling image paste; retain existing checkpoint read compatibility.
+- [x] Own decoded RGBA8 image resources in snapshots/history and persist/recover them
+  with bounded conditional payload v2; prior image-free v1 bytes remain unchanged.
+- [ ] Lay out/paint inline images at authored dimensions before enabling image
+  input/paste. Resource ownership alone does not deliver inline image editing.
 - [x] Verify synthetic table insert/edit/undo through the actual app and isolated
   recovery roundtrip. Image integration/recovery is still pending below.
 
@@ -354,6 +357,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Themed filled selection and selected-paragraph alignment | Actual light/dark/pale selection pixel checks; left/center/right/justify across selected paragraphs, boundary/reversal/atomic undo and centered layout verified in source/installed app smoke |
 | 2026-11-29 | Neutral light/dark scrollbars and logical word navigation | Native theme captures inspected; Ctrl word movement/selection qualified with installed headless 3/3, native 4/4 and source/installed Typelior 9/9 each; dictionary/visual navigation remains open |
 | 2026-11-29 | First editable rectangular tables delivered | [ADR-035](docs/adr/035-editable-tables.md); headless 5/5, layout/PDF 7/7, native 4/4, source/installed app 11/11 each; v1 recovery unchanged. Inline images and rich tables remain open |
+| 2026-11-29 | Image resource foundation delivered | [ADR-036](docs/adr/036-owned-image-resources.md); owned RGBA8, shared immutable snapshots/history, deep import and conditional v2 recovery. Inline layout, paint and native input remain open |
 | 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership

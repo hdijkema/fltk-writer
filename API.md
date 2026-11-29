@@ -240,7 +240,8 @@ approximate. A painter consumes run.x, line.baseline and glyph advances/offsets:
 convert twips to its output units, subtract font offset_y, and never reshape/reflow.
 
 The [exact basic profile](docs/LAYOUT.md) includes natural lines/pages, tabs/soft
-breaks, spacing/indents/alignment and bidi/fallback. It rejects rich topology/inline
+breaks, spacing/indents/alignment, bidi/fallback and basic rectangular tables.
+It rejects anchored objects, nested tables, oversized rows, inline
 fields and RTL/justified tabs explicitly. Word fidelity, arbitrary script/font
 qualification and incremental layout are not implied. The separately documented
 native page widget below consumes this exact initial profile.
@@ -255,7 +256,7 @@ cancel/coalesce obsolete work. `result()` returns null while pending/failed and
 
 `Fl_Paged_Writer_View` owns independent zoom/scroll/selection/cache state.
 `page_rectangle` and `hit_at` share the physical-to-screen transform. Zoom affects
-sampling only. Select/drag uses tracked body grapheme ranges; stale geometry never
+sampling only. Select/drag uses tracked body/cell grapheme ranges; stale geometry never
 accepts a hit. FLTK's parent owns its heap widgets. Session/widget operations stay
 on the GUI/Document thread; worker inputs are immutable.
 The last complete page picture stays visible while pending. A new result damages
