@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <list>
+#include <limits>
 
 namespace fltk_writer {
 namespace {
@@ -113,6 +114,7 @@ struct Fl_Paged_Writer_View::Data {
     void damage(PixelRectangle rectangle);
     void update_overlays();
     void replace_layout(std::shared_ptr<const LayoutResult> result);
+    void invalidate(std::size_t page, const InkRectangle& ink);
     void draw_tiles(std::size_t page, bool selected = false);
     void update_palette();
 
@@ -248,6 +250,26 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
     overlays = std::move(next);
 }
 
+// Evict both palette variants intersecting changed canonical ink/grid geometry.
+// Offscreen invalidations update the cache without scheduling screen paint.
+void Fl_Paged_Writer_View::Data::invalidate(std::size_t page, const InkRectangle& ink) {
+    // Two logical pixels also cover device antialias rounding at supported DPI.
+    const int left = static_cast<int>(std::floor(ink.x * scale())) - 2;
+    const int top = static_cast<int>(std::floor(ink.y * scale())) - 2;
+    const int right = static_cast<int>(std::ceil((ink.x + ink.width) * scale())) + 2;
+    const int bottom = static_cast<int>(std::ceil((ink.y + ink.height) * scale())) + 2;
+    for (auto tile = tiles.begin(); tile != tiles.end();) {
+        const auto& t = **tile;
+        if (t.page == page && t.x < right && t.x + t.width > left && t.y < bottom && t.y + t.height > top) {
+            bytes -= t.raster.rgb.size();
+            tile = tiles.erase(tile);
+        } else ++tile;
+    }
+    const auto rect = page_rectangle(page);
+    damage({static_cast<int>(std::round(rect.x)) + left, static_cast<int>(std::round(rect.y)) + top,
+        right - left, bottom - top});
+}
+
 // Reconcile complete immutable results without clearing complete page rasters.
 // Matching prefixes/suffixes need no paint. Changed outlines determine cache and
 // window damage, including glyph overhangs outside nominal line/paragraph boxes.
@@ -264,6 +286,17 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
     }
     const auto common = std::min(previous->pages.size(), layout->pages.size());
     for (std::size_t page = 0; page < common; ++page) {
+        const auto& old_cells = previous->pages[page].cells;
+        const auto& new_cells = layout->pages[page].cells;
+        for (std::size_t cell = 0; cell < std::max(old_cells.size(), new_cells.size()); ++cell) {
+            if (cell < old_cells.size() && cell < new_cells.size() && old_cells[cell] == new_cells[cell]) continue;
+            auto grid = [&](const LayoutCell& box) {
+                invalidate(page, {box.left - box.border / 2, box.top - box.border / 2,
+                    box.width + box.border, box.height + box.border});
+            };
+            if (cell < old_cells.size()) grid(old_cells[cell]);
+            if (cell < new_cells.size()) grid(new_cells[cell]);
+        }
         const auto& before = previous->pages[page].lines;
         const auto& after = layout->pages[page].lines;
         std::size_t first = 0, old_last = before.size(), new_last = after.size();
@@ -286,21 +319,7 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
         for (auto line = first; line < old_last; ++line) include(before[line]);
         for (auto line = first; line < new_last; ++line) include(after[line]);
         if (!changed) continue;
-        // Two logical pixels also cover device antialias rounding at supported DPI.
-        const int left = static_cast<int>(std::floor(changed->x * scale())) - 2;
-        const int top = static_cast<int>(std::floor(changed->y * scale())) - 2;
-        const int right = static_cast<int>(std::ceil((changed->x + changed->width) * scale())) + 2;
-        const int bottom = static_cast<int>(std::ceil((changed->y + changed->height) * scale())) + 2;
-        for (auto tile = tiles.begin(); tile != tiles.end();) {
-            const auto& t = **tile;
-            if (t.page == page && t.x < right && t.x + t.width > left && t.y < bottom && t.y + t.height > top) {
-                bytes -= t.raster.rgb.size();
-                tile = tiles.erase(tile);
-            } else ++tile;
-        }
-        const auto rect = page_rectangle(page);
-        damage({static_cast<int>(std::round(rect.x)) + left, static_cast<int>(std::round(rect.y)) + top,
-            right - left, bottom - top});
+        invalidate(page, *changed);
     }
     for (auto tile = tiles.begin(); tile != tiles.end();) {
         if ((*tile)->page >= common) { bytes -= (*tile)->raster.rgb.size(); tile = tiles.erase(tile); }
@@ -375,7 +394,10 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
     if (control && (key == FL_Home || key == FL_End)) {
         const auto state = session->document()->snapshot();
         const auto& blocks = find_story(*state, body_story).blocks;
-        const auto& paragraph = find_paragraph(*state, key == FL_Home ? blocks.front().id : blocks.back().id);
+        const auto selected = key == FL_Home
+            ? std::find_if(blocks.begin(), blocks.end(), [](const auto& block) { return block.kind == BlockKind::paragraph; })->id
+            : std::find_if(blocks.rbegin(), blocks.rend(), [](const auto& block) { return block.kind == BlockKind::paragraph; })->id;
+        const auto& paragraph = find_paragraph(*state, selected);
         at = {paragraph.id, key == FL_Home ? 0 : paragraph.text.size()};
     } else {
         auto hit = caret();
@@ -386,21 +408,37 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
             goal_x.reset();
         } else {
             if (!goal_x) goal_x = line.carets[hit->stop].x;
-            auto page = hit->page, row = hit->line;
-            if (key == FL_Up) {
-                if (row) --row;
-                else if (page) { --page; row = layout->pages[page].lines.size() - 1; }
-            } else {
-                if (row + 1 < layout->pages[page].lines.size()) ++row;
-                else if (page + 1 < layout->pages.size()) { ++page; row = 0; }
+            // Follow physical vertical position and the preferred column, rather
+            // than row-major storage (which would jump sideways between cells).
+            const double stride = layout->document->page.height + gap / scale();
+            const double origin = hit->page * stride + line.top + line.height / 2;
+            double nearest = std::numeric_limits<double>::max();
+            std::optional<Hit> target;
+            for (std::size_t page = 0; page < layout->pages.size(); ++page) {
+                const auto& geometry = layout->pages[page];
+                for (const auto& next : geometry.lines) {
+                    if (next.story != body_story) {
+                        const auto cell = std::find_if(geometry.cells.begin(), geometry.cells.end(), [&](const auto& box) { return box.story == next.story; });
+                        if (cell == geometry.cells.end() || *goal_x < cell->left || *goal_x >= cell->left + cell->width) continue;
+                    }
+                    const double distance = page * stride + next.top + next.height / 2 - origin;
+                    if ((key == FL_Up && distance >= -.001) || (key == FL_Down && distance <= .001)) continue;
+                    if (std::abs(distance) >= nearest) continue;
+                    nearest = std::abs(distance);
+                    target = hit_test(*layout, page, *goal_x, next.top + next.height / 2);
+                }
             }
-            const auto& next = layout->pages[page].lines[row];
-            hit = hit_test(*layout, page, *goal_x, next.top + next.height / 2);
+            if (!target) return;
+            hit = target;
+            if (extend && paragraph_story(*layout->document, range.first.position.paragraph) !=
+                paragraph_story(*layout->document, hit->at.paragraph)) return;
             at = hit->at;
             editor.select({extend ? range.first : Anchor{at}, {at}});
             moved(); caret_hint = hit; update_overlays(); return;
         }
     }
+    if (extend && paragraph_story(*session->document()->snapshot(), range.first.position.paragraph) !=
+        paragraph_story(*session->document()->snapshot(), at.paragraph)) return;
     editor.select({extend ? range.first : Anchor{at}, {at}});
     moved();
 }
@@ -441,6 +479,17 @@ void Fl_Paged_Writer_View::select_all() { data_->editor.select_all(); data_->mov
 void Fl_Paged_Writer_View::insert_text(std::string_view text) {
     if (!data_->editable) throw std::logic_error("View is read-only");
     data_->editor.insert(text); data_->moved();
+}
+// The engine owns structure/history; the view owns only reveal/callback/overlay state.
+ObjectId Fl_Paged_Writer_View::insert_table(std::size_t rows, std::size_t columns) {
+    if (!data_->editable) throw std::logic_error("View is read-only");
+    const auto id = data_->editor.insert_table(rows, columns);
+    data_->goal_x.reset(); data_->moved();
+    return id;
+}
+void Fl_Paged_Writer_View::remove_table() {
+    if (!data_->editable) throw std::logic_error("View is read-only");
+    data_->editor.remove_table(); data_->goal_x.reset(); data_->moved();
 }
 
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
@@ -675,7 +724,15 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
                 if (shift) data.editor.soft_break(); else data.editor.insert("\n");
                 data.moved(); return 1;
             }
-            if (data.editable && key == FL_Tab && !control && !shift) { data.editor.insert("\t"); data.moved(); return 1; }
+            if (key == FL_Tab && !control) {
+                const auto state = data.session->document()->snapshot();
+                const auto& story = find_story(*state, paragraph_story(*state, data.editor.selection().last.position.paragraph));
+                if (story.kind == StoryKind::table_cell) {
+                    Fl::compose_reset(); data.editor.move_cell(shift ? -1 : 1);
+                    data.goal_x.reset(); data.moved(); return 1;
+                }
+                if (data.editable && !shift) { data.editor.insert("\t"); data.moved(); return 1; }
+            }
             if (key == FL_Left || key == FL_Right || key == FL_Up || key == FL_Down || key == FL_Home || key == FL_End) {
                 data.navigate(key, shift, control); return 1;
             }
@@ -684,6 +741,8 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             take_focus();
             Fl::compose_reset(); data.editor.break_group(); data.goal_x.reset();
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
+                if (Fl::event_state(FL_SHIFT) && paragraph_story(*data.layout->document, data.editor.selection().first.position.paragraph) !=
+                    paragraph_story(*data.layout->document, hit->at.paragraph)) return 1;
                 data.drag_anchor = {hit->at}; data.dragging = true;
                 data.view.select({Fl::event_state(FL_SHIFT) ? data.editor.selection().first : data.drag_anchor, data.drag_anchor});
                 data.drag_anchor = data.editor.selection().first;
@@ -695,6 +754,8 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
         }
         if (event == FL_DRAG && data.dragging) {
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
+                if (paragraph_story(*data.layout->document, data.drag_anchor.position.paragraph) !=
+                    paragraph_story(*data.layout->document, hit->at.paragraph)) return 1;
                 data.view.select({data.drag_anchor, {hit->at}});
                 data.caret_hint = hit;
                 data.update_overlays();

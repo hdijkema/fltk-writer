@@ -75,3 +75,20 @@ paint after wrapping, deletion/history, glyph/page-size changes and selection. I
 checks real window clips, retained pending pixels, offscreen/idle no-ops and local
 cursor blinking. Layout itself remains a complete background calculation; this
 change does not claim incremental pagination or representative document latency.
+
+## Cell input and table damage
+
+Tab/Shift+Tab in cells calls move_cell; in body text Tab remains authored text.
+Vertical motion compares physical line y across pages, retaining preferred x and
+excluding cell columns that do not contain it. Ctrl+Home/End locate body paragraphs.
+Shift movement/drag refuses cross-story extension, preserving the current selection.
+Logical cell edits continue while background layout is pending; geometry commands
+still require current output. insert_table/remove_table wrap core commands with the
+existing moved/reveal/callback path and read-only guard.
+
+Data::invalidate maps canonical ink rectangles through zoom/scroll with the existing
+two-logical-pixel guard. Publication compares LayoutCell values as well as glyph
+inputs and invalidates changed old/new grid rectangles including half border width.
+Unchanged grid tiles are retained. Native tests compare partial versus forced full
+paint after table insertion, row growth, selection, removal and undo. This remains
+incremental repaint over full coalesced background layout.

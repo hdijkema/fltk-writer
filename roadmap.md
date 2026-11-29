@@ -27,13 +27,11 @@ turjan-docengine repository owns the engine, fltk-writer owns native widgets, an
 Typelior owns application workflows/storage and integration/reference experiments.
 Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
 
-Next larger functional slice after the current editing round: initial editable
-tables and inline images, using the existing canonical structure foundation.
-This starts the first part of 6.1 alongside remaining 4.1/4.2 work; completing every
-keyboard/platform or advanced typography task is not a prerequisite. Current
-structure support does not yet provide cell layout/editing or image pixels/paste.
-Floating images, text wrapping, merged/splitting table rows and advanced styles
-follow the initial slice. These are planned priorities, not delivered features.
+The first part of 6.1 is delivered: editable rectangular tables, story-local cell
+commands/navigation, atomic history, equal-column whole-row pagination and matching
+screen/PDF geometry. Inline image resources/layout/paste are next. This work overlaps
+remaining 4.1/4.2 qualification; floating wrap, merged/split rows and advanced styles
+remain later. [Evidence and limits](../typelior/docs/PHASE4-PROGRESS.md#first-editable-rectangular-tables-2026-11-29).
 
 | Phase | Status | Delivered or next result |
 | --- | --- | --- |
@@ -257,14 +255,14 @@ Word/rich-object compatibility remain later work.
 The first table/inline-image slice is the next larger functional priority, allowed
 to overlap remaining 4.1/4.2 and advanced typography work. Initial acceptance:
 
-- [ ] Edit text in cell stories and navigate/select within cells while preserving
+- [x] Edit text in cell stories and navigate/select within cells while preserving
   story ownership, stable IDs, range transforms and shared history.
-- [ ] Lay out and paint basic rectangular tables with cell text, widths, row
+- [x] Lay out and paint basic rectangular tables with cell text, widths, row
   heights and borders from one canonical result; verify screen/PDF geometry.
 - [ ] Own/persist image resources and lay out inline images at authored dimensions
   before enabling image paste; retain existing checkpoint read compatibility.
-- [ ] Verify insert/edit/undo and recovery of synthetic tables/images through the
-  actual app. Rich splitting/merged cells/floating wrap remain later extensions.
+- [x] Verify synthetic table insert/edit/undo through the actual app and isolated
+  recovery roundtrip. Image integration/recovery is still pending below.
 
 - [ ] Add image clipboard negotiation/insertion with owned image resources,
   history/recovery and native-paste tests once image layout is available.
@@ -355,6 +353,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Typing flicker and excessive repaint fixed | [ADR-034](docs/adr/034-incremental-repaint.md); retained pending pages, dirty glyph regions/tiles and local caret damage; native partial/full pixel comparison |
 | 2026-11-29 | Themed filled selection and selected-paragraph alignment | Actual light/dark/pale selection pixel checks; left/center/right/justify across selected paragraphs, boundary/reversal/atomic undo and centered layout verified in source/installed app smoke |
 | 2026-11-29 | Neutral light/dark scrollbars and logical word navigation | Native theme captures inspected; Ctrl word movement/selection qualified with installed headless 3/3, native 4/4 and source/installed Typelior 9/9 each; dictionary/visual navigation remains open |
+| 2026-11-29 | First editable rectangular tables delivered | [ADR-035](docs/adr/035-editable-tables.md); headless 5/5, layout/PDF 7/7, native 4/4, source/installed app 11/11 each; v1 recovery unchanged. Inline images and rich tables remain open |
 | 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership

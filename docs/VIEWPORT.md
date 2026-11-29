@@ -108,3 +108,13 @@ The declared [basic-flow-v1 limits](LAYOUT.md) continue to apply. Native pages d
 not imply rich-object layout, DOCX import/export, complete editing or Word parity.
 Verification belongs to [Typelior's viewport suite](../../typelior/tests/viewport/README.md)
 and its existing independent four-page output test.
+
+## Initial table presentation
+
+Canonical LayoutPage::cells supplies equal-column rectangles and line story IDs.
+The renderer handles glyph clipping/grid paint identically for raster/PDF. The
+view compares old/new cell boxes and damages their changed border rectangles as
+well as glyph ink, preserving unrelated tiles. Vertical movement follows physical
+y and preferred x across pages, excluding other columns; cross-story Shift/drag
+selection is refused. See [ADR-035](adr/035-editable-tables.md) and the engine's
+[explicit profile](../../../turjan-docengine/docs/LAYOUT.md).

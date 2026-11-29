@@ -1,6 +1,6 @@
 # Initial native editing profile (step 4.1)
 
-The paged widget now edits the canonical body paragraphs. Each view owns a
+The paged widget now edits canonical body and table-cell paragraphs. Each view owns a
 `TextEditor` with one tracked selection over a shared Document. Typelior supplies
 application commands, chrome, translations and recovery storage.
 
@@ -17,7 +17,7 @@ flowchart LR
 ## Commands and history
 
 Typing replaces the current selection atomically. Enter splits a paragraph;
-Shift+Enter stores an LF soft break inside it. Tab inserts an authored tab.
+Shift+Enter stores an LF soft break inside it. Tab inserts an authored tab in body text and navigates between table cells.
 Backspace/Delete remove whole extended graphemes or join adjacent paragraphs.
 Selected multi-paragraph text can be replaced as one operation; intermediate
 tables reject explicitly. The first retained paragraph supplies the resulting
@@ -64,7 +64,7 @@ the pending message appears only before the first layout. Input latency,
 dictionary word navigation, visual bidi navigation, drag autoscroll and rich character-run
 formatting are not yet qualified/implemented.
 
-Typelior's alignment commands now act on all touched body paragraphs atomically,
+Typelior's alignment commands now act on all touched paragraphs in one body/cell story atomically,
 with a caret targeting one paragraph and an endpoint at the following paragraph's
 start excluding it. Reversed selections work. Left, center, right and justified
 alignment have toolbar/menu entries; character-format buttons still operate on
@@ -115,3 +115,15 @@ the generic engine has no SQLite dependency. See
 Step 4.1 remains **in progress** until the outstanding platform/input qualification
 is complete. The basic editing/recovery implementation and its automated evidence
 are usable; this is not complete Word-compatible input or document interchange.
+
+## Initial editable tables
+
+The host may call insert_table(rows, columns) at a collapsed body caret, then edit
+independent cell stories with ordinary text/Enter/word/undo commands. Tab and
+Shift+Tab visit cells row-major and exit to adjacent body paragraphs at outer edges;
+they do not add rows. Select-all and plain copy/paste operate within the current
+cell. Shift dragging/navigation cannot extend through another story. The host may
+remove the current table atomically; undo restores cell text and existing live
+selections. Nested interactive insertion and whole-table text selection remain open.
+Typelior supplies the Insert/Table dialog (1..16 rows/columns) and Table/Delete
+table menu. The engine command permits 1..64; layout has additional page-fit limits.

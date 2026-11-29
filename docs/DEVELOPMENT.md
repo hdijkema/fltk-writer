@@ -62,3 +62,12 @@ legacy source consumers, Typelior source/installed builds and a byte-identical
 pre-extraction checkpoint. Real OS IME/clipboard, other platforms, representative
 performance and full format compatibility remain separately qualified work.
 See [ADR-033](adr/033-independent-engine.md) and the shared roadmap.
+
+## First table slice
+
+The engine reuses canonical tables/cell stories, paragraph shaping and history;
+the adapter adds host wrappers, cell navigation and grid-aware dirty regions.
+Typelior owns its ordinary FLTK dimensions dialog, menu, synthetic model/native/
+recovery/PDF qualification and optional app capture. No new library or stored
+schema is introduced. Rebuild installed SDK consumers after LayoutCell/LineBox
+structure changes. [Decision and limits](adr/035-editable-tables.md).

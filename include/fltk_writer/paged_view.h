@@ -47,6 +47,8 @@ public:
     void editable(bool enabled);
     TextEditor& editor() noexcept; // Owner-thread commands; refresh redraws published edits.
     void insert_text(std::string_view text); // Same command boundary as native input/paste.
+    ObjectId insert_table(std::size_t rows, std::size_t columns); // Body caret; atomic split/insertion and first-cell reveal.
+    void remove_table(); // Current cell's table; read-only rejects; shared undo restores it.
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

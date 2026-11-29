@@ -32,3 +32,10 @@ text (white on the supplied blue themes, dark on a pale custom accent). Themes c
 set ordinary FLTK selection colors without a new writer-specific styling API.
 Selected palette variants share the same RGB cache bound as ordinary paper.
 See VIEWPORT.md and EDITING.md for ownership, support and performance limits.
+
+## Editable-table host commands
+
+insert_table(rows, columns) and remove_table() delegate to the canonical TextEditor,
+require an editable view and propagate invalid-context errors. They update local
+selection/reveal and notify the ordinary host callback. UI dimensions/dialog policy
+belong to Typelior. No table model or storage is owned by the widget.

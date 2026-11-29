@@ -291,3 +291,13 @@ Document::checkpoint returns a coherent immutable state plus allocator frontier.
 Document(checkpoint) validates/deep-copies that state into a fresh owner/history.
 The host owns versioning, encoding and SQLite; no persistence dependency is added
 to writer. Grouped edits coalesce undo while preserving each published revision.
+
+## Initial editable tables
+
+The paged view exposes insert_table(rows, columns) and remove_table(), guarded by
+editable(). These delegate to TextEditor and update/reveal/notify the local view;
+hosts choose dimension UI and handle invalid contexts. Tab/Shift+Tab navigate
+row-major inside cells; Ctrl+A selects the current cell text. Cross-cell text
+selection is not yet supported. Engine LayoutPage::cells supplies the rectangles
+used for text hit-testing, clipping and grid paint. Changed grids join existing
+glyph/overlay tile damage. [Exact profile](../../turjan-docengine/docs/LAYOUT.md).
