@@ -14,7 +14,7 @@ flowchart LR
     B --> P
 ```
 
-The model and paginated widget remain in this repository. Typelior supplies fonts,
+The model/layout/renderer live in Turjan++; the paginated widget lives here. Typelior supplies fonts,
 commands and integration tests. Diagnostic `Fl_Writer_View` stays available as a
 separate lightweight target; its row metrics never drive document layout.
 
@@ -36,8 +36,10 @@ Document changes replace a single pending snapshot and cancel obsolete work.
 The worker reads immutable data, performs no GUI calls and publishes only a result
 whose snapshot is still current. Its final owner disconnects and joins it.
 Cancellation is cooperative; a third-party shaping/analysis call is not preempted.
-A widget polls via a scoped timer. Old geometry is unavailable for hit testing as
-soon as the document changes. Errors retain authored content and are displayed.
+A widget polls via a scoped timer. The last complete page stays visible during
+pending work or failure; old geometry is unavailable for hit testing as soon as
+the document changes. The pending label appears only before the first result.
+Errors retain authored content and are displayed over the retained page.
 
 At zoom 1.0, one physical inch maps to 96 FLTK logical pixels. Paper positions
 include the view's scroll offset; page gaps/borders have fixed logical dimensions.
@@ -51,8 +53,9 @@ Mouse press/drag creates a tracked text selection, displayed as rectangle outlin
 Edits/undo transform it through the existing Document authority. On layout refresh,
 endpoints snap to current grapheme boundaries if an edit joined combining marks.
 Ctrl+wheel zooms; wheel and native scrollbars move; PageUp/Down scroll by a viewport.
-Dragging through page gaps keeps the last valid endpoint. There is no blinking
-editing caret, typing, IME, clipboard or drag autoscroll yet (step 4.1).
+Dragging through page gaps keeps the last valid endpoint. Step 4.1 supplies basic
+typing/compose/clipboard and a blinking caret; real OS input qualification,
+deferred vertical keys and drag autoscroll remain open. See [EDITING.md](EDITING.md).
 
 ## Rendering and memory
 
@@ -69,6 +72,16 @@ it is not a process-memory guarantee. Rendering visible tiles happens on the GUI
 thread. Background full layout is implemented; incremental layout, asynchronous
 raster scheduling and representative long-document measurements remain later work.
 
+Publication compares old/new glyph paint inputs, skipping matching line prefixes
+and suffixes. The renderer measures actual outlines including overhangs; their
+union plus two logical pixels determines dirty tiles and visible screen damage.
+Unchanged tiles/pages are reused. Offscreen edits evict affected tiles without
+screen repaint; unchanged polls/scroll positions do nothing. Caret/selection use
+separate old/new overlay damage. Drawing skips tiles outside FLTK's actual clip.
+Page-size changes, zoom, scrolling, resize/theme changes and window exposure can
+still repaint the complete visible canvas. See [ADR-034](adr/034-incremental-repaint.md).
+Incremental repaint does not imply incremental shaping or pagination.
+
 ## Build and package boundary
 
 Enable `FLTK_WRITER_BUILD_PAGED_VIEW=ON`; this enables renderer, layout and shaping.
@@ -78,8 +91,8 @@ its SDK. Other packages use `CMAKE_PREFIX_PATH` or their package DIR variables.
 No normal build downloads libraries or fonts.
 
 Installed consumers request `COMPONENTS paged-view` and link
-`fltk-writer::paged-view`. `COMPONENTS renderer` exposes
-`fltk-writer::renderer` independently of FLTK. Core-only requests do not discover
+`fltk-writer::paged-view`. New headless code requests Turjan's renderer directly;
+the old `fltk-writer::renderer` target remains a compatibility forward. Core-only requests do not discover
 or link the rendering stack. See [ADR-030](adr/030-native-page-viewport.md).
 The API remains experimental 0.1; the cancellation parameter changes the layout
 symbol, so rebuild/reinstall consumers together rather than mix older libraries.

@@ -6,16 +6,29 @@ timeout before Data and child lifetime ends. resize positions children explicitl
 LayoutSession performs background full layout; all widget/input/paint operations
 stay on the owner thread.
 
-refresh polls the latest current result and clears stale tile content when a new
-result arrives. TextEditor normalizes transformed grapheme endpoints only when
-needed, preserving the tracked identity for exact undo. Pending work retains old
-scroll extents but exposes no current geometry/hits; it may display a pending
-message. caret_hint disambiguates clicked bidi/wrap stops while valid. The timer
-handles current caret reveal and independent blinking.
+refresh polls the latest current result without scheduling a paint when nothing
+changes. Pending work keeps the preceding LayoutResult, scroll extents and tiles
+visible; the pending message is used only before the first result. Public current
+geometry/hits remain unavailable. Errors overlay the retained page. replace_layout
+compares exact paint inputs (same_ink), skips matching line prefixes/suffixes and
+unions measured old/new glyph outlines via PageRenderer::ink_bounds. Two logical
+pixels cover antialias/rounding. Only intersecting tiles are evicted and only the
+visible dirty rectangle is damaged; offscreen changes request no paint. Added or
+removed pages invalidate paper extents. Page dimensions/zoom reset caches; changed
+scroll offsets require a full visible repaint. Same-position scrolling is a no-op.
+
+TextEditor normalizes transformed grapheme endpoints only when needed, preserving
+tracked identity for exact undo. caret_hint disambiguates clicked bidi/wrap stops.
+update_overlays tracks old/new caret/selection rectangles separately and damages
+only their union; blinking and selection do not discard paper tiles. Stale overlays
+are removed while layout is pending. Caret reveal no longer repaints when scrolling
+is unnecessary. All damage coordinates are absolute FLTK logical pixels, clipped
+to Canvas before propagation to the window.
 
 The shared forward/inverse transform uses zoom*96/1440 twips-to-logical-pixels,
 fixed page gaps and borders. Paper origins round within half a logical pixel.
 Only visible pages and 256-logical-pixel tiles are sampled at monitor density.
+Tiles outside FLTK's paint clip are skipped even when visible in the viewport.
 An LRU caps owned RGB data at 16 MiB, excluding temporary/native/font resources.
 Cairo uses the retained exact glyph/font geometry; selection/caret overlays do not
 enter the canonical bitmap/PDF document output. Raster sampling is still on GUI.
@@ -33,3 +46,9 @@ current geometry is unavailable; deferred navigation is still open. Real OS IME
 candidate/cancellation, external clipboard, full visual-bidi/word movement and
 other platforms remain unqualified. Native/headless Typelior scenarios test the
 implemented paths and screen/PDF geometry independently.
+
+Typelior's native repaint scenario also compares partial paint to a forced complete
+paint after wrapping, deletion/history, glyph/page-size changes and selection. It
+checks real window clips, retained pending pixels, offscreen/idle no-ops and local
+cursor blinking. Layout itself remains a complete background calculation; this
+change does not claim incremental pagination or representative document latency.

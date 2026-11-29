@@ -21,7 +21,10 @@ is copied. Errors remain observable and displayed. No platform input callback wr
 on a background thread. Typelior may open multiple windows sharing this session.
 
 refresh polls immutable results with a scoped GUI timer. Stale hit geometry is
-unavailable immediately; painting/reveal use current layout only. dark_workspace
+unavailable immediately; presentation retains the preceding pages/tiles while
+pending, but selection/reveal require current layout. Changed glyph ink invalidates
+only intersecting tiles and visible rectangles; caret/selection overlays have their
+own damage. Idle polling and unchanged scrolling do not redraw. dark_workspace
 affects surrounding chrome, never authored paper/font/page inputs. cached_bytes
 counts owned RGB tiles, excluding native/font caches and temporary new rasters.
 See VIEWPORT.md and EDITING.md for ownership, support and performance limits.

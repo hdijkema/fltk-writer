@@ -180,6 +180,9 @@ Word/rich-object compatibility remain later work.
   basic navigation and read-only mode. Reject stale composition after another view edits.
 - [x] Share document/layout/history across actual editing windows, including a
   Typelior New window command and scoped/deferred window lifetime.
+- [x] Keep published pages visible during pending layout; repaint changed glyph
+  regions and overlays only, reuse unaffected tiles, and verify partial/full pixel
+  equivalence. Background pagination is still complete; phase 5 remains open.
 - [x] Provide a first usable Typelior shell: one central page view, reused toolbar,
   undo/redo/cut/copy/paste, whole-paragraph bold/italic/size/alignment, zoom and status.
 - [x] Reuse fltk-css for Office light/dark chrome and preserve authored layout.
@@ -317,6 +320,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-28 | Phase 3.2 native body viewport delivered | [Architecture/API](docs/VIEWPORT.md), installed native/screen-PDF 2/2, canonical output/layout 5/5 and source/installed app 5/5 each; input/recovery remains 4.1 |
 | 2026-11-29 | Phase 4.1 initial editing/recovery and Typelior shell | [Editing contract](docs/EDITING.md), shared native windows and [SQLite recovery](../typelior/docs/RECOVERY.md); platform qualification remains open |
 | 2026-11-29 | Independent Turjan++ engine extracted | [ADR-033](docs/adr/033-independent-engine.md); minimal/full/isolated engine builds, independent widgets and source/installed app 9/9; byte-identical pre-extraction checkpoint |
+| 2026-11-29 | Typing flicker and excessive repaint fixed | [ADR-034](docs/adr/034-incremental-repaint.md); retained pending pages, dirty glyph regions/tiles and local caret damage; native partial/full pixel comparison |
 
 ## Application test ownership
 

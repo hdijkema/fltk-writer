@@ -36,3 +36,4 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-032: host SQLite recovery](032-sqlite-recovery.md).
 
 - [ADR-033: independent Turjan++ engine](033-independent-engine.md).
+- [ADR-034: retained pages and incremental repaint](034-incremental-repaint.md).

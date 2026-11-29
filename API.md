@@ -258,6 +258,10 @@ cancel/coalesce obsolete work. `result()` returns null while pending/failed and
 sampling only. Select/drag uses tracked body grapheme ranges; stale geometry never
 accepts a hit. FLTK's parent owns its heap widgets. Session/widget operations stay
 on the GUI/Document thread; worker inputs are immutable.
+The last complete page picture stays visible while pending. A new result damages
+changed glyph bounds and reuses unaffected tiles; caret/selection overlays damage
+their own rectangles. This does not make stale geometry available for interaction
+and does not change the engine's complete background pagination.
 
 The separate headless `fltk-writer::renderer` target exposes `render.h`:
 `PageRenderer::rasterize` returns owned clipped RGB pixels and `write_pdf` writes

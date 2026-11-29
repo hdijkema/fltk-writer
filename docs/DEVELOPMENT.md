@@ -46,6 +46,11 @@ directly. Existing binaries must be rebuilt: 0.1 does not promise a stable C++ A
 [VIEWPORT.md](VIEWPORT.md) and [EDITING.md](EDITING.md) describe GUI-thread input,
 current layout transforms, independent selections and scoped widget timers.
 Background layout workers belong to the engine. Typelior owns SQLite recovery.
+Page presentation retains the last result while work is pending, without exposing
+stale geometry to interaction. Publication invalidates only changed outline bounds
+and intersecting tiles; overlays use separate rectangular damage. The existing
+FLTK clip limits actual drawing. See [ADR-034](adr/034-incremental-repaint.md) and
+Typelior's native repaint test. Background layout is still complete, not incremental.
 All tests use synthetic data/explicit paths; no normal user recovery, ZC4 database,
 key, Word process or native system clipboard is used by mandatory tests.
 

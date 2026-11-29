@@ -13,13 +13,15 @@ struct PageRectangle { double x, y, width, height; }; // Absolute FLTK logical p
 //      widget; it shares its session/document. Editing is enabled by default.
 // result: Native page editing, tracked selection, keyboard/compose/clipboard and zoom.
 // internals: Poll shared background layout; cache only visible 256-pixel tiles
-//            within 16 MiB per view. Authored geometry remains in physical twips.
+//            within 16 MiB per view. Retain the last picture while pending, then
+//            damage changed glyph ink/overlays only; interaction needs current layout.
 class Fl_Paged_Writer_View : public Fl_Group {
 public:
     Fl_Paged_Writer_View(int x, int y, int width, int height,
                         std::shared_ptr<LayoutSession> session, const char* label = nullptr);
     ~Fl_Paged_Writer_View() override;
     std::shared_ptr<LayoutSession> session() const noexcept;
+    // Current geometry only; null while pending even though the old page stays visible.
     std::shared_ptr<const LayoutResult> layout() const noexcept;
     // 1.0 = 96 logical pixels/inch. Range .25..4; invalid values throw unchanged.
     double zoom() const noexcept;
