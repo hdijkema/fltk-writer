@@ -358,6 +358,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Neutral light/dark scrollbars and logical word navigation | Native theme captures inspected; Ctrl word movement/selection qualified with installed headless 3/3, native 4/4 and source/installed Typelior 9/9 each; dictionary/visual navigation remains open |
 | 2026-11-29 | First editable rectangular tables delivered | [ADR-035](docs/adr/035-editable-tables.md); headless 5/5, layout/PDF 7/7, native 4/4, source/installed app 11/11 each; v1 recovery unchanged. Inline images and rich tables remain open |
 | 2026-11-29 | Image resource foundation delivered | [ADR-036](docs/adr/036-owned-image-resources.md); owned RGBA8, shared immutable snapshots/history, deep import and conditional v2 recovery. Inline layout, paint and native input remain open |
+| 2026-11-29 | Reusable native ribbon introduced | fltk-ribbon source/installed 1/1 each; Typelior source/installed 12/12 each; Home/Insert/View/Table tools, context, collapse/focus, light/dark and narrow overflow verified |
 | 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership
@@ -377,3 +378,21 @@ interaction remain later work.
 Current phase 3 evidence: [Typelior progress](../typelior/docs/PHASE3-PROGRESS.md).
 The initial 3.1 body-text profile and 3.2 native painting/scroll/zoom are delivered;
 4.1 input/editing/recovery is in progress; its remaining qualification is listed above. The profile/advanced-feature limits are explicit in docs/LAYOUT.md.
+
+## Native ribbon delivery (2026-11-29)
+
+- [x] Build independent fltk-ribbon Group/Page/Ribbon with FLTK-only dependencies,
+  native keyboard/mnemonics, tab overflow, scrollable groups and contextual ownership.
+- [x] Qualify native construction/destruction, callbacks, focus, resize/collapse and
+  independently installed consumption (1/1 source and installed contracts each).
+- [x] Introduce Home/Insert/View/Table tools in Typelior, sharing existing commands,
+  active-view state, translation and light/dark themes; inspect narrow overflow.
+- [ ] Add remaining table row/column operations and nested table layout/editing.
+- [ ] Add key-tip overlays, full accessibility qualification, style/font galleries
+  and the additional controls as their actual engine commands become available.
+
+Canonical topology already represents nested tables; interactive insertion/layout
+still explicitly rejects them. Word-style nested tables remain a required feature,
+not an intentional permanent limitation of the first rectangular-table profile.
+See [component API](../fltk-ribbon/API.md) and
+[application evidence](../typelior/docs/PHASE4-PROGRESS.md).
