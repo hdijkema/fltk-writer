@@ -22,8 +22,9 @@ shaping, paragraph bidi/fallback, line/page flow and geometry queries are implem
 basic editing, shared windows and automatic recovery are implemented; platform
 IME/system-clipboard qualification and navigation refinements remain open. [Exact scope](docs/LAYOUT.md).
 
-This is the shared roadmap for fltk-writer and Typelior. Implementation belongs to
-the component; application workflows and reference experiments belong to Typelior.
+This is the shared roadmap for Turjan++, fltk-writer and Typelior. The standalone
+turjan-docengine repository owns the engine, fltk-writer owns native widgets, and
+Typelior owns application workflows/storage and integration/reference experiments.
 Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
 
 | Phase | Status | Delivered or next result |
@@ -315,6 +316,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-28 | Workspace relocation verified | [New paths and per-project results](docs/RELOCATION.md); shared SDK roots unchanged |
 | 2026-11-28 | Phase 3.2 native body viewport delivered | [Architecture/API](docs/VIEWPORT.md), installed native/screen-PDF 2/2, canonical output/layout 5/5 and source/installed app 5/5 each; input/recovery remains 4.1 |
 | 2026-11-29 | Phase 4.1 initial editing/recovery and Typelior shell | [Editing contract](docs/EDITING.md), shared native windows and [SQLite recovery](../typelior/docs/RECOVERY.md); platform qualification remains open |
+| 2026-11-29 | Independent Turjan++ engine extracted | [ADR-033](docs/adr/033-independent-engine.md); minimal/full/isolated engine builds, independent widgets and source/installed app 9/9; byte-identical pre-extraction checkpoint |
 
 ## Application test ownership
 

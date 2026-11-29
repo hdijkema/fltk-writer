@@ -1,5 +1,11 @@
 # Architecture proposal
 
+Current repository boundary (2026-11-29): canonical engine implementation now lives
+in turjan-docengine. This repository owns native widgets and temporary engine
+source-compatibility forwards. See [ADR-033](adr/033-independent-engine.md)
+for the current package/ownership contract. Earlier design/milestone detail below
+is retained where it describes valid legacy API or project history.
+
 The current expanded architecture is [design.md](../design.md). This document
 retains the original component-boundary sketch; the native ABI proof and audited
 editor/font gaps are documented in [the source audit](research/engine-audit.md).

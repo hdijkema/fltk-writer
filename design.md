@@ -1,5 +1,11 @@
 # Architecture
 
+Current repository boundary (2026-11-29): canonical engine implementation now lives
+in turjan-docengine. This repository owns native widgets and temporary engine
+source-compatibility forwards. See [ADR-033](docs/adr/033-independent-engine.md)
+for the current package/ownership contract. Earlier design/milestone detail below
+is retained where it describes valid legacy API or project history.
+
 Status: independent C++ core selected in [ADR-019](docs/adr/019-native-cpp-component.md).
 Document transactions/snapshots, canonical story/block topology, optional directed
 shaping/basic headless layout and a diagnostic FLTK view are implemented.

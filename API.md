@@ -1,5 +1,11 @@
 # C++ component API — experimental 0.1
 
+Current repository boundary (2026-11-29): canonical engine implementation now lives
+in turjan-docengine. This repository owns native widgets and temporary engine
+source-compatibility forwards. See [ADR-033](docs/adr/033-independent-engine.md)
+for the current package/ownership contract. Earlier design/milestone detail below
+is retained where it describes valid legacy API or project history.
+
 ## Targets and headers
 
 - `fltk-writer::core`: `<fltk_writer/document.h>`, headless C++20, utf8proc 2.12+.
