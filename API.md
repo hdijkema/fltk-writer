@@ -1,0 +1,275 @@
+# C++ component API — experimental 0.1
+
+## Targets and headers
+
+- `fltk-writer::core`: `<fltk_writer/document.h>`, headless C++20, utf8proc 2.12+.
+- `fltk-writer::view`: `<fltk_writer/view.h>`, optional FLTK 1.4.5 diagnostic widget.
+- `fltk-writer::shaping`: `<fltk_writer/shaping.h>`, optional headless HarfBuzz adapter.
+  Enable FLTK_WRITER_BUILD_SHAPING and request package COMPONENTS shaping.
+- `fltk-writer::layout`: `<fltk_writer/layout.h>`, optional basic paragraph/page flow.
+  Enable FLTK_WRITER_BUILD_LAYOUT and request package COMPONENTS layout.
+
+```cpp
+auto document = std::make_shared<fltk_writer::Document>();
+const auto initial = document->snapshot();
+const auto paragraph = initial->paragraphs.front()->id;
+document->edit("Typing", [&](fltk_writer::Edit& edit) {
+    edit.insert({paragraph, 0}, "Hello");
+    edit.append_paragraph("Second paragraph");
+});
+const auto frozen = document->snapshot(); // safe background input
+document->undo();                         // both operations undo together
+```
+
+Document starts with one empty paragraph. LF is a soft line break inside text;
+split_paragraph creates a structural paragraph boundary. insert/erase use UTF-8
+byte offsets at codepoint boundaries. Input is validated without normalization;
+NUL and CR are rejected. append/split allocate IDs that are never reused, including
+after rollback or undo. join requires adjacent paragraphs and keeps the first ID.
+Position values are transaction-local; retain LiveRange handles for moving
+selections. Ordered story/table/object topology is now implemented; see the structural API
+below. Styled character runs, sections and rich-object layout remain future work.
+
+## Atomicity, history and ownership
+
+`edit(label, action)` modifies a private copy-on-write draft. An exception aborts
+publication/history. IDs consumed by an aborted draft are not reused. The Edit
+reference is valid only inside action. No-op empty insert/erase returns false.
+A successful batch publishes one new revision and one undo entry. undo/redo publish
+fresh monotonic revisions too. A new edit clears redo. `Document(limit)` bounds
+undo count (default 128); clear_history drops history while external snapshots stay
+valid. No disk persistence is implemented.
+
+All commands, history queries and subscriptions run on the construction thread.
+Only snapshot() is callable concurrently; every returned Snapshot is immutable and
+can outlive Document. Document must remain alive while calling its methods. First
+state-vector copies/ID lookups are O(paragraph count), not yet optimized for large
+documents. Do not cast away constness from published data.
+
+## AI and asynchronous commands
+
+```cpp
+const auto request = document->snapshot();
+// A worker/provider reads request and generates a proposal. Later on owner thread:
+document->edit(request->revision, "AI suggestion", [&](fltk_writer::Edit& edit) {
+    edit.insert({paragraph, 0}, "Suggested text: ");
+});
+```
+
+If the revision changed, `RevisionConflict` is thrown **before** action runs. Host
+policy can regenerate, rebase after review or discard the proposal. The library
+does not silently overwrite or automatically merge it. A successful compound
+suggestion is one ordinary undoable batch. No AI provider/network/review UI is
+implemented. See [AI co-writing](docs/AI-COWRITING.md).
+
+## Content notifications
+
+`observe(noexcept_callback, context)` returns a move-only Connection. Retain it
+while its context is alive, then disconnect/destroy it on the owner thread before
+destroying context. Document keeps weak tokens. Callback receives committed before/
+after Snapshots and may read/subscribe/disconnect; mutation during callbacks or
+inside an edit action raises logic_error. Callback must not throw. New listeners
+start on the next publication; disconnected pending recipients are skipped.
+
+## FLTK view
+
+```cpp
+auto* first = new fltk_writer::Fl_Writer_View(10, 10, 400, 250, document);
+auto* other = new fltk_writer::Fl_Writer_View(420, 10, 400, 250, document);
+```
+
+FLTK's parent owns both widgets; widgets share the document. Selection/scroll are
+independent. Host commands update both through scoped subscriptions. Mouse/arrow
+navigation chooses paragraphs; select_paragraph(id) supports host navigation.
+Removed IDs fall back to the first paragraph in this diagnostic view. No logical
+text caret, shaping, page layout, IME, rich text or editor input is present yet.
+The row renderer is an inspector, not the planned document-layout implementation.
+
+## Errors
+
+Invalid text/ranges/adjacency: invalid_argument/out_of_range. Wrong owner/reentrant
+commands: logic_error. Stale proposals: RevisionConflict. Exhaustion: overflow_error.
+Allocation failures propagate before publication. Callbacks are noexcept contracts.
+API/ABI stability and general DOCX/Word compatibility are not claimed for 0.1.
+
+## Live ranges and Unicode navigation (phase 2)
+
+`Document::track(TextRange)` registers transient view metadata without changing
+content revision/history. Endpoints contain a Position plus `Affinity::before` or
+`after`. Insertion at that exact position leaves a before endpoint in front and
+moves an after endpoint past inserted bytes. Reversed selections are allowed.
+`LiveRange::value()` returns the current value on the creating thread; copies
+share the same tracked selection. To move a selection, track a replacement range
+and release the old handle. A handle can outlive Document as a frozen value.
+
+Insert/delete/split/join maps update all endpoints before content observers run.
+Deletion collapses covered endpoints to its start. Undo restores their exact
+pre-deletion coordinates; redo restores the matching later endpoints. Ranges
+created after an edit use inverse maps on undo and are then bookmarked for exact
+redo, including an undone append. Split equality follows affinity; join keeps the
+first paragraph ID. Undo append maps late endpoints to the preceding paragraph's
+end. Aborted transactions do not move ranges. Connections and ranges retain no
+owning Document pointer. Live ranges are not persistent comments/review metadata.
+
+`grapheme_boundaries(text)` returns byte boundaries for extended grapheme clusters
+using utf8proc's stateful algorithm. Use these for future caret/backspace behavior.
+Low-level Edit still accepts any valid codepoint boundary, allowing explicit
+combining-mark operations without normalization. Tracking also accepts codepoint
+boundaries, so hosts must choose grapheme boundaries for user-facing selections.
+The diagnostic FLTK view still selects paragraph IDs; it has no text caret yet.
+
+## Initial style and physical input model
+
+`<fltk_writer/style.h>` defines authored dimensions as signed integer twips
+(1/1440 inch, 20 twips/point). `DocumentState::page` holds positive page dimensions
+and nonnegative margins with a positive body. `Edit::set_page` validates before
+changing the draft. Zoom/widget dimensions never enter this data.
+
+`Paragraph::style` is a resolved whole-paragraph value: font-family request,
+physical font size, bold/italic, alignment, before/after spacing, side/first-line
+indents, explicit left tabs and page-break-before. Font requests do not prove the
+face is installed; layout must later record resolved font file/hash/face/fallback.
+`set_style` validates and replaces the value. Split copies the style to both halves;
+join keeps the first style; append starts with defaults. Formatting/page changes
+share ordinary atomic undo and snapshots; equal values do not commit.
+
+Character and layout groups each record a StyleOrigin plus a display style name.
+This is group-level provenance only: named styles are copied values, not dynamic
+links. Cascading inheritance, per-property origins, mixed character runs, authored language and style-sheet
+mutation remain future work. Optional bidi/shaping/layout APIs are described below. This small implemented
+contract must not be mistaken for complete Word style semantics.
+
+## Bookmarks and semantic fields (initial profile)
+
+`Edit::add_bookmark(name, range)` returns a stable BookmarkId. Names are unique by
+exact UTF-8 bytes (no normalization), nonempty, without NUL/CR/LF/TAB. Endpoints
+follow insertion affinity and may span/reverse across paragraphs. Bookmarks are
+snapshot-owned content, distinct from transient view LiveRange handles. Insert,
+erase, split/join and undo transform/restore them atomically with authored text.
+Text deletion collapses covered endpoints. IDs use the document's monotonic object
+allocator alongside paragraph/field IDs; IDs consumed by aborted actions are lost.
+
+`add_field(kind, anchor, target)` returns a FieldId for bookmark_text (REF),
+bookmark_page (PAGEREF), page (PAGE) or num_pages (NUMPAGES). Reference targets must
+exist at creation; page/total fields cannot take a target. `remove_bookmark` leaves
+referencing fields explicitly unresolved; a same-name replacement never rebinds
+old IDs. `remove_field` removes only the field. Missing IDs and invalid anchors/
+kinds/names/targets reject the whole action if the exception escapes it.
+
+Include `<fltk_writer/fields.h>` for read-only evaluate_field. It returns resolved,
+needs_layout or missing_target, without modifying text/history. REF projects plain
+authored text, LF between paragraphs, and does not expand nested fields. Page fields
+require a caller-supplied FieldLayout with current revision and physical page bounds.
+A stale context raises RevisionConflict, even after undo restores the same text.
+Displayed numbers and physical page count are separate. Different header/footer
+occurrences can display different PAGE values from the same authored field.
+
+This is semantic foundation code, not a complete Word field engine or an inline
+run/caret model. Decimal numbers only; no numbering format switches, recursive
+fields, field-aware pagination/UI, import/export or disk persistence yet. See
+[fields and structured objects](docs/FIELDS-AND-OBJECTS.md) for text boxes, separate
+stories, page-number convergence and the remaining rich-layout work.
+
+## Unicode data profile
+
+`unicode_version() noexcept` returns the dependency-owned, process-lifetime UTF-8
+version string (currently `18.0.0`); the caller must not free it. It does not mutate
+a document or normalize text. This lets hosts record the actual data profile with
+fixtures. The qualified dependency is utf8proc 2.12.0; future upgrades need renewed
+conformance and layout evidence, even when accepted by CMake's minimum version.
+
+## Canonical structure (phase 3.1)
+
+Include structure.h (also included by document.h). DocumentState now owns stories,
+tables and anchored objects. paragraphs is a storage registry; Story::blocks own
+order. body_story is reserved zero; initial paragraph ID 1 and append_paragraph(text)
+remain compatible. append_paragraph(story,text), insert_table, add_anchored_object,
+link_text_box and structural removals share ordinary atomic history. Edit::state()
+exposes a borrowed read-only draft; retain IDs rather than references across changes.
+
+Each story has direct paragraph blocks and optional tables. Cells own independent
+stories; linked text frames share one story; notes have separate content. Snapshot
+lookups find_story/find_table/find_object/find_paragraph return borrowed values;
+unknown IDs throw out_of_range. validate_structure rejects ambiguous/orphaned/cyclic
+topology before publication. Cross-story ranges/joins reject; REF follows direct
+story order and explicitly rejects intervening tables in this plain-text profile.
+Removing a used object anchor rejects until the attached object is removed.
+
+See [STORIES.md](docs/STORIES.md) for example code, deletion/late-range history,
+compatibility, ownership and current limits. No object layout/image assets are
+implied by this topology. Nothing is serialized by these new operations yet.
+
+## Directed-run shaping (phase 3.1)
+
+FontFace(span<uint8_t>, face_index) copies immutable font bytes. Copies share those
+bytes/immutable native face; each shape_run creates its own mutable native font
+and buffer, permitting independent worker calls. bytes() is borrowed for the shared
+face's lifetime; no public HB/Cairo/FT types escape. A moved-from handle is only
+assignable/destructible. The host supplies exact fonts rather than a family guess.
+
+shape_run(face,text,size,properties) consumes explicit direction, ISO15924 script
+and language, returning owned original UTF-8, visual-order glyphs with logical byte
+clusters, grapheme boundaries, twip advances/offsets and signed y-up font extents.
+Missing glyphs remain ID zero and their unique logical missing_clusters are reported;
+there is no silent fallback. LF/TAB, invalid text/font/index/size/properties reject.
+The shaper does not mutate Document or invent pixel-dependent metrics.
+
+Paragraph bidi/itemization, resolved fallback, styled runs, line/page flow,
+ligature caret geometry and hit testing are not implemented by shape_run. See
+[the installed adapter tests](../typelior/tests/shaping/README.md).
+
+## Initial paragraph/page layout (phase 3.1)
+
+Enable FLTK_WRITER_BUILD_LAYOUT and request COMPONENTS layout to link the separate
+fltk-writer::layout target. FontBinding matches family/bold/italic to ordered explicit
+FontFace fallback values. layout_document(snapshot,bindings,options) returns a retained
+source snapshot, named data/profile, pages, lines, final glyphs, caret/selection cells
+and overflow diagnostics. It does not discover fonts, mutate history or use a GUI.
+
+hit_test(result,page,x,y) uses physical twips and returns an actual page/line/stop
+identity plus logical Position. selection_boxes accepts valid body grapheme endpoints,
+including reversed ranges, and returns visual rectangles. Ambiguous bidi/wrap carets
+remain distinct; internal ligature carets without usable GDEF data are marked
+approximate. A painter consumes run.x, line.baseline and glyph advances/offsets:
+convert twips to its output units, subtract font offset_y, and never reshape/reflow.
+
+The [exact basic profile](docs/LAYOUT.md) includes natural lines/pages, tabs/soft
+breaks, spacing/indents/alignment and bidi/fallback. It rejects rich topology/inline
+fields and RTL/justified tabs explicitly. Word fidelity, arbitrary script/font
+qualification and incremental layout are not implied. The separately documented
+native page widget below consumes this exact initial profile.
+
+## Paginated native view and canonical output
+
+The optional `fltk-writer::paged-view` target exposes `paged_view.h` and the shared
+`LayoutSession` from `layout_session.h`. A session observes one Document and owns
+one background full-layout worker; views poll its immutable current result. Edits
+cancel/coalesce obsolete work. `result()` returns null while pending/failed and
+`error()` reports a current failure. Destroying the final session joins its worker.
+
+`Fl_Paged_Writer_View` owns independent zoom/scroll/selection/cache state.
+`page_rectangle` and `hit_at` share the physical-to-screen transform. Zoom affects
+sampling only. Select/drag uses tracked body grapheme ranges; stale geometry never
+accepts a hit. FLTK's parent owns its heap widgets. Session/widget operations stay
+on the GUI/Document thread; worker inputs are immutable.
+
+The separate headless `fltk-writer::renderer` target exposes `render.h`:
+`PageRenderer::rasterize` returns owned clipped RGB pixels and `write_pdf` writes
+positioned text with embedded fonts to an explicit destination. Each renderer is
+thread-confined. Raster dimensions/size are bounded; no output reshapes/reflows.
+The complete [viewport contract](docs/VIEWPORT.md) describes errors, memory bounds,
+cancellation, DPI, lifetimes and limits. Text input/recovery remain step 4.1.
+
+## Initial body editing and checkpoints
+
+TextEditor (text_editor.h, core target) owns view-local selection and commands over
+Document. It provides plain replacement, grapheme deletion/movement, hard/soft
+breaks, selected text, typing groups and guarded composition replacement. The
+paged view now routes native keyboard/composition/clipboard to those commands and
+provides caret painting/reveal plus read-only mode. See [EDITING.md](docs/EDITING.md)
+for exact support and the outstanding platform/input qualification.
+
+Document::checkpoint returns a coherent immutable state plus allocator frontier.
+Document(checkpoint) validates/deep-copies that state into a fresh owner/history.
+The host owns versioning, encoding and SQLite; no persistence dependency is added
+to writer. Grouped edits coalesce undo while preserving each published revision.

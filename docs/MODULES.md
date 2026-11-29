@@ -1,0 +1,79 @@
+# Module map
+
+The current component has a C++ document core and an optional diagnostic FLTK view.
+The older Rust probe remains independent research code. Upstream checkouts and
+Cargo products live under ignored `build/research` and are unmodified.
+
+| Maintained source | Responsibility | Design |
+| --- | --- | --- |
+| [document.h](../include/fltk_writer/document.h) | Public model/transaction/snapshot/observer contract | [design](../include/fltk_writer/document.h.design.md) |
+| [document.cpp](../src/document.cpp) | COW operations, atomic publication, history, revision checks | [design](../src/document.cpp.design.md) |
+| [style.h](../include/fltk_writer/style.h) | Resolved style/physical page inputs | [design](../include/fltk_writer/style.h.design.md) |
+| [style.cpp](../src/style.cpp) | Validate authored inputs before publication | [design](../src/style.cpp.design.md) |
+| [view.h](../include/fltk_writer/view.h) | Diagnostic FLTK binding/selection API | [design](../include/fltk_writer/view.h.design.md) |
+| [view.cpp](../src/view.cpp) | Scoped subscription and visible paragraph drawing | [design](../src/view.cpp.design.md) |
+| [CMakeLists.txt](../CMakeLists.txt) | Core/view targets, tests and install exports | [design](../CMakeLists.txt.design.md) |
+| [Package config](../cmake/fltk-writer-config.cmake.in) | Separate installed core/view discovery | [design](../cmake/fltk-writer-config.cmake.in.design.md) |
+| [component.cpp](../examples/component.cpp) | Host example with two views and commands | [design](../examples/component.cpp.design.md) |
+| [Document tests](../tests/document.cpp) | Atomicity/history/Unicode/AI/thread contracts | [design](../tests/document.cpp.design.md) |
+| [View tests](../tests/view.cpp) | Native shared-state/lifetime and PNG capture | [design](../tests/view.cpp.design.md) |
+| [Consumer CMake](../tests/consumer/CMakeLists.txt) | Installed target/dependency verification | [design](../tests/consumer/CMakeLists.txt.design.md) |
+| [Consumer](../tests/consumer/main.cpp) | External core/view API usage | [design](../tests/consumer/main.cpp.design.md) |
+| [poc/main.cpp](../poc/main.cpp) | C++ ownership and static ABI integration | [design](../poc/main.cpp.design.md) |
+| [poc/CMakeLists.txt](../poc/CMakeLists.txt) | Independent probe build/CTest | [design](../poc/CMakeLists.txt.design.md) |
+| [poc/inspect_abi.py](../poc/inspect_abi.py) | Shared ABI behavior and exploratory timing | [design](../poc/inspect_abi.py.design.md) |
+
+Architecture/data flow: [design.md](../design.md). Build instructions and observed
+results: [poc/README.md](../poc/README.md). Source-level engine responsibilities:
+[audit](research/engine-audit.md). New source, CMake, CSS or SQL files must acquire
+adjacent `<filename>.design.md` documents; unmodified third-party files are exempt.
+
+- [fields.h](../include/fltk_writer/fields.h): pure semantic-field/context API,
+  [design](../include/fltk_writer/fields.h.design.md).
+- [fields.cpp](../src/fields.cpp): ID lookup, bookmark extraction and page-value
+  projection, [design](../src/fields.cpp.design.md).
+
+
+- [structure.h](../include/fltk_writer/structure.h): authored story/block topology,
+  [design](../include/fltk_writer/structure.h.design.md).
+- [structure.cpp](../src/structure.cpp): immutable lookup and graph validation,
+  [design](../src/structure.cpp.design.md).
+- [structure_edit.cpp](../src/structure_edit.cpp): atomic graph operations/deletion,
+  [design](../src/structure_edit.cpp.design.md).
+- [shaping.h](../include/fltk_writer/shaping.h): optional directed-run/font API,
+  [design](../include/fltk_writer/shaping.h.design.md).
+- [shaping.cpp](../src/shaping.cpp): worker-local HB adapter over immutable bytes,
+  [design](../src/shaping.cpp.design.md).
+
+- [layout.h](../include/fltk_writer/layout.h): optional headless page/geometry API,
+  [design](../include/fltk_writer/layout.h.design.md).
+- [layout.cpp](../src/layout.cpp): paragraph analysis, full flow and queries,
+  [design](../src/layout.cpp.design.md).
+- [FindFriBidi.cmake](../cmake/FindFriBidi.cmake): static SDK discovery,
+  [design](../cmake/FindFriBidi.cmake.design.md).
+- [libunibreak packaging](../cmake/libunibreak/CMakeLists.txt): explicit standalone
+  source build/test/install, [design](../cmake/libunibreak/CMakeLists.txt.design.md).
+
+- [layout_session.h](../include/fltk_writer/layout_session.h) and
+  [implementation](../src/layout_session.cpp): shared worker/current-revision
+  publication, [API design](../include/fltk_writer/layout_session.h.design.md),
+  [implementation design](../src/layout_session.cpp.design.md).
+- [render.h](../include/fltk_writer/render.h) and [render.cpp](../src/render.cpp):
+  bounded RGB and positioned PDF, [API design](../include/fltk_writer/render.h.design.md),
+  [implementation design](../src/render.cpp.design.md).
+- [paged_view.h](../include/fltk_writer/paged_view.h) and
+  [paged_view.cpp](../src/paged_view.cpp): reusable page widget,
+  [API design](../include/fltk_writer/paged_view.h.design.md),
+  [implementation design](../src/paged_view.cpp.design.md).
+- [FindWriterCairo.cmake](../cmake/FindWriterCairo.cmake): explicit static SDK,
+  [design](../cmake/FindWriterCairo.cmake.design.md).
+
+[Viewport architecture](VIEWPORT.md) traces commands through snapshots/workers and
+independent windows. [Relocation evidence](RELOCATION.md) records the moved workspace.
+
+- [text_editor.h](../include/fltk_writer/text_editor.h),
+  [API design](../include/fltk_writer/text_editor.h.design.md),
+  [implementation](../src/text_editor.cpp), [design](../src/text_editor.cpp.design.md):
+  canonical body commands and view-local selection/grouping.
+- [Editing architecture and qualification](EDITING.md) traces native events through
+  transactions, other windows, layout and host recovery.

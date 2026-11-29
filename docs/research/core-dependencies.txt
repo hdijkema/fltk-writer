@@ -1,0 +1,74 @@
+﻿s1engine-c v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\ffi\c) | Apache-2.0
+s1engine v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1engine) | Apache-2.0
+s1-format-docx v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-format-docx) | Apache-2.0
+base64 v0.22.1 | MIT OR Apache-2.0
+quick-xml v0.37.5 | MIT
+memchr v2.8.0 | Unlicense OR MIT
+s1-model v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-model) | Apache-2.0
+s1-ooxml v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-ooxml) | Apache-2.0
+quick-xml v0.37.5 | MIT (*)
+thiserror v2.0.18 | MIT OR Apache-2.0
+thiserror-impl v2.0.18 (proc-macro) | MIT OR Apache-2.0
+proc-macro2 v1.0.106 | MIT OR Apache-2.0
+unicode-ident v1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0
+quote v1.0.45 | MIT OR Apache-2.0
+proc-macro2 v1.0.106 | MIT OR Apache-2.0 (*)
+syn v2.0.117 | MIT OR Apache-2.0
+proc-macro2 v1.0.106 | MIT OR Apache-2.0 (*)
+quote v1.0.45 | MIT OR Apache-2.0 (*)
+unicode-ident v1.0.24 | (MIT OR Apache-2.0) AND Unicode-3.0
+zip v2.4.2 | MIT
+crc32fast v1.5.0 | MIT OR Apache-2.0
+cfg-if v1.0.4 | MIT OR Apache-2.0
+displaydoc v0.2.5 (proc-macro) | MIT OR Apache-2.0
+proc-macro2 v1.0.106 | MIT OR Apache-2.0 (*)
+quote v1.0.45 | MIT OR Apache-2.0 (*)
+syn v2.0.117 | MIT OR Apache-2.0 (*)
+flate2 v1.1.9 | MIT OR Apache-2.0
+crc32fast v1.5.0 | MIT OR Apache-2.0 (*)
+miniz_oxide v0.8.9 | MIT OR Zlib OR Apache-2.0
+adler2 v2.0.1 | 0BSD OR MIT OR Apache-2.0
+simd-adler32 v0.3.9 | MIT
+indexmap v2.14.0 | Apache-2.0 OR MIT
+equivalent v1.0.2 | Apache-2.0 OR MIT
+hashbrown v0.17.1 | MIT OR Apache-2.0
+memchr v2.8.0 | Unlicense OR MIT
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+zopfli v0.8.3 | Apache-2.0
+bumpalo v3.20.2 | MIT OR Apache-2.0
+crc32fast v1.5.0 | MIT OR Apache-2.0 (*)
+log v0.4.29 | MIT OR Apache-2.0
+simd-adler32 v0.3.9 | MIT
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+zip v2.4.2 | MIT (*)
+s1-format-md v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-format-md) | Apache-2.0
+pulldown-cmark v0.12.2 | MIT
+bitflags v2.11.1 | MIT OR Apache-2.0
+getopts v0.2.24 | MIT OR Apache-2.0
+unicode-width v0.2.2 | MIT OR Apache-2.0
+memchr v2.8.0 | Unlicense OR MIT
+pulldown-cmark-escape v0.11.0 | MIT
+unicase v2.9.0 | MIT OR Apache-2.0
+s1-model v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-model) | Apache-2.0
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+s1-format-odt v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-format-odt) | Apache-2.0
+quick-xml v0.37.5 | MIT (*)
+s1-model v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-model) | Apache-2.0
+s1-odf v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-odf) | Apache-2.0
+quick-xml v0.37.5 | MIT (*)
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+zip v2.4.2 | MIT (*)
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+zip v2.4.2 | MIT (*)
+s1-format-txt v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-format-txt) | Apache-2.0
+encoding_rs v0.8.35 | (Apache-2.0 OR MIT) AND BSD-3-Clause
+cfg-if v1.0.4 | MIT OR Apache-2.0
+s1-model v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-model) | Apache-2.0
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+s1-model v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-model) | Apache-2.0
+s1-odf v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-odf) | Apache-2.0 (*)
+s1-ooxml v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-ooxml) | Apache-2.0 (*)
+s1-ops v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-ops) | Apache-2.0
+s1-model v0.2.0 (C:\devel\FLTK\fltk-writer\build\research\core\crates\s1-model) | Apache-2.0
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)
+thiserror v2.0.18 | MIT OR Apache-2.0 (*)

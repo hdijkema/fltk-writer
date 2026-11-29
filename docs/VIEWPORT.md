@@ -1,0 +1,90 @@
+# Native paginated view
+
+Step 3.2 adds three concrete pieces to the existing model/layout architecture:
+
+```mermaid
+flowchart LR
+    D[Document edit / undo] --> S[Immutable snapshot]
+    S --> W[Shared LayoutSession worker]
+    W --> L[Canonical LayoutResult]
+    L --> A[FLTK view A: zoom / scroll / selection]
+    L --> B[FLTK view B: zoom / scroll / selection]
+    L --> P[PageRenderer: bitmap / PDF]
+    A --> P
+    B --> P
+```
+
+The model and paginated widget remain in this repository. Typelior supplies fonts,
+commands and integration tests. Diagnostic `Fl_Writer_View` stays available as a
+separate lightweight target; its row metrics never drive document layout.
+
+## Public use and ownership
+
+```cpp
+#include <fltk_writer/paged_view.h>
+auto session = std::make_shared<fltk_writer::LayoutSession>(document, fonts);
+auto* view = new fltk_writer::Fl_Paged_Writer_View(0, 0, 800, 700, session);
+view->zoom(1.0);
+```
+
+Construct inside a current FLTK group, which owns the widget. The session shares
+the document and the fixed font plan. Multiple widgets/windows share one session;
+their selection, scroll positions, zoom and workspace appearance are independent.
+Create/use/destroy the session and widgets on the document/GUI owner thread.
+
+Document changes replace a single pending snapshot and cancel obsolete work.
+The worker reads immutable data, performs no GUI calls and publishes only a result
+whose snapshot is still current. Its final owner disconnects and joins it.
+Cancellation is cooperative; a third-party shaping/analysis call is not preempted.
+A widget polls via a scoped timer. Old geometry is unavailable for hit testing as
+soon as the document changes. Errors retain authored content and are displayed.
+
+At zoom 1.0, one physical inch maps to 96 FLTK logical pixels. Paper positions
+include the view's scroll offset; page gaps/borders have fixed logical dimensions.
+`page_rectangle` returns absolute logical coordinates, and `hit_at` applies the
+inverse transform to canonical twip carets. Paper origins round by at most half a
+logical pixel for drawing. Zoom never calls the layout engine or changes breaks.
+Monitor scale changes only raster density. Moving between monitor scales is
+implemented; a multiple-monitor DPI campaign has not been performed.
+
+Mouse press/drag creates a tracked text selection, displayed as rectangle outlines.
+Edits/undo transform it through the existing Document authority. On layout refresh,
+endpoints snap to current grapheme boundaries if an edit joined combining marks.
+Ctrl+wheel zooms; wheel and native scrollbars move; PageUp/Down scroll by a viewport.
+Dragging through page gaps keeps the last valid endpoint. There is no blinking
+editing caret, typing, IME, clipboard or drag autoscroll yet (step 4.1).
+
+## Rendering and memory
+
+`PageRenderer` consumes canonical glyph IDs and exact retained font bytes with
+Cairo/FreeType. Both RGB and PDF use these positions; neither backend reshapes or
+repaginates. PDF includes font subsets and text mappings. The explicit filesystem
+destination belongs to the host; a failed write can leave a partial file. There is
+no save/recovery policy hidden in the component.
+
+Only intersecting pages and 256-logical-pixel tiles are drawn. Each view's LRU cache
+holds at most 16 MiB of owned RGB data, with device-density samples. This bound
+excludes a temporary new raster, Cairo/FreeType resources and native image caches;
+it is not a process-memory guarantee. Rendering visible tiles happens on the GUI
+thread. Background full layout is implemented; incremental layout, asynchronous
+raster scheduling and representative long-document measurements remain later work.
+
+## Build and package boundary
+
+Enable `FLTK_WRITER_BUILD_PAGED_VIEW=ON`; this enables renderer, layout and shaping.
+Supply independently built FLTK, utf8proc, HarfBuzz, FriBidi, UniBreak, FreeType and
+Cairo SDKs. `CAIRO_ROOT` names the qualified static Cairo SDK; `FriBidi_ROOT` names
+its SDK. Other packages use `CMAKE_PREFIX_PATH` or their package DIR variables.
+No normal build downloads libraries or fonts.
+
+Installed consumers request `COMPONENTS paged-view` and link
+`fltk-writer::paged-view`. `COMPONENTS renderer` exposes
+`fltk-writer::renderer` independently of FLTK. Core-only requests do not discover
+or link the rendering stack. See [ADR-030](adr/030-native-page-viewport.md).
+The API remains experimental 0.1; the cancellation parameter changes the layout
+symbol, so rebuild/reinstall consumers together rather than mix older libraries.
+
+The declared [basic-flow-v1 limits](LAYOUT.md) continue to apply. Native pages do
+not imply rich-object layout, DOCX import/export, complete editing or Word parity.
+Verification belongs to [Typelior's viewport suite](../../typelior/tests/viewport/README.md)
+and its existing independent four-page output test.

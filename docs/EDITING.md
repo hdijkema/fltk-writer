@@ -1,0 +1,95 @@
+# Initial native editing profile (step 4.1)
+
+The paged widget now edits the canonical body paragraphs. Each view owns a
+`TextEditor` with one tracked selection over a shared Document. Typelior supplies
+application commands, chrome, translations and recovery storage.
+
+```mermaid
+flowchart LR
+    K[FLTK key / compose / paste] --> E[View-local TextEditor]
+    E --> T[One Document transaction]
+    T --> R[Live ranges and immutable revision]
+    R --> L[Shared background layout]
+    R --> S[Host checkpoint worker]
+    L --> V[Independent window caret / selection / scroll]
+```
+
+## Commands and history
+
+Typing replaces the current selection atomically. Enter splits a paragraph;
+Shift+Enter stores an LF soft break inside it. Tab inserts an authored tab.
+Backspace/Delete remove whole extended graphemes or join adjacent paragraphs.
+Selected multi-paragraph text can be replaced as one operation; intermediate
+tables reject explicitly. The first retained paragraph supplies the resulting
+paragraph style. Clipboard text preserves whitespace and normalizes CRLF/CR to
+paragraph boundaries; plain text cannot preserve the soft/hard-break distinction.
+Rich clipboard formats are not implemented.
+
+`Document::new_edit_group` allocates a transient document-local token.
+`edit_grouped` merges consecutive history entries for that token while publishing
+every individual revision normally. Another command/view, undo or redo closes the
+merge chain. TextEditor groups typing within one second and breaks grouping on
+navigation, selection, paste and paragraph commands. Original range identities and
+the complete sequence of primitive mutation maps remain available for exact undo.
+No background worker is allowed to write the Document.
+
+## Caret and input boundary
+
+The native canvas shows a blinking insertion caret and transient selection
+outlines. Mouse dragging selects; Shift extends from the anchor. Left/Right move
+logical graphemes, Home/End use line boundaries, Ctrl+Home/End use document ends,
+and Up/Down keep a preferred physical x across lines/pages. Shift extends these
+movements. PageUp/PageDown and scrollbars navigate the viewport.
+
+Caret/hit geometry comes only from the current LayoutResult. Vertical/line
+navigation waits for a current result in the sense that a key received while it
+is unavailable currently has no effect; queued vertical navigation is still open.
+Logical typing/deletion/horizontal movement remain available during background
+layout. Full recomputation can briefly display the pending message. Input latency,
+word navigation, visual bidi navigation, drag autoscroll and rich character-run
+formatting are not yet qualified/implemented.
+
+FLTK `compose` supplies UTF-8 replacement bytes. The adapter calls it before
+shortcut interpretation to preserve AltGr text, and uses `fl_set_spot` for the
+candidate position plus reset on focus/navigation. TextEditor rejects a replacement
+if another view changed the revision/caret after its previous composition span.
+The inspected Windows driver delivers committed UTF-8 and resets compose state.
+Actual Windows candidate UI/dead-key OS delivery, CJK fallback font availability,
+marked-text cancellation and macOS/Linux input methods still need qualification.
+The automatic event-payload tests do not claim those checks have passed.
+
+Copy/cut/paste use FLTK's clipboard service. Normal commands select clipboard 1;
+isolated tests select clipboard 0, inspected to remain inside the Windows process.
+The user clipboard is never replaced by tests. System clipboard interoperability
+with other applications remains a separate manual qualification.
+
+## Ownership and host APIs
+
+`Fl_Paged_Writer_View` defaults to editable. `editable(false)` prevents mutation
+while leaving navigation/copy available. `insert_text`, `select_all`,
+`copy_selection`, `cut_selection`, `paste` and `focus_editor` are host commands.
+`editor()` exposes headless commands for advanced host use; callers using it
+directly remain responsible for immediate UI selection notifications/reveal.
+All run on the GUI/Document owner thread. FLTK owns widget children; each view
+shares its session/document. Scoped timers and joined workers retain their
+existing lifetime contracts.
+
+Typelior's View/New window creates another real native window sharing session and
+history. Closing it releases the widgets through FLTK's deferred deletion path.
+Closing the application first flushes automatic recovery. Theme and translated UI
+labels change no authored document geometry. Host translation callbacks can wrap
+gettext; a complete catalog/runtime distribution is not bundled at this stage.
+
+## Recovery import boundary
+
+`Document::checkpoint()` captures one snapshot and the current allocator frontier
+on the owner thread. `Document(checkpoint)` creates a new independent owner/history,
+deep-copies allocations and validates text/styles/topology/metadata/frontier before
+publication. IDs retired by undo remain unavailable after recovery. It never
+restores a C++ memory image or live selections. The host encodes the checkpoint;
+the generic engine has no SQLite dependency. See
+[Typelior recovery](../../typelior/docs/RECOVERY.md).
+
+Step 4.1 remains **in progress** until the outstanding platform/input qualification
+is complete. The basic editing/recovery implementation and its automated evidence
+are usable; this is not complete Word-compatible input or document interchange.

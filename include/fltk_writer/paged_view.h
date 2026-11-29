@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+#pragma once
+#include "fltk_writer/layout_session.h"
+#include "fltk_writer/text_editor.h"
+#include <FL/Fl_Group.H>
+#include <optional>
+
+namespace fltk_writer {
+struct PageRectangle { double x, y, width, height; }; // Absolute FLTK logical pixels.
+
+// goal: Display canonical pages with independent scroll, zoom and text selection.
+// pre: All widget operations on the FLTK/Document owner thread. Parent owns the
+//      widget; it shares its session/document. Editing is enabled by default.
+// result: Native page editing, tracked selection, keyboard/compose/clipboard and zoom.
+// internals: Poll shared background layout; cache only visible 256-pixel tiles
+//            within 16 MiB per view. Authored geometry remains in physical twips.
+class Fl_Paged_Writer_View : public Fl_Group {
+public:
+    Fl_Paged_Writer_View(int x, int y, int width, int height,
+                        std::shared_ptr<LayoutSession> session, const char* label = nullptr);
+    ~Fl_Paged_Writer_View() override;
+    std::shared_ptr<LayoutSession> session() const noexcept;
+    std::shared_ptr<const LayoutResult> layout() const noexcept;
+    // 1.0 = 96 logical pixels/inch. Range .25..4; invalid values throw unchanged.
+    double zoom() const noexcept;
+    void zoom(double factor);
+    void fit_width();
+    void scroll_to(double x, double y); // Clamped logical pixels; finite values only.
+    double scroll_x() const noexcept;
+    double scroll_y() const noexcept;
+    void dark_workspace(bool dark); // Paper/content remain unchanged.
+    bool dark_workspace() const noexcept;
+    // Null in page gaps, outside the canvas or while current layout is pending.
+    std::optional<Hit> hit_at(double x, double y) const;
+    PageRectangle page_rectangle(std::size_t page) const;
+    // Endpoints must be current body grapheme boundaries. Selection is a tracked
+    // live range; view callbacks fire on mouse changes, not document mutations.
+    void select(TextRange range);
+    TextRange selection() const;
+    ParagraphId selected_paragraph() const;
+    void select_paragraph(ParagraphId paragraph);
+    bool editable() const noexcept;
+    void editable(bool enabled);
+    TextEditor& editor() noexcept; // Owner-thread commands; refresh redraws published edits.
+    void insert_text(std::string_view text); // Same command boundary as native input/paste.
+    void copy_selection(int clipboard = 1);
+    void cut_selection(int clipboard = 1);
+    void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.
+    void focus_editor();
+    void select_all();
+    void pending_label(std::string text); // Host-translated pending-layout message, copied.
+    std::size_t cached_bytes() const noexcept;
+    std::string error() const;
+    void refresh(); // Nonblocking poll, also called by the widget's scoped timer.
+    void resize(int x, int y, int width, int height) override;
+private:
+    struct Data;
+    std::unique_ptr<Data> data_;
+    static void tick(void* context);
+};
+} // namespace fltk_writer

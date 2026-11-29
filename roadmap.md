@@ -1,0 +1,335 @@
+# Implementation roadmap — three levels
+
+Structure: **phase -> work package -> concrete action/acceptance**. Current
+direction is [ADR-019](docs/adr/019-native-cpp-component.md): an independent C++
+component, UTF-8 throughout, native FLTK views, Scheme and optional AI co-writing.
+Make or Reuse Open Source applies to every selected facility. Word is a reference
+for declared behavior; building, using and mandatory tests remain independent of it.
+
+Phases 1 and 2 are complete within their stated foundation/research scope. Phase 3
+is complete for the initial basic body profile and native viewport; later phases
+remain planned. [Evidence and limits](../typelior/docs/PHASE2-RESULTS.md).
+Small early probes of tables/floats/notes/review prevent the simple prototype from
+hardcoding assumptions that make the full processor impossible. They are not an
+attempt to finish all those features before basic editing works.
+
+## Progress at a glance
+
+Last updated: **2026-11-29**. Current position: phases 1 and 2 are complete within
+their stated scope; **3.1 is complete for the initial basic body-text profile**. Canonical topology,
+shaping, paragraph bidi/fallback, line/page flow and geometry queries are implemented.
+**3.2 is complete for the initial native body-text viewport. 4.1 is in progress:**
+basic editing, shared windows and automatic recovery are implemented; platform
+IME/system-clipboard qualification and navigation refinements remain open. [Exact scope](docs/LAYOUT.md).
+
+This is the shared roadmap for fltk-writer and Typelior. Implementation belongs to
+the component; application workflows and reference experiments belong to Typelior.
+Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
+
+| Phase | Status | Delivered or next result |
+| --- | --- | --- |
+| 1. Component foundation | Complete | Atomic UTF-8 document, snapshots/history, diagnostic shared views and installed packages |
+| 2. Model contracts/reference tests | Complete within model/research scope | Tracked ranges, resolved styles/page inputs, bookmarks/fields, qualified dependency probes and Word references |
+| 3. Headless layout/paginated view | Complete for initial basic body profile | Canonical topology/layout, shared background worker, native page painting/scroll/zoom/selection and independent bitmap/PDF/screen proof |
+| 4. Usable editor/interoperability | 4.1 in progress | Native basic text commands/caret, shared windows, Office chrome and SQLite recovery implemented; platform input qualification remains open; 4.2 DOCX/AI planned |
+| 5. Incremental layout/book typography | Planned | Measured incremental behavior, Dutch book rules and qualified book PDF output |
+| 6. Rich objects/review | Planned; early structure probe complete | Production tables/floats/text boxes/notes, comments and tracked changes |
+| 7. Scheme/AI programmability | Planned; stale-write rejection implemented | Shared document commands for Scheme and optional AI providers |
+| 8. Anathrion/release qualification | Planned | ZC4 adapter, preserved SQLite compatibility, portability and distribution qualification |
+
+Completed research does not mean the corresponding production feature exists.
+Initial native text-caret editing is implemented. There is currently no writer
+DOCX importer/exporter, Scheme runtime or AI provider. The native paginated viewport is implemented. Basic headless
+pagination is implemented; rich-object layout is still later work. No Word parity or performance target is
+claimed as achieved.
+
+## 1. Reusable component foundation — implemented
+
+### 1.1 Canonical C++ document
+
+- UTF-8 validation, stable paragraph IDs, explicit paragraph split/join and LF soft
+  breaks; atomic edits, shared immutable snapshots and bounded undo/redo.
+- Acceptance achieved: failed batches publish nothing, old snapshots stay valid,
+  undo creates a new revision and IDs are not reused after undo/rollback.
+
+### 1.2 Views and async boundary
+
+- Two diagnostic FLTK views share one model with independent paragraph selections.
+  Version-checked proposals reject stale AI/background writes before invocation.
+- Acceptance achieved: native lifetime/shared-state contracts, headless build,
+  installed core/view consumers and per-source/API documentation on Windows.
+  At the phase 1 milestone there was no text caret, shaping/layout adapter,
+  pagination or AI generator. Later phase 3 additions are recorded below.
+
+## 2. Model contracts and reference tests — scoped gates complete
+
+### 2.1 Positions, styles and layout inputs
+
+Implemented: tracked ranges, affinity, insert/delete/split/join/append maps with
+exact undo/redo, utf8proc grapheme boundaries, whole-paragraph resolved formatting
+with group provenance, and page setup in twips. Tests exercise combining marks,
+emoji ZWJ/modifiers/flags, rollback, late registrations and physical input validation.
+No character runs, cascading stylesheet or text caret is implemented yet.
+
+- [x] Implement stable live ranges with insertion affinity and transforms through edits,
+  split/join and undo. Keep UTF-8 byte coordinates distinct from grapheme clusters.
+- [x] Introduce the initial resolved character/paragraph style model and provenance;
+  define page measures and font identity independently of FLTK screen pixels.
+- [x] Add revisioned bookmark/field definitions and pure REF/PAGEREF/PAGE/NUMPAGES
+  evaluation. Test anchor transforms, missing targets and stale layout contexts.
+- [x] Align utf8proc/HarfBuzz data on Unicode 18; qualify utf8proc 2.12.0 and expose
+  the actual data version through unicode_version() (ADR-025).
+- Acceptance achieved: an edit before another view's range preserves its logical text;
+  combining characters/emoji stay intact; paragraph breaks and soft breaks differ.
+
+### 2.2 Reference corpus and reuse decisions
+
+Implemented/evidenced: six reproducible synthetic DOCX inputs and a Word capture
+protocol in Typelior; the host-owned recovery contract in docs/RECOVERY.md; pinned
+HarfBuzz 15.2.0 and FreeType 2.15.0 source inspection, independent static builds and
+a passing headless font/shaping probe in Typelior (ADR-021/022). These libraries
+are selected for the next adapter, not linked into ordinary production targets yet.
+
+Completed: Cairo 1.18.6 positioned image/PDF proof (ADR-026, 2/2); table/float/
+linked-frame/note/review structural research (ADR-027, 1/1); Unicode 18 alignment
+with utf8proc 2.12 (ADR-025, upstream 9/9); six successful Word DOCX/PDF captures
+with independent checks of seven PDF pages and an offline metadata baseline.
+These are bounded research results. A cascading stylesheet and mixed character
+runs remain model extensions; production topology, shaping and layout follow in
+phase 3. No table editor, paginator or writer DOCX roundtrip is claimed.
+
+- [x] Create minimal synthetic fixtures for paragraph spacing, tabs, page breaks,
+  styles and Unicode; record Word version/fonts/settings where used as reference.
+- [x] Capture all six fixtures with Word 16.0.20625: six DOCX copies and seven PDF
+  pages. Independently verify Word self-roundtrip text, page counts/dimensions and
+  inspect rendered previews. Add offline source-hash-bound metadata regression.
+- [x] Select/pin shaping, font and rendering/PDF libraries through source-backed ADRs
+  and independent static-build proofs: HarfBuzz, FreeType and Cairo (ADR-021/022/026).
+- [x] Prototype table cells, an anchored float, linked text boxes, a separate note
+  and a review-like range. Demonstrate why external topology breaks undo and record
+  the canonical storage decision (ADR-027).
+- [x] Define the host-owned recovery/snapshot serialization contract. The actual
+  storage adapter and crash-recovery tests remain phase 4 work.
+- Acceptance achieved: each fixture has an expected result and a source/rationale. Selected
+  libraries build independently with documented licenses and no mandatory services.
+
+## 3. First headless layout and paginated view
+
+Status: **3.1 basic body-text profile and 3.2 native viewport delivered; 4.1 in progress**. See
+[the exact profile/limits](docs/LAYOUT.md) and [current evidence](../typelior/docs/PHASE3-PROGRESS.md).
+A native read-only paginated viewport is implemented; text-caret editing and general
+Word/rich-object compatibility remain later work.
+
+### 3.1 From text to positioned lines
+
+- [x] Integrate ordered story/block topology into canonical DocumentState and the
+  same snapshot/undo authority (ADR-027). Table cells, linked text-box flows, notes
+  and anchored image geometry share atomic history with text.
+- [x] Test structural rollback, ownership, cascade deletion, anchors, immutable
+  readers and compatibility with paragraph/field APIs in Typelior.
+- [x] Qualify source/installed packages for the new public topology API: Typelior
+  5/5 in each mode, standalone core scenarios 2/2, core/view consumers 1/1 each.
+- [x] Add the optional installed fltk-writer::shaping adapter: owned immutable
+  font bytes, directed glyph runs and physical twip metrics; pinned-font tests 1/1.
+- [x] Add paragraph bidi/basic script itemization and explicit style/font bindings
+  with whole-grapheme fallback. Reuse FriBidi 1.0.18 (Unicode 18) and libunibreak
+  8.0.1 (Unicode 17 line profile), qualified through ADR-028/029.
+- [x] Implement greedy line flow, grapheme emergency breaks, LTR tabs/soft breaks,
+  indents/alignment/spacing, word-space justification and basic automatic/explicit
+  page flow. Unsupported rich layout/RTL or justified tabs reject explicitly.
+- [x] Emit renderer-neutral line/page/glyph geometry, grapheme caret/hit/selection
+  queries and GDEF ligature positions with marked approximate fallback.
+- [x] Verify one actual LayoutResult drives bitmap and PDF without reflow: four
+  pages with 55/55/51/1 independently extracted lines, preserved text/fonts and
+  two-pixel ink-envelope agreement in 55 first-page line regions.
+- Acceptance achieved for [basic-flow-v1](docs/LAYOUT.md). Installed layout suite
+  passes 5/5 including upstream bidi conformance. Complex-font/script expansion,
+  rich-object layout, exact line spacing and incremental/book rules remain later
+  qualification/features; no Word equivalence or performance target is declared met.
+
+### 3.2 Native document viewport
+
+- [x] Add optional reusable paged-view/renderer targets with separate installed
+  exports; preserve independent core, layout and diagnostic-view use (ADR-030).
+- [x] Share one background LayoutSession across native views/windows. Coalesce and
+  cooperatively cancel obsolete jobs; reject stale results/hits and join workers.
+- [x] Paint canonical glyph geometry as pages with native scrollbars, zoom/fit,
+  monitor-density sampling and a bounded LRU of visible-page tiles.
+- [x] Support independent tracked mouse/drag selection and page hit transforms;
+  show workspace light/dark without changing authored paper or pagination.
+- [x] Demonstrate text/style/page commands in Typelior with actual regular/bold
+  font faces and current shared page results; retain the diagnostic mode separately.
+- [x] Qualify installed viewport scenarios and actual screen/PDF output: 2/2,
+  55 first-page line regions within three device pixels, embedded fonts/Unicode;
+  retain the four-page canonical bitmap/PDF proof, 5/5 layout suite.
+- Acceptance achieved for [the initial viewport](docs/VIEWPORT.md). Source and
+  installed Typelior suites pass 5/5 each. Zoom retains the exact LayoutResult;
+  geometry maps back to intended UTF-8 carets. Only Windows is qualified.
+  This is read-only page interaction plus host command buttons. Typing/IME,
+  autoscroll dragging, recovery, general font discovery and long-document latency
+  remain open; raster sampling currently runs on the GUI thread.
+
+## 4. Usable editor and early interoperability
+
+### 4.1 Input, editing and recovery - in progress
+
+- [x] Add headless body-text replacement, hard/soft breaks, whole-grapheme deletion,
+  tracked selection and typing groups over the canonical transaction/history API.
+- [x] Connect native keys, UTF-8 composition replacement, plain clipboard, caret,
+  basic navigation and read-only mode. Reject stale composition after another view edits.
+- [x] Share document/layout/history across actual editing windows, including a
+  Typelior New window command and scoped/deferred window lifetime.
+- [x] Provide a first usable Typelior shell: one central page view, reused toolbar,
+  undo/redo/cut/copy/paste, whole-paragraph bold/italic/size/alignment, zoom and status.
+- [x] Reuse fltk-css for Office light/dark chrome and preserve authored layout.
+  Copy host-translated labels/menu items at runtime; gettext can supply the callback.
+- [x] Add coherent checkpoint/frontier import and host-owned versioned SQLite
+  recovery: background coalescing, durable publication, recent history, corruption
+  fallback and stale-process protection. Normal app startup restores its local document.
+- [x] Verify headless/native command paths, cross-window undo, complete graph codec,
+  retention and actual application restart after an abruptly abandoned SQLite transaction.
+- [ ] Qualify real Windows IME/dead-key/candidate UI, cancellation/CJK font coverage
+  and external system clipboard. Current tests cover the FLTK event adapter and
+  in-process clipboard only; other platforms remain unqualified.
+- [ ] Refine word/visual-bidi navigation, pending-layout vertical keys and drag
+  autoscroll. Bundle/select actual translation catalogs and qualify the full input flow.
+- Acceptance is **partly achieved** for [the initial editing profile](docs/EDITING.md).
+  Automated basic editing and recovery are implemented; the open qualification
+  tasks above prevent marking 4.1 complete. [Host recovery details](../typelior/docs/RECOVERY.md).
+
+### 4.2 Basic DOCX roundtrip and AI proposal proof
+
+- Read/write a declared initial DOCX profile: paragraphs, styles, breaks, tabs and
+  page setup. Introduce loss/preservation reports before advanced objects arrive.
+- Connect one optional host-selected AI provider to snapshot-based proposals and
+  ordinary commands; add preview/apply/cancel without inventing a second model.
+- Acceptance: basic DOCX survives an independent-reader roundtrip; unsupported
+  constructs are reported and originals retained. Stale AI proposals cannot replace
+  intervening typing; an applied compound proposal undoes as one action.
+
+## 5. Incremental layout and professional typography
+
+### 5.1 Incremental correctness and responsiveness
+
+- Track changed nodes/style/font/section inputs, cache shaped paragraphs and resume
+  pagination from the earliest affected boundary until continuation state stabilizes.
+- Measure a 300-page synthetic document on documented hardware. Revisit the current
+  flat state-vector/index storage if measured copy/lookup costs require it.
+- Acceptance: incremental and fresh layouts match across edit/undo cases. Initial
+  proposed target: warm local-edit p95 <= 30 ms; publish measured results rather
+  than imply the target has passed. Do not block the GUI for long layout work.
+
+### 5.2 Book profile and reliable PDF
+
+- Add Dutch hyphenation, paragraph-wide optimal breaking, justification, mirrored
+  margins, baseline rules and section constraints. Separate compatibility/book profiles.
+- Validate the 138 x 221 mm EB Garamond fixture, 11 pt text/14.2 pt advance and the
+  agreed first/last-baseline rule; explain the 36-baseline versus line-box geometry.
+- Acceptance: fonts are embedded with selectable text; line/page results are
+  reproducible with pinned inputs. Record deliberate differences from Word.
+
+## 6. Rich objects, advanced structure and review
+
+### 6.1 Tables, images and secondary stories
+
+- Complete tables/spans/repeating headers/page splits; inline/floating images,
+  anchors, contours/wrap sides, z-order and editable text boxes.
+- Add lists, columns, headers/footers, notes, fields, bookmarks, cross-references,
+  TOCs/indexes and style inspection with effective values/provenance.
+- Acceptance: interacting objects survive edits, pagination and undo; visual and
+  semantic regression fixtures cover combinations as well as isolated features.
+
+### 6.2 Reviews, attribution and format profiles
+
+- Implement anchored comments/replies and tracked text/format changes with author
+  metadata, accept/reject and document comparison. Support AI attribution through
+  the same revision machinery when host policy requests it.
+- Extend DOCX/ODT profiles and package preservation, with explicit degradation reports.
+- Acceptance: reviews/anchors survive save/reopen, cross-window edits and undo;
+  unrelated source constructs are preserved where promised or loss is reported.
+
+## 7. Programmability and mature AI co-writing
+
+### 7.1 Scheme and Word-like document objects
+
+- Select/embed a Scheme runtime; expose Document/Range/Paragraph/Table/Style/Comment
+  through the existing command authority, including headless generation and analysis.
+- Add macro grouping, conditions, cancellation, diagnostics and documented access
+  capabilities. Keep the language/runtime implementation external and open source.
+- Acceptance: UI, Scheme and AI commands obey the same validation/undo rules;
+  failed/interrupted macros leave a defined consistent state and ownership is tested.
+
+### 7.2 Streaming and context-aware AI edits
+
+- Add selected-range context, proposal lifecycle, cancellation and optional streaming.
+  Specify history grouping and range-aware conflict handling before live chunk commits.
+- Provide provider-independent host hooks without making a service/account mandatory.
+  Bounded VBA migration remains a separate optional extraction/parser/translation tool.
+- Acceptance: generation concurrent with user edits cannot silently lose text;
+  attribution/review and undo work consistently. Declared migration subsets have tests.
+
+## 8. Anathrion integration and release qualification
+
+### 8.1 Application adapters and workflows
+
+- Embed the reusable editor for anamneses/forms; isolate ZC4 decoding and preserve
+  original bytes, IDs, encryption and SQLite compatibility. Validate synthetic fixtures.
+- Connect patient/case workflows and application classifications/flower views without
+  putting clinical schema logic in writer. Complete Anathrion's tr(...) separately.
+- Acceptance: legacy data is not rewritten destructively; loading, editing, history
+  and recovery work through the application's storage/permission boundaries.
+
+### 8.2 Portability, packaging and maintainability
+
+- Exercise Windows/Linux/macOS progressively from early phases; finish the release
+  matrix, all-open-source toolchain build, installed consumers and offline rebuild.
+- Inventory source/data/font licenses, source archives, distribution size, startup
+  and memory. Update architecture/API/per-source documents and ADRs in every phase.
+- Acceptance: documented clean-machine build/use without proprietary SDKs or required
+  services; reproducible test/benchmark evidence and a maintainable dependency set.
+
+## Delivery rule for every phase
+
+Each work package ends with working code or a clearly labeled research result,
+relevant synthetic tests, updated source/API/architecture documents, and an explicit
+list of remaining limits. No phase is completed by changing a status label alone.
+Keep dependency decisions scoped; repeat earlier tests when changes invalidate
+their assumptions. Word is optional reference equipment, never an installed runtime
+requirement or a reason to copy proprietary implementation into this component.
+
+Update this roadmap in the same change as each meaningful implementation or
+qualification result: refresh the date/current position, completed checkboxes,
+remaining limits and evidence links. Use explicit Complete, In progress, Next,
+Planned or Blocked status; describe any blocker concretely. Do not infer completion
+from a prototype, a proposed API or an unmeasured percentage. Record milestone
+changes below; detailed test logs stay with their owning module or results document.
+
+## Milestone record
+
+| Date | Milestone | Evidence and scope |
+| --- | --- | --- |
+| 2026-11-28 | Phase 1 foundation complete | Core/view API, headless build and installed-consumer checks; diagnostic views only |
+| 2026-11-28 | Phase 2 model/research gates complete | [Results and test matrix](../typelior/docs/PHASE2-RESULTS.md); production structure/layout and writer DOCX roundtrip remain open |
+| 2026-11-28 | Phase 3.1 canonical topology delivered | Snapshot-owned stories/tables/frames/notes, atomic deletion/undo and story-aware REF; source/installed qualification passes |
+| 2026-11-28 | Phase 3.1 basic headless flow delivered | Installed layout 5/5, actual four-page bitmap/PDF proof, caret/fallback/bidi/conformance tests; exact profile limits in docs/LAYOUT.md |
+| 2026-11-28 | Workspace relocation verified | [New paths and per-project results](docs/RELOCATION.md); shared SDK roots unchanged |
+| 2026-11-28 | Phase 3.2 native body viewport delivered | [Architecture/API](docs/VIEWPORT.md), installed native/screen-PDF 2/2, canonical output/layout 5/5 and source/installed app 5/5 each; input/recovery remains 4.1 |
+| 2026-11-29 | Phase 4.1 initial editing/recovery and Typelior shell | [Editing contract](docs/EDITING.md), shared native windows and [SQLite recovery](../typelior/docs/RECOVERY.md); platform qualification remains open |
+
+## Application test ownership
+
+Typelior is the standalone word processor and integration/reference host. The
+engine and FLTK widgets stay in this repository as independent targets; headless
+unit contracts and minimal component/package checks remain here. The Word corpus
+and end-to-end scenarios live in Typelior. Word parity or better is its qualification
+target, measured separately for compatibility, typography, editing and performance.
+Phase 2 evidence is consolidated in [Typelior's results](../typelior/docs/PHASE2-RESULTS.md).
+Production core dependencies are C++20 and utf8proc 2.12; optional views use FLTK.
+The optional shaping component now links HarfBuzz; core/view-only
+targets do not. The optional renderer/paged-view targets use the qualified FreeType/Cairo adapter. Field contexts and explicit PDF pages are synthetic;
+basic headless pagination and structure edits are implemented; rich layout/editor
+interaction remain later work.
+
+Current phase 3 evidence: [Typelior progress](../typelior/docs/PHASE3-PROGRESS.md).
+The initial 3.1 body-text profile and 3.2 native painting/scroll/zoom are delivered;
+4.1 input/editing/recovery is in progress; its remaining qualification is listed above. The profile/advanced-feature limits are explicit in docs/LAYOUT.md.

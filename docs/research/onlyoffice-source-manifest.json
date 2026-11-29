@@ -1,0 +1,162 @@
+[
+  {
+    "repository": "ONLYOFFICE/core",
+    "revision": "ed63e94de814ff1d4ea28cddfaba6939bc9df9ed",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/ONLYOFFICE/core/ed63e94de814ff1d4ea28cddfaba6939bc9df9ed/LICENSE",
+    "bytes": 37800,
+    "sha256": "3a9b4b6ab698d668dcedcda1c2da598f4ca9789a0d8b4aefb90e00e2cb425040"
+  },
+  {
+    "repository": "ONLYOFFICE/core",
+    "revision": "ed63e94de814ff1d4ea28cddfaba6939bc9df9ed",
+    "path": "DesktopEditor/doctrenderer/docbuilder.h",
+    "url": "https://raw.githubusercontent.com/ONLYOFFICE/core/ed63e94de814ff1d4ea28cddfaba6939bc9df9ed/DesktopEditor/doctrenderer/docbuilder.h",
+    "bytes": 28827,
+    "sha256": "84cba10ab2dd722693dd235488c766c78b8e1ce17d7b5232b0be241e15bdb841"
+  },
+  {
+    "repository": "ONLYOFFICE/core",
+    "revision": "ed63e94de814ff1d4ea28cddfaba6939bc9df9ed",
+    "path": "DesktopEditor/doctrenderer/docbuilder_p.cpp",
+    "url": "https://raw.githubusercontent.com/ONLYOFFICE/core/ed63e94de814ff1d4ea28cddfaba6939bc9df9ed/DesktopEditor/doctrenderer/docbuilder_p.cpp",
+    "bytes": 55666,
+    "sha256": "1e048f65a74cf7384151d157c77424d2c9a5d805eafab9d40d036e75c91f6867"
+  },
+  {
+    "repository": "ONLYOFFICE/core",
+    "revision": "ed63e94de814ff1d4ea28cddfaba6939bc9df9ed",
+    "path": "DesktopEditor/doctrenderer/doctrenderer.pri",
+    "url": "https://raw.githubusercontent.com/ONLYOFFICE/core/ed63e94de814ff1d4ea28cddfaba6939bc9df9ed/DesktopEditor/doctrenderer/doctrenderer.pri",
+    "bytes": 5248,
+    "sha256": "1aa1c0a56d6ee197b254f74e2f930684b95525697b52a8dce030067ad3639997"
+  },
+  {
+    "repository": "ONLYOFFICE/sdkjs",
+    "revision": "9d2138866d929be32f1d107e8b5bfae36156e097",
+    "path": "word/Editor/Document.js",
+    "url": "https://raw.githubusercontent.com/ONLYOFFICE/sdkjs/9d2138866d929be32f1d107e8b5bfae36156e097/word/Editor/Document.js",
+    "bytes": 916612,
+    "sha256": "86622a2b7f0821bafcb961ffe09c00a11eff246d153d0120f8df2752953c220b"
+  },
+  {
+    "repository": "Euro-Office/core",
+    "revision": "e697bb6d67a3bbdd195ece920696174db61fec18",
+    "path": "CMakeLists.txt",
+    "url": "https://raw.githubusercontent.com/Euro-Office/core/e697bb6d67a3bbdd195ece920696174db61fec18/CMakeLists.txt",
+    "bytes": 5665,
+    "sha256": "c865cd08f8afeed89b9b7f73ce6f2df495b1a0f8bab77bf2655135389dc8ad14"
+  },
+  {
+    "repository": "Euro-Office/core",
+    "revision": "e697bb6d67a3bbdd195ece920696174db61fec18",
+    "path": "LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/Euro-Office/core/e697bb6d67a3bbdd195ece920696174db61fec18/LICENSE.txt",
+    "bytes": 34520,
+    "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+  },
+  {
+    "repository": "Euro-Office/core",
+    "revision": "e697bb6d67a3bbdd195ece920696174db61fec18",
+    "path": "vcpkg.json",
+    "url": "https://raw.githubusercontent.com/Euro-Office/core/e697bb6d67a3bbdd195ece920696174db61fec18/vcpkg.json",
+    "bytes": 469,
+    "sha256": "26e967a2e7bd8876d9d00d441b12ad3f95902274e917e39a4d3866a5a8f4ddc4"
+  },
+  {
+    "repository": "Euro-Office/core",
+    "revision": "e697bb6d67a3bbdd195ece920696174db61fec18",
+    "path": "DesktopEditor/doctrenderer/docbuilder_p.cpp",
+    "url": "https://raw.githubusercontent.com/Euro-Office/core/e697bb6d67a3bbdd195ece920696174db61fec18/DesktopEditor/doctrenderer/docbuilder_p.cpp",
+    "bytes": 47295,
+    "sha256": "2ab850e3b55c39f06338db904197a106a2fb6d03e57103e79b1ab96b081ab878"
+  },
+  {
+    "repository": "Euro-Office/core",
+    "revision": "e697bb6d67a3bbdd195ece920696174db61fec18",
+    "path": "DocxRenderer/DocxRenderer.h",
+    "url": "https://raw.githubusercontent.com/Euro-Office/core/e697bb6d67a3bbdd195ece920696174db61fec18/DocxRenderer/DocxRenderer.h",
+    "bytes": 9732,
+    "sha256": "7c925e40f4518e532a3b38a8d9a3ebf4751df063109c0d6aff656333fcba0a77"
+  },
+  {
+    "repository": "Euro-Office/core",
+    "revision": "e697bb6d67a3bbdd195ece920696174db61fec18",
+    "path": "DocxRenderer/readme.md",
+    "url": "https://raw.githubusercontent.com/Euro-Office/core/e697bb6d67a3bbdd195ece920696174db61fec18/DocxRenderer/readme.md",
+    "bytes": 2981,
+    "sha256": "031728a2ac80cd77d3038517dd510b99ad3855e6baa1e4a879e652fa5bd4866c"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/LICENSE.txt",
+    "bytes": 34519,
+    "sha256": "91b65277959ec273763d28ef002e83a6b3fba57c7a35436c9e5b66536333d720"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "Readme.md",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/Readme.md",
+    "bytes": 3417,
+    "sha256": "790eb0124b023cc47fc45620d8e61b38521dfbaf755c2f946a0ef4b0b2f63cb4"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "common/Native/native.js",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/common/Native/native.js",
+    "bytes": 9805,
+    "sha256": "04f263da16fea158b45d28589a4b210bc51555d10fd53cf4ff97cf34861f45a1"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "common/Native/native_graphics.js",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/common/Native/native_graphics.js",
+    "bytes": 20094,
+    "sha256": "3d006f166921ed0b170c2058976b3cc31c5107dc732c2ff1a9f78ab870e98e14"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "word/Drawing/DrawingDocument.js",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/word/Drawing/DrawingDocument.js",
+    "bytes": 200536,
+    "sha256": "30069f936946321a7906b938186803bea7e683885fe45a3a3c8f0eb01e2dcbe5"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "word/Editor/Document.js",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/word/Editor/Document.js",
+    "bytes": 902198,
+    "sha256": "3b8ef79f9f424bb1d071e1d71227b8a2abcd5573ec25a9eac2456220dee5c257"
+  },
+  {
+    "repository": "Euro-Office/sdkjs",
+    "revision": "5b66ce7860fe98afd0c8be1405707bd3331e87e8",
+    "path": "word/Editor/Paragraph_Recalculate.js",
+    "url": "https://raw.githubusercontent.com/Euro-Office/sdkjs/5b66ce7860fe98afd0c8be1405707bd3331e87e8/word/Editor/Paragraph_Recalculate.js",
+    "bytes": 181958,
+    "sha256": "ccbd70d6109d82dd4ba04503a268d69cc4a281db1dda122be5d9f3b4902c15a5"
+  },
+  {
+    "repository": "Euro-Office/DesktopEditors",
+    "revision": "129cc4dd34a165779e32d273eb79cd9c7b83c93a",
+    "path": ".gitmodules",
+    "url": "https://raw.githubusercontent.com/Euro-Office/DesktopEditors/129cc4dd34a165779e32d273eb79cd9c7b83c93a/.gitmodules",
+    "bytes": 876,
+    "sha256": "21f5038c8c80e6da72cefeb33f2522eb6e620cf88c0e2b11ac2f96982f242397"
+  },
+  {
+    "repository": "Euro-Office/DesktopEditors",
+    "revision": "129cc4dd34a165779e32d273eb79cd9c7b83c93a",
+    "path": "build/README.md",
+    "url": "https://raw.githubusercontent.com/Euro-Office/DesktopEditors/129cc4dd34a165779e32d273eb79cd9c7b83c93a/build/README.md",
+    "bytes": 6446,
+    "sha256": "f557718e399afdffae8f1defe54552fd043e9b04f05ff4e2b482c34ef4a776c3"
+  }
+]

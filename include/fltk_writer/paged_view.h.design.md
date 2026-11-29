@@ -1,0 +1,27 @@
+# Native paginated editor API
+
+Fl_Paged_Writer_View is an optional reusable FLTK group. The parent owns the widget;
+it retains a shared LayoutSession/Document. Each view owns its TextEditor selection,
+zoom, scroll, appearance and tile cache. All operations belong to the GUI/Document
+thread. Editing defaults enabled; editable(false) prevents mutation while retaining
+navigation/copy. Basic editing is described in EDITING.md, with explicit platform
+qualification gaps.
+
+At zoom 1.0 one inch is 96 logical pixels; monitor scale changes raster sampling
+only. page_rectangle returns absolute logical coordinates and hit_at inverts that
+transform to canonical geometry. Gaps/outside/stale geometry return no Hit. layout
+never presents a previous snapshot as current. Native scrollbar positions are
+clamped; zoom .25..4 rejects invalid values unchanged.
+
+Selection endpoints are current body grapheme boundaries. Mouse movement and host
+select/insert/clipboard commands share the same tracked editor. editor exposes
+headless commands directly; advanced callers arrange immediate reveal/notifications.
+Normal clipboard is 1, isolated in-process tests use 0. Host-translated pending_label
+is copied. Errors remain observable and displayed. No platform input callback writes
+on a background thread. Typelior may open multiple windows sharing this session.
+
+refresh polls immutable results with a scoped GUI timer. Stale hit geometry is
+unavailable immediately; painting/reveal use current layout only. dark_workspace
+affects surrounding chrome, never authored paper/font/page inputs. cached_bytes
+counts owned RGB tiles, excluding native/font caches and temporary new rasters.
+See VIEWPORT.md and EDITING.md for ownership, support and performance limits.

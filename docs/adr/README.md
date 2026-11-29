@@ -1,0 +1,36 @@
+# Architecture Decision Records
+
+Decisions use Make or Reuse Open Source. Accepted records authorize only the stated
+scope; a proposal does not mean its dependency is adopted. Source claims refer to
+the [pinned audit](../research/engine-audit.md).
+
+- [019: Native C++ component](019-native-cpp-component.md): current direction, component foundation and AI edit boundary.
+- [001: Engine strategy](001-engine-strategy.md): historical research direction, superseded by 019.
+- [002: Licensing](002-licensing.md): explicit LGPL-family proposal and constraints.
+- [018: ONLYOFFICE/Euro-Office](018-onlyoffice-eurooffice.md): native core versus interactive JavaScript engine.
+- [Per-component records 003-017](components.md): reuse/extension decisions for UI,
+  shaping, fonts, rendering, Unicode, spelling, hyphenation, XML, ZIP, scripting,
+  persistence, ZC4, review/multiview and Word behavior testing.
+
+Revisit a decision when its acceptance gate fails or a dependency changes its
+license/API. Record measured consequences and supersede the record explicitly.
+
+- [ADR-020: text ranges and layout inputs](020-text-ranges-and-layout-inputs.md).
+
+- [ADR-021: native HarfBuzz shaping](021-harfbuzz-shaping.md).
+- [ADR-022: FreeType font/raster path](022-freetype-fonts.md).
+- [ADR-023: PDF renderer acceptance gate](023-pdf-renderer-gate.md).
+
+- [ADR-024: bookmarks, fields and text-box story boundary](024-bookmarks-fields-and-stories.md).
+
+- [ADR-025: Unicode 18 alignment](025-unicode-data-profile.md).
+- [ADR-026: Cairo positioned drawing/PDF](026-cairo-positioned-pdf.md).
+- [ADR-027: canonical story/block topology](027-canonical-stories-and-blocks.md).
+
+- [ADR-028: paragraph bidi through FriBidi](028-paragraph-bidi.md).
+- [ADR-029: explicit Unicode 17 line profile](029-unicode-line-breaking.md).
+
+- [ADR-030: native page viewport and shared rendering](030-native-page-viewport.md).
+
+- [ADR-031: native editing over transactions](031-native-editing.md).
+- [ADR-032: host SQLite recovery](032-sqlite-recovery.md).

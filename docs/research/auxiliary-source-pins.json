@@ -1,0 +1,12 @@
+{
+  "wordcraft_craft_libs": "0b8bbaf4c842da2d47de7b3fddd7170ba6115541",
+  "wordcraft_craft_i18n": "e56d26244bbac099bfd42e23fb12f78a4be418a7",
+  "craft_i18n_source": "https://github.com/storytold/craft-i18n",
+  "craft_i18n_checkout": "build/research/craft-i18n",
+  "craft_i18n_sparse_paths": ["language-data"],
+  "craft_i18n_pin_origin": "wordcraft/craft-i18n.rev",
+  "wordcraft_data_test_environment": {
+    "CRAFT_I18N_DIR": "absolute path to the above checkout",
+    "CRAFT_I18N_REQUIRED": "1"
+  }
+}
