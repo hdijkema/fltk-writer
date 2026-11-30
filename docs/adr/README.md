@@ -52,3 +52,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-042: Selected character spans and view-local typing attributes](042-selected-character-formatting.md) — canonical word/letter formatting, shaped output, SDK 0.2 and backward-readable v3 recovery.
 
 - [043: Managed paragraph styles](043-managed-paragraph-styles.md): inherited definitions, usages/next, private manager and SDK 0.3/payload v4 boundaries.
+
+- [044: Style Format subdialogs](044-style-format-subdialogs.md): focused native property editors and tri-state inheritance, without model/payload changes.

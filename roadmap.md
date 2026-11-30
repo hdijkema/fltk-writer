@@ -22,7 +22,7 @@ attempt to finish all those features before basic editing works.
 
 ## Progress at a glance
 
-Last updated: **2026-11-30**. Current position: phases 1 and 2 are complete within
+Last updated: **2026-12-01**. Current position: phases 1 and 2 are complete within
 their stated scope; **3.1 is complete for the initial basic body-text profile**. Canonical topology,
 shaping, paragraph bidi/fallback, line/page flow and geometry queries are implemented.
 **3.2 is complete for the initial native body-text viewport. 4.1 is in progress:**
@@ -594,3 +594,22 @@ Managed style qualification passes on Windows/MSVC Release: source/installed app
 15/15 each, model 9/9, layout/PDF 9/9, native 4/4, engine core/full and installed
 core consumer 1/1 each. Actual manager light/dark and production PDF checks pass.
 [Progress and limits](../typelior/docs/PHASE4-PROGRESS.md#managed-paragraph-styles-2026-11-30).
+
+## Style Format menu and inherited checkboxes delivered (2026-12-01)
+
+- [x] Compact the main manager around identity/base/next, summaries and a larger
+  illustrative paper preview; place Format at bottom-left.
+- [x] Add real Font, Paragraph and Tabs child dialogs over the private style draft,
+  with nested OK/Cancel and no publication until main Save/Apply.
+- [x] Replace boolean dropdowns with native three-state checkboxes: on/off/gray
+  inherit, including keyboard/mouse handling and translated tooltip/legend.
+- [x] Package the generic checkbox as an installed standalone fltk-css header and
+  qualify source/installed app workflows, component input and installed consumer.
+- [x] Use list/Set/Delete/Clear all for left tab stops and preserve inherited versus
+  explicitly empty values.
+- [ ] Implement the remaining font/paragraph properties, borders/shading, language,
+  frames, numbering and shortcut windows with actual engine/host semantics first.
+
+[ADR-044](docs/adr/044-style-format-subdialogs.md). Existing engine SDK 0.3 and
+payload v4 remain unchanged. Windows: app source/installed 15/15 each, CSS native
+3/3 and installed header consumer 1/1; actual light/dark and production PDF checks.
