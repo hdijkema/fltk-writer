@@ -371,6 +371,7 @@ changes below; detailed test logs stay with their owning module or results docum
 | 2026-11-29 | Reusable native ribbon introduced | fltk-ribbon source/installed 1/1 each; Typelior source/installed 12/12 each; Home/Insert/View/Table tools, context, collapse/focus, light/dark and narrow overflow verified |
 | 2026-11-30 | Table row/column insertion | [ADR-037](docs/adr/037-table-row-column-insertion.md); four ribbon/menu commands, stable existing IDs, exact undo and grown-table recovery; model 6/6, layout/PDF 7/7, native 4/4, app source/installed 12/12 each |
 | 2026-11-30 | Nested tables delivered | [ADR-038](docs/adr/038-nested-cell-tables.md); inner-owner commands, parent caret/Tab exits, recursive whole-row layout, deepest hits and independent nested PDF proof; model 6/6, layout 7/7, native 4/4, app source/installed 12/12 each |
+| 2026-11-30 | Functional Home paragraph controls | [ADR-040](docs/adr/040-home-paragraph-controls.md); three families/twelve faces, editable size, six presets/gallery, mixed values and paragraph dialog; character runs and linked styles remain open |
 | 2026-11-29 | Atomic word deletion delivered | Ctrl+Backspace/Delete, exact range/caret/reference undo, conservative paragraph joins and no-op barriers; headless 4/4, native 4/4, source/installed app 10/10 each. First tables/inline images are the next larger priority |
 
 ## Application test ownership
@@ -473,3 +474,19 @@ boundary. This remains outside the core diagram/chart-authoring scope.
 [ADR-039](docs/adr/039-hosted-object-editors.md) records the future direction and
 limits. No hosted editor or Word/OLE interoperability is implemented yet; ordinary
 image insertion, formatting and document usability retain priority.
+
+## Functional Home ribbon delivered (2026-11-30)
+
+- [x] Add actual Serif/Sans/Mono family choice with twelve pinned bundled font faces
+  and editable/menu point sizes (including decimal input) over persisted properties.
+- [x] Add six copied paragraph-style presets and a small gallery, selected-paragraph
+  B/I/alignment, indent commands and a native before/after/indent dialog.
+- [x] Resolve common/mixed property state, preserve pending input while polling,
+  refresh translated captions/tooltips and verify actual callbacks/Cancel/Apply/undo.
+- [x] Check real styled RGB/PDF output and embedded faces from all three families.
+- [ ] Add character runs/word-only formatting, underline/color/highlight and typing
+  attributes; implement linked style definitions/inheritance and automatic next-style.
+- [ ] Extend font discovery/coverage and icon/galleries toward the declared profile.
+
+This is a usable whole-paragraph Home slice, not completion of the mixed-run model.
+Existing stored fields/version are unchanged. [ADR-040](docs/adr/040-home-paragraph-controls.md).

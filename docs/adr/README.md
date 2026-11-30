@@ -43,3 +43,6 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-038: nested cell tables](038-nested-cell-tables.md).
 - [ADR-039: future hosted object editors](039-hosted-object-editors.md): architectural
   direction only; object exchange and editor adapters remain unimplemented.
+- [ADR-040: functional Home paragraph controls](040-home-paragraph-controls.md):
+  native choices/dialog, copied presets, mixed values and pinned font catalog;
+  character runs and linked stylesheet remain open.
