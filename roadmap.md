@@ -509,3 +509,17 @@ Existing stored fields/version are unchanged. [ADR-040](docs/adr/040-home-paragr
 [ADR-041](docs/adr/041-ribbon-foundation-adoption.md) links application integration
 to the reusable component's decisions. fltk-cell is not a ribbon layout dependency;
 its actual data-table rendering/editing role was inspected and recorded.
+
+## Style preview gallery delivered (2026-11-30)
+
+- [x] Replace ordinary style-button painting with flat formatted samples/captions,
+  themed hover/selection frames and a fixed paging/expand column.
+- [x] Replace the separate style dropdown with the same six presets in a bounded
+  grid, with native keyboard focus, Enter/Space and outside/Escape cancellation.
+- [x] Reuse actual item/command state, preserve host dispatch/ownership, and qualify
+  grid use inside compact panels plus canonical Quote application/undo.
+- [ ] Add linked style definitions/editing and document hover preview; existing
+  samples remain illustrative native typography and presets remain copied values.
+
+[fltk-ribbon ADR-003](../fltk-ribbon/docs/adr/003-preview-gallery.md) records reuse,
+API 0.2 migration and scope. No engine/schema/payload fields change.
