@@ -523,3 +523,13 @@ its actual data-table rendering/editing role was inspected and recorded.
 
 [fltk-ribbon ADR-003](../fltk-ribbon/docs/adr/003-preview-gallery.md) records reuse,
 API 0.2 migration and scope. No engine/schema/payload fields change.
+
+## Ribbon spacing and next formatting scope (2026-11-30)
+
+- [x] Remove unused bottom ribbon space: fit 150 logical pixels, reserving native
+  scrollbar height only for actual horizontal overflow; retain captions/collapse.
+- [ ] Next priority: canonical character runs/selected-letter and word formatting,
+  typing attributes, mixed-property UI, edit/history/recovery and shaped RGB/PDF.
+
+Paragraph alignment/indents remain paragraph properties; family/size/B/I must gain
+true character scope. Current presets are copied values, not linked definitions.
