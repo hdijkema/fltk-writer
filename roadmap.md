@@ -454,3 +454,22 @@ records actual model support, reusable controls and four next work packages.
 
 These are planned features. Fine Word-like ribbon painting follows functional
 interaction; a button/gallery is not evidence that its authored model exists.
+
+## Future specialized object editors (2026-11-30)
+
+Optional independent programs/components may edit future typed objects, activated
+by explicit double-click/Edit object. Retain owned native data and a renderable
+representation so display/PDF do not require an installed provider. An external
+window and a compatible component subwindow use the same canonical command/history
+boundary. This remains outside the core diagram/chart-authoring scope.
+
+- [ ] Select one actual open-source provider and qualify its exchange/component
+  contract before adding generic plugin infrastructure.
+- [ ] Define typed native payload and render-representation ownership/encoding,
+  activation adapters, cancellation/conflict handling and atomic result application.
+- [ ] Verify undo/recovery, absent providers, concurrent text edits and deleted/
+  replaced object targets with synthetic data.
+
+[ADR-039](docs/adr/039-hosted-object-editors.md) records the future direction and
+limits. No hosted editor or Word/OLE interoperability is implemented yet; ordinary
+image insertion, formatting and document usability retain priority.

@@ -37,3 +37,9 @@ license/API. Record measured consequences and supersede the record explicitly.
 
 - [ADR-033: independent Turjan++ engine](033-independent-engine.md).
 - [ADR-034: retained pages and incremental repaint](034-incremental-repaint.md).
+- [ADR-035: editable rectangular tables](035-editable-tables.md).
+- [ADR-036: owned image resource foundation](036-owned-image-resources.md).
+- [ADR-037: table row/column insertion](037-table-row-column-insertion.md).
+- [ADR-038: nested cell tables](038-nested-cell-tables.md).
+- [ADR-039: future hosted object editors](039-hosted-object-editors.md): architectural
+  direction only; object exchange and editor adapters remain unimplemented.
