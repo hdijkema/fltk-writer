@@ -6,6 +6,13 @@ component, UTF-8 throughout, native FLTK views, Scheme and optional AI co-writin
 Make or Reuse Open Source applies to every selected facility. Word is a reference
 for declared behavior; building, using and mandatory tests remain independent of it.
 
+Product focus is writing, document structure, typography, review and publishing.
+Native shape drawing, SmartArt, flowchart/diagram design, chart authoring and 3D/
+presentation tools are outside the core plan, not deferred required milestones.
+Keep externally produced illustrations and layout text boxes in scope. Future
+import preservation/loss reporting remains an explicit compatibility obligation.
+See the [scope refinement](../typelior/docs/INTERFACE-CAPABILITIES.md#product-focus).
+
 Phases 1 and 2 are complete within their stated foundation/research scope. Phase 3
 is complete for the initial basic body profile and native viewport; later phases
 remain planned. [Evidence and limits](../typelior/docs/PHASE2-RESULTS.md).
