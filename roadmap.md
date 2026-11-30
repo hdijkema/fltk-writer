@@ -490,3 +490,22 @@ image insertion, formatting and document usability retain priority.
 
 This is a usable whole-paragraph Home slice, not completion of the mixed-run model.
 Existing stored fields/version are unchanged. [ADR-040](docs/adr/040-home-paragraph-controls.md).
+
+## Reusable ribbon foundation delivered (2026-11-30)
+
+- [x] Replace manual Home group placement with measured large/small columns,
+  a native split action/menu, gallery and settings launcher.
+- [x] Add priority-based compact groups with the same native controls in bounded
+  panels; restore values, owner and focus through Close/Escape and expansion.
+- [x] Add fourteen pinned MIT SVG command assets, local hashes/license/notice and
+  reused DPI-aware toolbar/CSS hover/checked/active rendering.
+- [x] Qualify ribbon source/installed contracts (1/1 each), actual app compact-panel
+  command/undo and source/installed Typelior suites (13/13 each), plus visual/PDF QA.
+- [ ] Add modeless outside-click panel dismissal, key tips, richer gallery previews
+  and broader accessibility/DPI/platform qualification.
+- [ ] Continue with installed-font selection/character runs and authored table
+  column widths/resizing; these are not implemented by UI composition alone.
+
+[ADR-041](docs/adr/041-ribbon-foundation-adoption.md) links application integration
+to the reusable component's decisions. fltk-cell is not a ribbon layout dependency;
+its actual data-table rendering/editing role was inspected and recorded.

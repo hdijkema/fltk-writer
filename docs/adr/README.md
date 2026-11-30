@@ -46,3 +46,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-040: functional Home paragraph controls](040-home-paragraph-controls.md):
   native choices/dialog, copied presets, mixed values and pinned font catalog;
   character runs and linked stylesheet remain open.
+
+- [ADR-041: Adopt reusable native ribbon composition in Typelior](041-ribbon-foundation-adoption.md) — columns, split menus, galleries, compact panels and pinned SVG/CSS reuse.
