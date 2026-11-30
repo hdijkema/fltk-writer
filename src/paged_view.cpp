@@ -717,6 +717,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             if (control && key == 'a') { data.editor.select_all(); data.moved(); return 1; }
             if (data.editable && control && (key == 'z' || key == 'y')) {
                 data.editor.break_group(); Fl::compose_reset();
+                data.editor.clear_typing_format();
                 if (key == 'y' || shift) data.session->document()->redo(); else data.session->document()->undo();
                 data.moved(); return 1;
             }

@@ -61,14 +61,19 @@ is unavailable currently has no effect; queued vertical navigation is still open
 Logical typing/deletion/horizontal movement remain available during background
 layout. The preceding complete page stays visible while recomputation is pending;
 the pending message appears only before the first layout. Input latency,
-dictionary word navigation, visual bidi navigation, drag autoscroll and rich character-run
-formatting are not yet qualified/implemented.
+dictionary word navigation, visual bidi navigation and drag autoscroll remain
+unqualified/open. Selected-character family/size/B/I is implemented below.
 
 Typelior's alignment commands now act on all touched paragraphs in one body/cell story atomically,
 with a caret targeting one paragraph and an endpoint at the following paragraph's
 start excluding it. Reversed selections work. Left, center, right and justified
-alignment have toolbar/menu entries; character-format buttons still operate on
-the active whole paragraph. Hyperlink recognition/activation and image clipboard
+alignment have toolbar/menu entries. Font family/size/B/I operate on selected
+graphemes (including one letter/word), or set future typing attributes at a caret.
+A format command is one undoable edit; a caret choice is local until text is typed.
+Movement, paragraph preset and host undo/redo clear obsolete pending attributes.
+Body and cell text share the same span/shaping path; paragraph presets reset direct
+spans. Underline/color/highlight, linked styles and paragraph-mark formatting remain
+later work. See [ADR-042](adr/042-selected-character-formatting.md). Hyperlink recognition/activation and image clipboard
 insertion remain unimplemented, explicitly tracked in roadmap phases 4.2 and 6.1.
 
 FLTK `compose` supplies UTF-8 replacement bytes. The adapter calls it before

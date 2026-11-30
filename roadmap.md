@@ -26,7 +26,8 @@ Last updated: **2026-11-30**. Current position: phases 1 and 2 are complete with
 their stated scope; **3.1 is complete for the initial basic body-text profile**. Canonical topology,
 shaping, paragraph bidi/fallback, line/page flow and geometry queries are implemented.
 **3.2 is complete for the initial native body-text viewport. 4.1 is in progress:**
-basic editing, shared windows and automatic recovery are implemented; platform
+basic editing, selected-character font formatting, shared windows and automatic
+recovery are implemented; platform
 IME/system-clipboard qualification and navigation refinements remain open. [Exact scope](docs/LAYOUT.md).
 
 This is the shared roadmap for Turjan++, fltk-writer and Typelior. The standalone
@@ -37,8 +38,8 @@ Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
 The first part of 6.1 is delivered: editable rectangular tables, story-local cell
 commands/navigation, atomic history, equal-column whole-row pagination and matching
 screen/PDF geometry. Owned image resources/history/recovery are also implemented.
-Next work pairs usable insertion controls and icons with selected-range formatting
-and richer table properties; inline image layout/input remains a major next slice.
+Selected-range family/size/B/I formatting is delivered. Next work pairs usable
+insertion controls with richer text and table properties; inline image layout/input remains a major next slice.
 See the [insertion/formatting capability map](../typelior/docs/INTERFACE-CAPABILITIES.md).
 This work overlaps
 remaining 4.1/4.2 qualification; floating wrap, merged/split rows and advanced styles
@@ -87,7 +88,8 @@ Implemented: tracked ranges, affinity, insert/delete/split/join/append maps with
 exact undo/redo, utf8proc grapheme boundaries, whole-paragraph resolved formatting
 with group provenance, and page setup in twips. Tests exercise combining marks,
 emoji ZWJ/modifiers/flags, rollback, late registrations and physical input validation.
-No character runs, cascading stylesheet or text caret is implemented yet.
+At that model milestone, character runs, a cascading stylesheet and a text caret
+were not implemented; subsequent viewport/character deliveries are recorded below.
 
 - [x] Implement stable live ranges with insertion affinity and transforms through edits,
   split/join and undo. Keep UTF-8 byte coordinates distinct from grapheme clusters.
@@ -201,7 +203,8 @@ Word/rich-object compatibility remain later work.
   regions and overlays only, reuse unaffected tiles, and verify partial/full pixel
   equivalence. Background pagination is still complete; phase 5 remains open.
 - [x] Provide a first usable Typelior shell: one central page view, reused toolbar,
-  undo/redo/cut/copy/paste, whole-paragraph bold/italic/size/alignment, zoom and status.
+  undo/redo/cut/copy/paste, selected-character font controls, paragraph alignment,
+  zoom and status.
 - [x] Reuse fltk-css for Office light/dark chrome and preserve authored layout.
   Copy host-translated labels/menu items at runtime; gettext can supply the callback.
 - [x] Render filled, theme-dependent selections with contrasting glyphs; align all
@@ -446,14 +449,14 @@ records actual model support, reusable controls and four next work packages.
 
 - [ ] Add a reusable table dimension-grid popup and coherent SVG command assets;
   commit once, cancel without edits and qualify keyboard/theme behavior.
-- [ ] Add canonical mixed character runs, selected-range formatting and typing
-  attributes, then font/size controls with effective/mixed selection state.
+- [x] Add canonical mixed character runs, selected-range formatting and typing
+  attributes, then font/size controls with effective/mixed selection state (ADR-042).
 - [ ] Add structural table selection/deletion and authored size/margin/alignment/
   border/shading/span/style properties with canonical output and history.
 - [ ] Expand insertion to images, links/fields, sections/header/footer/text boxes
   and review through qualified model/layout/command/UI slices.
 
-These are planned features. Fine Word-like ribbon painting follows functional
+Unchecked entries remain planned. Fine Word-like ribbon painting follows functional
 interaction; a button/gallery is not evidence that its authored model exists.
 
 ## Future specialized object editors (2026-11-30)
@@ -484,8 +487,10 @@ image insertion, formatting and document usability retain priority.
 - [x] Resolve common/mixed property state, preserve pending input while polling,
   refresh translated captions/tooltips and verify actual callbacks/Cancel/Apply/undo.
 - [x] Check real styled RGB/PDF output and embedded faces from all three families.
-- [ ] Add character runs/word-only formatting, underline/color/highlight and typing
-  attributes; implement linked style definitions/inheritance and automatic next-style.
+- [x] Add character runs/word-only formatting and view-local typing attributes
+  (ADR-042 below).
+- [ ] Add underline/color/highlight, linked style definitions/inheritance and
+  automatic next-style.
 - [ ] Extend font discovery/coverage and icon/galleries toward the declared profile.
 
 This is a usable whole-paragraph Home slice, not completion of the mixed-run model.
@@ -503,8 +508,9 @@ Existing stored fields/version are unchanged. [ADR-040](docs/adr/040-home-paragr
   command/undo and source/installed Typelior suites (13/13 each), plus visual/PDF QA.
 - [ ] Add modeless outside-click panel dismissal, key tips, richer gallery previews
   and broader accessibility/DPI/platform qualification.
-- [ ] Continue with installed-font selection/character runs and authored table
-  column widths/resizing; these are not implemented by UI composition alone.
+- [ ] Continue with installed-font selection and authored table column widths/
+  resizing; these are not implemented by UI composition alone. Character runs
+  are now delivered by ADR-042 below.
 
 [ADR-041](docs/adr/041-ribbon-foundation-adoption.md) links application integration
 to the reusable component's decisions. fltk-cell is not a ribbon layout dependency;
@@ -528,8 +534,35 @@ API 0.2 migration and scope. No engine/schema/payload fields change.
 
 - [x] Remove unused bottom ribbon space: fit 150 logical pixels, reserving native
   scrollbar height only for actual horizontal overflow; retain captions/collapse.
-- [ ] Next priority: canonical character runs/selected-letter and word formatting,
-  typing attributes, mixed-property UI, edit/history/recovery and shaped RGB/PDF.
+- [x] Deliver canonical character runs/selected-letter and word formatting, typing
+  attributes, mixed-property UI, edit/history/recovery and shaped RGB/PDF (ADR-042).
 
-Paragraph alignment/indents remain paragraph properties; family/size/B/I must gain
+Paragraph alignment/indents remain paragraph properties; family/size/B/I now have
 true character scope. Current presets are copied values, not linked definitions.
+
+## Selected characters and typing delivered (2026-11-30)
+
+- [x] Store sparse resolved family/size/B/I spans over paragraph defaults, with
+  immutable snapshots, atomic commands/history and insert/erase/split/join maps.
+- [x] Make font/size/B/I target selected letters/words; a caret chooses view-local
+  typing style. Keep paragraph alignment/indents/preset scope separate.
+- [x] Resolve mixed values, preserve independent windows and native undo behavior,
+  and reset direct spans when applying a paragraph preset.
+- [x] Shape and paint actual mixed faces/sizes in body/cells, retain hits/selection
+  and partial repaint, and verify production PDF/fonts/Unicode independently.
+- [x] Preserve legacy v1/v2 reads and exact frozen v1 bytes; encode v3 for new spans
+  inside the same SQLite schema, including any owned image resources.
+- [ ] Add system-font browsing, underline/color/highlight, linked definitions,
+  paragraph-mark formatting, joining-script context and advanced typing geometry.
+
+[ADR-042](docs/adr/042-selected-character-formatting.md) records the resolved-span
+model, reuse, static SDK 0.2 rebuild and persistence boundary. Old readers do not
+support v3. Phase 4.1 still has platform input/navigation work; DOCX, image layout,
+rich tables, review and Scheme/AI remain open. No Word/performance parity is claimed.
+
+Qualification for selected-character delivery: source/installed Typelior **14/14
+each**, headless model **8/8**, layout/independent PDF **9/9**, native viewport/
+input/repaint **4/4**, engine core/full and installed core contracts **1/1 each**.
+Actual Home embedded-font/Unicode PDF and selected-word/light/dark visual proofs
+pass on Windows/MSVC Release. See
+[progress and limits](../typelior/docs/PHASE4-PROGRESS.md#selected-wordletter-formatting-and-typing-attributes-2026-11-30).

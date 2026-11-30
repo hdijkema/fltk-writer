@@ -71,3 +71,11 @@ Typelior owns its ordinary FLTK dimensions dialog, menu, synthetic model/native/
 recovery/PDF qualification and optional app capture. No new library or stored
 schema is introduced. Rebuild installed SDK consumers after LayoutCell/LineBox
 structure changes. [Decision and limits](adr/035-editable-tables.md).
+
+## Character format engine SDK 0.2
+
+Installed engine discovery requires 0.2, including package-config dependencies.
+Rebuild the widget SDK against the new Paragraph/TextEditor layouts. Native undo/
+redo clears pending typing attributes; painting already uses canonical per-run
+font/size/glyph inputs. [ADR-042](adr/042-selected-character-formatting.md) links the
+core, host, layout and storage contract. No FLTK dependency moves into core.

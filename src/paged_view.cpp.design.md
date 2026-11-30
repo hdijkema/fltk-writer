@@ -101,3 +101,13 @@ moved/reveal/callback path. They do not maintain another table or style model.
 Native tests qualify cross-window undo and rejection by a read-only view. Repaint
 compares partial/full output after row insertion and column-width recomputation,
 then undo; canonical grid damage remains the only paint authority.
+
+## Character formatting integration
+
+The view already paints retained per-run faces/sizes; same_ink compares each shaped
+run's size, face and glyph positions, so mixed formatting participates in partial
+damage/tile invalidation. It never substitutes paragraph-default font for a run.
+Native Ctrl+Z/Ctrl+Y additionally clear this editor's pending typing attributes,
+matching application menu behavior. Selection/input still use canonical TextEditor.
+The actual native tests now cover independent-window pending size, styled key input,
+undo clearing and exact partial/full repaint with mixed sizes and themed selection.

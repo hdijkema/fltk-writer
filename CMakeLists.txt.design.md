@@ -10,3 +10,11 @@ Widgets own their include directory and link turjan dependencies. FLTK/Objective
 discovery is restricted to GUI requests. Exports contain widgets only; compatibility
 headers forward to independently installed engine headers. No application storage,
 engine implementation or network provisioning is added here.
+
+## Character-format SDK boundary
+
+The engine API is now 0.2.0 because Paragraph/TextEditor native layouts gained
+character spans and view-local typing state. Consumers explicitly request 0.2,
+preventing an old SDK from being selected under the same minor version. Rebuild
+all static consumers. Core remains independent of GUI/shaping/renderer discovery;
+no new dependency, normal-build download or persistent schema is introduced.

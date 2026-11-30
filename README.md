@@ -43,7 +43,8 @@ and targets directly. Rebuild binaries: the 0.1 C++ ABI remains experimental.
 Persisted checkpoint bytes are unchanged by the repository/namespace split.
 
 Step 4.1 remains in progress: basic editing/recovery works, while real platform
-IME/clipboard and navigation refinements remain open. Rich runs/object layout,
+IME/clipboard and navigation refinements remain open. Selected-character font
+spans and typing attributes are implemented with Turjan SDK 0.2; rich-object layout,
 DOCX/ODT, Scheme and AI remain later work. Only Windows is qualified so far; no
 Word parity or performance target is claimed. Maintained sources use LGPL-3.0-or-later;
 [license inventory](LICENSES/README.md) records root/dependency scope. Earlier

@@ -6,3 +6,11 @@ directory. Save PACKAGE_PREFIX_DIR before resolving dependency packages. Discove
 FLTK/import widget exports only for GUI requests. Core compatibility remains
 headless. No engine archive/export is copied into this widget package. Existing
 source compatibility does not promise an old C++ binary ABI.
+
+## Character-format SDK boundary
+
+The engine API is now 0.2.0 because Paragraph/TextEditor native layouts gained
+character spans and view-local typing state. Consumers explicitly request 0.2,
+preventing an old SDK from being selected under the same minor version. Rebuild
+all static consumers. Core remains independent of GUI/shaping/renderer discovery;
+no new dependency, normal-build download or persistent schema is introduced.

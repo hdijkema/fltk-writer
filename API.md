@@ -34,7 +34,8 @@ NUL and CR are rejected. append/split allocate IDs that are never reused, includ
 after rollback or undo. join requires adjacent paragraphs and keeps the first ID.
 Position values are transaction-local; retain LiveRange handles for moving
 selections. Ordered story/table/object topology is now implemented; see the structural API
-below. Styled character runs, sections and rich-object layout remain future work.
+below. Selected-character family/size/B/I runs are implemented by Turjan SDK 0.2;
+sections and rich-object layout remain future work.
 
 ## Atomicity, history and ownership
 
@@ -131,17 +132,20 @@ The diagnostic FLTK view still selects paragraph IDs; it has no text caret yet.
 and nonnegative margins with a positive body. `Edit::set_page` validates before
 changing the draft. Zoom/widget dimensions never enter this data.
 
-`Paragraph::style` is a resolved whole-paragraph value: font-family request,
+`Paragraph::style` holds resolved paragraph defaults: font-family request,
 physical font size, bold/italic, alignment, before/after spacing, side/first-line
 indents, explicit left tabs and page-break-before. Font requests do not prove the
 face is installed; layout must later record resolved font file/hash/face/fallback.
-`set_style` validates and replaces the value. Split copies the style to both halves;
+`set_style` validates and replaces defaults while retaining nonredundant direct
+`Paragraph::characters` spans. `clear_character_styles` explicitly resets spans. Split copies the style to both halves;
 join keeps the first style; append starts with defaults. Formatting/page changes
 share ordinary atomic undo and snapshots; equal values do not commit.
 
 Character and layout groups each record a StyleOrigin plus a display style name.
 This is group-level provenance only: named styles are copied values, not dynamic
-links. Cascading inheritance, per-property origins, mixed character runs, authored language and style-sheet
+links. Sparse selected-character spans store full resolved family/size/B/I values;
+see [current engine API](../../turjan-docengine/API.md#character-formatting-sdk-02).
+Cascading inheritance, per-property origins, authored language and style-sheet
 mutation remain future work. Optional bidi/shaping/layout APIs are described below. This small implemented
 contract must not be mistaken for complete Word style semantics.
 
