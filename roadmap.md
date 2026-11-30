@@ -29,8 +29,11 @@ Detailed evidence is in [phase 2 results](../typelior/docs/PHASE2-RESULTS.md).
 
 The first part of 6.1 is delivered: editable rectangular tables, story-local cell
 commands/navigation, atomic history, equal-column whole-row pagination and matching
-screen/PDF geometry. Owned image resources/history/recovery are also implemented;
-inline image layout/paint/input remain next. This work overlaps
+screen/PDF geometry. Owned image resources/history/recovery are also implemented.
+Next work pairs usable insertion controls and icons with selected-range formatting
+and richer table properties; inline image layout/input remains a major next slice.
+See the [insertion/formatting capability map](../typelior/docs/INTERFACE-CAPABILITIES.md).
+This work overlaps
 remaining 4.1/4.2 qualification; floating wrap, merged/split rows and advanced styles
 remain later. [Evidence and limits](../typelior/docs/PHASE4-PROGRESS.md#first-editable-rectangular-tables-2026-11-29).
 
@@ -389,7 +392,7 @@ The initial 3.1 body-text profile and 3.2 native painting/scroll/zoom are delive
   independently installed consumption (1/1 source and installed contracts each).
 - [x] Introduce Home/Insert/View/Table tools in Typelior, sharing existing commands,
   active-view state, translation and light/dark themes; inspect narrow overflow.
-- [ ] Add remaining table row/column operations and nested table layout/editing.
+- [ ] Add remaining table row/column deletion, structural selection and table properties.
 - [ ] Add key-tip overlays, full accessibility qualification, style/font galleries
   and the additional controls as their actual engine commands become available.
 
@@ -407,7 +410,7 @@ See [component API](../fltk-ribbon/API.md) and
   recomputation, partial/full grid paint, ribbon callbacks and grown-table recovery.
 - [ ] Delete rows/columns with complete nested ownership/history restoration.
 - [x] Nested interactive table insertion and recursive cell layout/hit-testing,
-+  bounded to 16 levels with whole outer-row pagination and independent output proof.
+  bounded to 16 levels with whole outer-row pagination and independent output proof.
 - [ ] Custom column widths, merged cells, repeated headers and split-row pagination.
 
 The first primitive/editor insert operations cap resulting dimensions at 64 each;
@@ -426,3 +429,21 @@ format fields/SQLite compatibility remain unchanged. [ADR-037](docs/adr/037-tabl
   selections across nested tables; qualify Word compatibility on a declared corpus.
 
 No new persisted fields or dependencies. [ADR-038](docs/adr/038-nested-cell-tables.md).
+
+## Insertion and formatting interface direction (2026-11-30)
+
+The owner's Insert/Table Design/Table Layout references define broader command and
+property scope. The [capability map](../typelior/docs/INTERFACE-CAPABILITIES.md)
+records actual model support, reusable controls and four next work packages.
+
+- [ ] Add a reusable table dimension-grid popup and coherent SVG command assets;
+  commit once, cancel without edits and qualify keyboard/theme behavior.
+- [ ] Add canonical mixed character runs, selected-range formatting and typing
+  attributes, then font/size controls with effective/mixed selection state.
+- [ ] Add structural table selection/deletion and authored size/margin/alignment/
+  border/shading/span/style properties with canonical output and history.
+- [ ] Expand insertion to images, links/fields, sections/header/footer/text boxes
+  and review through qualified model/layout/command/UI slices.
+
+These are planned features. Fine Word-like ribbon painting follows functional
+interaction; a button/gallery is not evidence that its authored model exists.
