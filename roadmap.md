@@ -26,7 +26,7 @@ Last updated: **2026-11-30**. Current position: phases 1 and 2 are complete with
 their stated scope; **3.1 is complete for the initial basic body-text profile**. Canonical topology,
 shaping, paragraph bidi/fallback, line/page flow and geometry queries are implemented.
 **3.2 is complete for the initial native body-text viewport. 4.1 is in progress:**
-basic editing, selected-character font formatting, shared windows and automatic
+basic editing, selected-character fonts, managed paragraph styles, shared windows and automatic
 recovery are implemented; platform
 IME/system-clipboard qualification and navigation refinements remain open. [Exact scope](docs/LAYOUT.md).
 
@@ -489,8 +489,8 @@ image insertion, formatting and document usability retain priority.
 - [x] Check real styled RGB/PDF output and embedded faces from all three families.
 - [x] Add character runs/word-only formatting and view-local typing attributes
   (ADR-042 below).
-- [ ] Add underline/color/highlight, linked style definitions/inheritance and
-  automatic next-style.
+- [x] Add managed paragraph definitions/inheritance and next-style on Enter (ADR-043).
+- [ ] Add underline/color/highlight and named character/list styles.
 - [ ] Extend font discovery/coverage and icon/galleries toward the declared profile.
 
 This is a usable whole-paragraph Home slice, not completion of the mixed-run model.
@@ -524,8 +524,9 @@ its actual data-table rendering/editing role was inspected and recorded.
   grid, with native keyboard focus, Enter/Space and outside/Escape cancellation.
 - [x] Reuse actual item/command state, preserve host dispatch/ownership, and qualify
   grid use inside compact panels plus canonical Quote application/undo.
-- [ ] Add linked style definitions/editing and document hover preview; existing
-  samples remain illustrative native typography and presets remain copied values.
+- [x] Add managed paragraph definitions/editing and linked usages through the manager.
+- [ ] Add custom gallery membership and document hover preview; samples remain
+  illustrative native typography.
 
 [fltk-ribbon ADR-003](../fltk-ribbon/docs/adr/003-preview-gallery.md) records reuse,
 API 0.2 migration and scope. No engine/schema/payload fields change.
@@ -566,3 +567,30 @@ input/repaint **4/4**, engine core/full and installed core contracts **1/1 each*
 Actual Home embedded-font/Unicode PDF and selected-word/light/dark visual proofs
 pass on Windows/MSVC Release. See
 [progress and limits](../typelior/docs/PHASE4-PROGRESS.md#selected-wordletter-formatting-and-typing-attributes-2026-11-30).
+
+## Managed paragraph styles delivered (2026-11-30)
+
+- [x] Add document-owned stable ID/key/name definitions with optional font/layout
+  properties and validated base/next references; reject cycles and missing targets.
+- [x] Propagate inherited edits to descendants and linked non-direct paragraph
+  groups, preserving direct text spans, explicit boundaries, snapshots and history.
+- [x] Follow next style on Enter, retain links on splits/new cells and detach usages
+  preserving appearance when an unreferenced definition is removed.
+- [x] Add native manager create/rename/edit/delete/save/apply, inherited choices and
+  private illustrative preview. Keep default ribbon identity stable across rename.
+- [x] Persist definitions/links through conditional v4; retain old payload reads and
+  exact v1-v3 writer behavior without definitions. Rebuild static SDK 0.3 consumers.
+- [ ] Add named character/list styles and full per-property direct precedence;
+  custom gallery membership, templates/defaults and shortcuts follow.
+- [ ] Add the remaining real engine properties from the owner's examples:
+  decorations/color/language/proofing, line/keep/widow rules, advanced tabs/leaders,
+  paragraph borders/shading and semantic list definitions. Frame flow is separate.
+
+[ADR-043](docs/adr/043-managed-paragraph-styles.md) and the
+[style capability map](../typelior/docs/STYLE-CAPABILITIES.md) document boundaries.
+This initial paragraph manager does not complete Word style semantics or phase 4.1.
+
+Managed style qualification passes on Windows/MSVC Release: source/installed app
+15/15 each, model 9/9, layout/PDF 9/9, native 4/4, engine core/full and installed
+core consumer 1/1 each. Actual manager light/dark and production PDF checks pass.
+[Progress and limits](../typelior/docs/PHASE4-PROGRESS.md#managed-paragraph-styles-2026-11-30).

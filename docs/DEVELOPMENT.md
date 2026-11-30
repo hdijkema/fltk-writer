@@ -79,3 +79,8 @@ Rebuild the widget SDK against the new Paragraph/TextEditor layouts. Native undo
 redo clears pending typing attributes; painting already uses canonical per-run
 font/size/glyph inputs. [ADR-042](adr/042-selected-character-formatting.md) links the
 core, host, layout and storage contract. No FLTK dependency moves into core.
+
+Managed document styles live in Turjan SDK 0.3, independently of native widgets.
+Typelior owns the native draft manager and model/layout/recovery feature tests;
+this package requires the matching engine ABI and supplies the same editor input.
+[ADR-043](adr/043-managed-paragraph-styles.md) records ownership and exact scope.
