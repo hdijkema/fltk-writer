@@ -111,3 +111,27 @@ Native Ctrl+Z/Ctrl+Y additionally clear this editor's pending typing attributes,
 matching application menu behavior. Selection/input still use canonical TextEditor.
 The actual native tests now cover independent-window pending size, styled key input,
 undo clearing and exact partial/full repaint with mixed sizes and themed selection.
+
+## Authored appearance and selected ink
+
+Selected-tile RasterPalette overrides authored ink and suppresses document highlights
+under contrasted selection. Normal tiles keep explicit RGB/highlight. Renderer ink
+bounds include fills/decorations/script shifts, so incremental damage clears old
+appearance. This rendering change adds no custom context-menu/marker host hooks.
+
+## Appearance invalidation and fractional DPI
+
+same_ink now compares line top/height, run baseline shifts and authored underline/
+strike/color/highlight as well as glyph/font inputs. A paint-only change must evict
+affected tiles even when glyph metrics are identical. Transient damage includes a
+two-logical-pixel fringe for fractional device rounding. Caret paints a bounded
+filled rectangle rather than a native stroke whose endpoint could escape that clip.
+This fixes an observed one-black-device-pixel remainder at 125% display scaling.
+
+No full-widget refresh/cache flush is introduced. Native regression checks actual
+red/yellow pixels after paint-only changes and their disappearance after clear,
+as well as exact partial/full repaint, blink bounds and retained tiles.
+
+The state-poll timer schedules its next add_timeout after refresh completes. There
+is no catch-up polling when rendering or instrumentation exceeds 30 ms; caret blink
+continues to use steady-clock elapsed time. Destruction removes this timer as before.

@@ -490,8 +490,10 @@ image insertion, formatting and document usability retain priority.
 - [x] Add character runs/word-only formatting and view-local typing attributes
   (ADR-042 below).
 - [x] Add managed paragraph definitions/inheritance and next-style on Enter (ADR-043).
-- [ ] Add underline/color/highlight and named character/list styles.
-- [ ] Extend font discovery/coverage and icon/galleries toward the declared profile.
+- [x] Add initial underline/color/highlight (ADR-051).
+- [ ] Add named character/list styles.
+- [x] Add installed font discovery/browsing and pinned font icons (ADR-045/048/051).
+- [ ] Extend coverage and galleries toward the full declared profile.
 
 This is a usable whole-paragraph Home slice, not completion of the mixed-run model.
 Existing stored fields/version are unchanged. [ADR-040](docs/adr/040-home-paragraph-controls.md).
@@ -508,9 +510,9 @@ Existing stored fields/version are unchanged. [ADR-040](docs/adr/040-home-paragr
   command/undo and source/installed Typelior suites (13/13 each), plus visual/PDF QA.
 - [ ] Add modeless outside-click panel dismissal, key tips, richer gallery previews
   and broader accessibility/DPI/platform qualification.
-- [ ] Continue with installed-font selection and authored table column widths/
-  resizing; these are not implemented by UI composition alone. Character runs
-  are now delivered by ADR-042 below.
+- [x] Add installed-font selection (ADR-045/048); character runs are in ADR-042.
+- [ ] Add authored table column widths/resizing; UI composition alone does not
+  implement those document operations.
 
 [ADR-041](docs/adr/041-ribbon-foundation-adoption.md) links application integration
 to the reusable component's decisions. fltk-cell is not a ribbon layout dependency;
@@ -553,8 +555,9 @@ true character scope. Current presets are copied values, not linked definitions.
   and partial repaint, and verify production PDF/fonts/Unicode independently.
 - [x] Preserve legacy v1/v2 reads and exact frozen v1 bytes; encode v3 for new spans
   inside the same SQLite schema, including any owned image resources.
-- [ ] Add system-font browsing, underline/color/highlight, linked definitions,
-  paragraph-mark formatting, joining-script context and advanced typing geometry.
+- [x] Add system-font browsing, initial underline/color/highlight and linked
+  paragraph definitions (ADR-043/045/048/051).
+- [ ] Add paragraph-mark formatting, joining-script context and advanced typing geometry.
 
 [ADR-042](docs/adr/042-selected-character-formatting.md) records the resolved-span
 model, reuse, static SDK 0.2 rebuild and persistence boundary. Old readers do not
@@ -624,8 +627,9 @@ payload v4 remain unchanged. Windows: app source/installed 15/15 each, CSS nativ
   apply choice; use canonical contextual and Font-child previews.
 - [x] Qualify four actual OS font variants, variable output and independent PDF
   embedding/Unicode/point-size/raster agreement through Typelior-owned tests.
-- [ ] Add actual underline/color/effect properties, rich paragraph rules, named
-  character styles and remaining style/template/gallery semantics.
+- [x] Add initial underline/color/strike/script properties (ADR-051).
+- [ ] Add remaining effects, rich paragraph rules, named character styles and
+  remaining style/template/gallery semantics.
 
 [ADR-045](docs/adr/045-system-fonts-and-style-preview.md),
 [font architecture](../typelior/docs/FONTS.md) and
@@ -681,3 +685,34 @@ remain later qualification; no full Word font-menu parity is claimed.
 Windows evidence: app 17/17 each; chooser 2/2 plus installed 1/1; ribbon 1/1 each.
 This is phase 4.1 interface refinement, not completion of the remaining model,
 styles or Anathrion host-extension work. Stored formats/engine SDK are unchanged.
+
+## Flat native chrome and functional Font group (2026-12-01)
+
+- [x] Optional flat native CSS scheme; compact content/group/expanded sizes
+  64/88/130, smaller controls and aligned caption baselines.
+- [x] Functional SVG B/I/U, underline style, strike, sub/super, colors/highlight,
+  custom chooser/last-color swatches and shared Font settings.
+- [x] Canonical properties, mixed/inherited/typing state, clear/case undo, exact
+  decoration metrics, script geometry and common RGB/PDF/complete ink bounds.
+- [x] Contrasted selection independent of authored ink/highlight.
+- [x] Private Font dialogs for direct selection/styles and preview; explicit
+  automatic/none versus keep-existing/inherit.
+- [x] Bounded v5 appearance recovery, v1-v4 reads/exact legacy writes and unchanged
+  SQLite schema; require consistently rebuilt engine 0.4 consumers.
+- [ ] Complete advanced Word effects/menus, full Unicode/locale case, cross-color
+  kerning/ligatures, font-specific scripts, shortcuts/accessibility. Full Word
+  parity and the rest of phase 4.1 are not complete.
+
+[ADR-050](docs/adr/050-flat-native-font-chrome.md),
+[ADR-051](docs/adr/051-character-appearance-font-group.md) and
+[capability detail](../typelior/docs/STYLE-CAPABILITIES.md) distinguish real controls
+from remaining work. Anathrion extension hooks remain a separate open package.
+
+- [x] Include paint-only properties/script shifts in raster invalidation; verify
+  actual RGB changes/clear and exact partial/full redraw.
+- [x] Correct fractional-DPI caret fringe without whole-widget refresh. Windows
+  viewport tests 4/4, model 9/9, layout/PDF 9/9 and app source/installed 17/17 each.
+  [Evidence and limitations](../typelior/docs/QUALITY.md).
+
+- [x] Preserve internal bookmarks/fields/styles and old/late tracked ranges during
+  simple case conversion, including inverse UTF-8 growth/shrink mapping and undo/redo.

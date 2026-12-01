@@ -28,11 +28,13 @@ struct Overlay {
 // Compare paint inputs, not paragraph IDs/byte positions: editing an earlier line
 // can change logical offsets without changing the pixels of a later line.
 bool same_ink(const LineBox& a, const LineBox& b) {
-    if (a.baseline != b.baseline || a.runs.size() != b.runs.size()) return false;
+    if (a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.runs.size() != b.runs.size()) return false;
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
-        if (x.x != y.x || x.shaped.size != y.shaped.size ||
+        if (x.x != y.x || x.baseline_shift != y.baseline_shift || x.shaped.size != y.shaped.size ||
+            x.style.underline != y.style.underline || x.style.strike != y.style.strike ||
+            x.style.color != y.style.color || x.style.highlight != y.style.highlight ||
             x.shaped.face.bytes().data() != y.shaped.face.bytes().data() ||
             x.shaped.face.index() != y.shaped.face.index() ||
             x.shaped.glyphs.size() != y.shaped.glyphs.size()) return false;
@@ -170,7 +172,7 @@ void Fl_Paged_Writer_View::Data::update_palette() {
     Fl::get_color(background, colors[0], colors[1], colors[2]);
     Fl::get_color(fl_contrast(FL_WHITE, background), colors[3], colors[4], colors[5]);
     if (palette_ready && colors == selection_colors) return;
-    selection_colors = colors; palette_ready = true;
+    selection_colors = colors; palette_ready = true; selection_palette.override_text_paint = true;
     for (std::size_t i = 0; i < 3; ++i) {
         selection_palette.paper[i] = colors[i] / 255.;
         selection_palette.ink[i] = colors[i + 3] / 255.;
@@ -208,6 +210,9 @@ PageRectangle Fl_Paged_Writer_View::Data::page_rectangle(std::size_t page) const
 // FLTK accumulates window damage regions. Offscreen changes evict their tiles but
 // request no screen paint; coordinates are absolute logical pixels, not local.
 void Fl_Paged_Writer_View::Data::damage(PixelRectangle r) {
+    // Fractional display scaling can round a native caret/clip edge outward.
+    // Clear that device-pixel fringe without invalidating document rasters.
+    r.x -= 2; r.y -= 2; r.width += 4; r.height += 4;
     const int right = std::min(canvas->x() + canvas->w(), r.x + r.width);
     const int bottom = std::min(canvas->y() + canvas->h(), r.y + r.height);
     r.x = std::max(canvas->x(), r.x);
@@ -577,7 +582,8 @@ void Fl_Paged_Writer_View::tick(void* context) {
         }
     }
     catch (const std::exception& error) { view.data_->failure = error.what(); view.data_->canvas->redraw(); }
-    Fl::repeat_timeout(.03, tick, context);
+    // Poll current state after this work finishes; overdue polls must not catch up.
+    Fl::add_timeout(.03, tick, context);
 }
 
 // Explicit child placement avoids proportional scrollbar stretching on resize.
@@ -656,7 +662,7 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
             if (data.current()) for (const auto& overlay : data.overlays) {
                 const auto& r = overlay.rectangle;
                 fl_color(overlay.caret ? FL_BLACK : fl_rgb_color(70, 120, 210));
-                if (overlay.caret) fl_line(r.x, r.y, r.x, r.y + r.height - 1);
+                if (overlay.caret) fl_rectf(r.x, r.y, r.width, r.height);
                 else {
                     fl_push_clip(r.x, r.y, r.width, r.height);
                     try { data.draw_tiles(overlay.page, true); }

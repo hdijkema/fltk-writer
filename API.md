@@ -327,3 +327,12 @@ hover/tooltips and pointer capture are accepted requirements in
 [HOST-EXTENSIONS.md](docs/HOST-EXTENSIONS.md). These hooks are not implemented yet;
 do not infer them from the architecture sketch. Typelior-only controls remain host
 composition and never become embedding prerequisites.
+
+## Character appearance in the paginated view
+
+Rebuild against Turjan 0.4 for underline/strike, text color/highlight and scripts.
+The paginated view keeps contrasted selection independent of authored paint and
+damages only changed ink/overlays. The plain diagnostic view is not a second rich
+renderer. Clear and Unicode simple case commands live in canonical TextEditor;
+application ribbon/dialog/storage policy stays with each host. See
+[appearance decision](docs/adr/051-character-appearance-font-group.md).

@@ -104,3 +104,12 @@ New UI work must remain usable from Typelior and Anathrion. Implement/check the
 menu providers. Current work records that requirement, not a public hook API.
 The independent font chooser's source/installed tests belong to its own repository;
 Typelior owns exact-font preview/document invariants. No writer binary change.
+
+## Character appearance and local paint, SDK 0.4
+
+The paginated adapter consumes the rebuilt 0.4 style/layout/palette structures.
+Paint-only properties and shifted runs participate in same_ink; bounds come from
+the canonical renderer. Selection overrides authored paint. Bounded caret fills/
+damage fringe handle fractional DPI without flushing full page rasters. Typelior
+owns actual pixel/cache/clear tests. See
+[ADR-051](adr/051-character-appearance-font-group.md). Host menu/marker hooks remain open.
