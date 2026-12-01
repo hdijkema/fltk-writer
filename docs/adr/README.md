@@ -56,3 +56,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [044: Style Format subdialogs](044-style-format-subdialogs.md): focused native property editors and tri-state inheritance, without model/payload changes.
 
 - [045: Installed fonts and canonical style previews](045-system-fonts-and-style-preview.md): lazy host discovery, engine resource generations/variable instances and direct draft controls.
+
+- [046: Missing font-style synthesis](046-missing-font-style-synthesis.md): real-face preference with explicit bold/italic fallback shared by shaping, ink and PDF.

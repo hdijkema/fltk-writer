@@ -633,3 +633,14 @@ payload v4 remain unchanged. Windows: app source/installed 15/15 each, CSS nativ
 Windows coverage and limitations. Source/installed app 17/17 each, model 9/9,
 layout/PDF 9/9, native 4/4 and core/full/installed core 1/1 each pass. Phase 4.1
 remains in progress; the font effects in the reference are not implemented yet.
+
+## Missing bold/italic variants corrected (2026-12-01)
+
+- [x] Prefer real styles, synthesize missing B/I explicitly and let Century format.
+- [x] Share canonical shaping/bounds/RGB/PDF and retain searchable embedded text.
+- [x] Fix reversed synthetic-italic PDF slant and independently check the matrix,
+  point sizes, actual Home callbacks and strict fallback raster agreement.
+
+SDK 0.3.2 adds resource flags only; no file/SQLite/payload changes.
+[ADR-046](docs/adr/046-missing-font-style-synthesis.md) supersedes the prior strict
+real-face policy. Word-version-specific synthetic metrics remain unqualified.

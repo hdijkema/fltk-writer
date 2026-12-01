@@ -92,3 +92,7 @@ system fonts and calls LayoutSession.set_fonts; writer still receives canonical
 snapshots/resources and owns no OS font picker, resource catalog or database policy.
 Variable coordinates stay attached to exact engine FontFace inputs. See
 [ADR-045](adr/045-system-fonts-and-style-preview.md).
+
+SDK 0.3.2 additionally supports explicit missing-face FontSynthesis inputs. Rebuild
+the static adapter and consumers; OS selection/real-face preference stays in the
+host and actual ink/metrics stay in Turjan. Writer needs no synthetic paint path.

@@ -2,6 +2,10 @@
 
 Date: 2026-12-01. Status: implemented and qualified bounded Windows profile.
 
+The initial strict real-face-only policy below is superseded by
+[ADR-046](046-missing-font-style-synthesis.md); missing B/I now uses explicit
+canonical synthesis while real variants keep priority.
+
 ## Problem and Make or Reuse Open Source
 
 Three pinned families are useful for deterministic tests but insufficient for a
