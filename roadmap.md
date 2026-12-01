@@ -667,3 +667,17 @@ real-face policy. Word-version-specific synthetic metrics remain unqualified.
 extension work from implemented chooser behavior. Engine SDK 0.3.2 and all stored
 formats remain unchanged. Theme-font grouping, accessibility and platform coverage
 remain later qualification; no full Word font-menu parity is claimed.
+
+## Theme-consistent picker and ribbon feedback (2026-12-01)
+
+- [x] Restore the font arrow through native FLTK choice drawing and scheme colors.
+- [x] Add arrow/list versus insertion/search cursors and independent theme-derived
+  per-font hover, damaging only previous/new rows without a document command.
+- [x] Reuse one DialogLauncher in Paragraph/Styles and shrink section captions by
+  about 20%, preserving command text sizes and geometry.
+- [x] Verify source/installed components, both app suites and light/dark output.
+
+[ADR-049](docs/adr/049-theme-feedback-and-dialog-launchers.md) records decisions and
+Windows evidence: app 17/17 each; chooser 2/2 plus installed 1/1; ribbon 1/1 each.
+This is phase 4.1 interface refinement, not completion of the remaining model,
+styles or Anathrion host-extension work. Stored formats/engine SDK are unchanged.

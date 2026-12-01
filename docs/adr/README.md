@@ -61,3 +61,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 
 - [047: Host menu/interactive-marker contract](047-host-menus-and-interactive-markers.md): accepted Anathrion integration requirements; public hooks remain to be implemented.
 - [048: Reusable font chooser adoption](048-font-chooser-host-adoption.md): independent native widget and Typelior exact-preview adapter.
+
+- [049: Theme feedback and dialog launchers](049-theme-feedback-and-dialog-launchers.md): native choice glyph/cursors, separate row hover, uniform settings marks and smaller section captions.
