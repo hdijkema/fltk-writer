@@ -613,3 +613,23 @@ core consumer 1/1 each. Actual manager light/dark and production PDF checks pass
 [ADR-044](docs/adr/044-style-format-subdialogs.md). Existing engine SDK 0.3 and
 payload v4 remain unchanged. Windows: app source/installed 15/15 each, CSS native
 3/3 and installed header consumer 1/1; actual light/dark and production PDF checks.
+
+## Installed fonts and canonical style preview delivered (2026-12-01)
+
+- [x] Offer installed Windows font families in Home and style editors, load exact
+  real faces lazily and retain collection/variable-instance coordinates.
+- [x] Refresh engine resources without replacing document/views/history; publish
+  background results only for the current snapshot and resource generation.
+- [x] Add direct Modify-style formatting controls, resolved description and real
+  apply choice; use canonical contextual and Font-child previews.
+- [x] Qualify four actual OS font variants, variable output and independent PDF
+  embedding/Unicode/point-size/raster agreement through Typelior-owned tests.
+- [ ] Add actual underline/color/effect properties, rich paragraph rules, named
+  character styles and remaining style/template/gallery semantics.
+
+[ADR-045](docs/adr/045-system-fonts-and-style-preview.md),
+[font architecture](../typelior/docs/FONTS.md) and
+[current progress](../typelior/docs/PHASE4-PROGRESS.md) record the exact SDK 0.3.1,
+Windows coverage and limitations. Source/installed app 17/17 each, model 9/9,
+layout/PDF 9/9, native 4/4 and core/full/installed core 1/1 each pass. Phase 4.1
+remains in progress; the font effects in the reference are not implemented yet.

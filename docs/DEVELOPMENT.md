@@ -84,3 +84,11 @@ Managed document styles live in Turjan SDK 0.3, independently of native widgets.
 Typelior owns the native draft manager and model/layout/recovery feature tests;
 this package requires the matching engine ABI and supplies the same editor input.
 [ADR-043](adr/043-managed-paragraph-styles.md) records ownership and exact scope.
+
+## Explicit font resources
+
+Consumers now require Turjan SDK 0.3.1 and rebuild statically. Typelior discovers
+system fonts and calls LayoutSession.set_fonts; writer still receives canonical
+snapshots/resources and owns no OS font picker, resource catalog or database policy.
+Variable coordinates stay attached to exact engine FontFace inputs. See
+[ADR-045](adr/045-system-fonts-and-style-preview.md).
