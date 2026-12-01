@@ -94,3 +94,13 @@ navigation/selection and bounded visible-region sampling, and one Cairo/FreeType
 renderer consumed by both native display and PDF output. The diagnostic row view
 remains a distinct target. Typelior supplies preview fonts and integration tests;
 no application commands/storage or clinical data enter the widget component.
+
+## Anathrion embedding and host-owned extensions
+
+The accepted [extension contract](docs/HOST-EXTENSIONS.md) now records replaceable
+context menus and interactive marker/drawing requirements, including hit routing,
+custom paint, capture, tooltips, clipping, lifetime and stale-layout rules. These
+are planned widget hooks; no public provider API is claimed implemented yet.
+Font selection is delivered separately through a FLTK-only chooser plus Typelior
+canonical adapter, demonstrating the host/component boundary without adding app
+dependencies to writer.

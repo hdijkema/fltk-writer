@@ -644,3 +644,26 @@ remains in progress; the font effects in the reference are not implemented yet.
 SDK 0.3.2 adds resource flags only; no file/SQLite/payload changes.
 [ADR-046](docs/adr/046-missing-font-style-synthesis.md) supersedes the prior strict
 real-face policy. Word-version-specific synthetic metrics remain unqualified.
+
+## Anathrion extension contract and reusable font chooser (2026-12-01)
+
+- [x] Record Anathrion as a first-class embedding host: clinical semantics/actions/
+  storage stay outside the editor, with no Typelior chrome or recovery dependency.
+- [x] Specify default/augment/fully replace/suppress context-menu policy, mouse and
+  keyboard context, stale-revision/read-only rules and scoped lifetime requirements.
+- [x] Specify custom marker painting, hit/hover/tooltips/cursors, clicks/drags/
+  capture/cancellation, zoom/DPI/current-layout mapping and targeted invalidation.
+- [ ] Implement scoped widget hooks and the two-view/two-host integration fixture
+  before claiming Anathrion marker/menu support. Persistent/exportable annotations
+  need explicit model/storage semantics; view overlays must not become PDF content.
+- [x] Build standalone fltk-fontchooser and adopt it in Home/Modify style/Font,
+  with editable filtering, per-face previews, shared session MRU and cancellation.
+- [x] Keep chooser FLTK-only; let Typelior supply canonical bounded row previews
+  without advancing the document's font generation or relaying out its content.
+
+[Host contract](docs/HOST-EXTENSIONS.md),
+[ADR-047](docs/adr/047-host-menus-and-interactive-markers.md) and
+[ADR-048](docs/adr/048-font-chooser-host-adoption.md) distinguish accepted future
+extension work from implemented chooser behavior. Engine SDK 0.3.2 and all stored
+formats remain unchanged. Theme-font grouping, accessibility and platform coverage
+remain later qualification; no full Word font-menu parity is claimed.

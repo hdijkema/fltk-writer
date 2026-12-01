@@ -96,3 +96,11 @@ Variable coordinates stay attached to exact engine FontFace inputs. See
 SDK 0.3.2 additionally supports explicit missing-face FontSynthesis inputs. Rebuild
 the static adapter and consumers; OS selection/real-face preference stays in the
 host and actual ink/metrics stay in Turjan. Writer needs no synthetic paint path.
+
+## Two-host integration guard
+
+New UI work must remain usable from Typelior and Anathrion. Implement/check the
+[host-extension contract](HOST-EXTENSIONS.md) before advertising custom paint/hit/
+menu providers. Current work records that requirement, not a public hook API.
+The independent font chooser's source/installed tests belong to its own repository;
+Typelior owns exact-font preview/document invariants. No writer binary change.

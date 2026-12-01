@@ -58,3 +58,6 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [045: Installed fonts and canonical style previews](045-system-fonts-and-style-preview.md): lazy host discovery, engine resource generations/variable instances and direct draft controls.
 
 - [046: Missing font-style synthesis](046-missing-font-style-synthesis.md): real-face preference with explicit bold/italic fallback shared by shaping, ink and PDF.
+
+- [047: Host menu/interactive-marker contract](047-host-menus-and-interactive-markers.md): accepted Anathrion integration requirements; public hooks remain to be implemented.
+- [048: Reusable font chooser adoption](048-font-chooser-host-adoption.md): independent native widget and Typelior exact-preview adapter.

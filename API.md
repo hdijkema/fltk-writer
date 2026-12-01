@@ -318,3 +318,12 @@ inner rows inside parent content width and returns all canonical cell rectangles
 The existing viewport, grid damage and renderer paths handle them; hits resolve to
 the deepest containing story. Inner row/column/delete commands use that cell's
 owner, and Tab exits into the parent cell. See the engine's 16-level/whole-row limits.
+
+## Planned host extension surface
+
+Existing hit_at/layout/editor/selection are the foundations, not complete custom
+marker/menu APIs. Fully replacing/suppressing menus, interactive custom drawing,
+hover/tooltips and pointer capture are accepted requirements in
+[HOST-EXTENSIONS.md](docs/HOST-EXTENSIONS.md). These hooks are not implemented yet;
+do not infer them from the architecture sketch. Typelior-only controls remain host
+composition and never become embedding prerequisites.

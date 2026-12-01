@@ -83,3 +83,13 @@ small engine adapter. Measure the required workload and exercise reviews,
 comments, pictures and frames. Choose the engine from that evidence, then define
 the concrete public headers and per-source designs. A styled plain-text editor
 alone does not satisfy the accepted requirements.
+
+## Host extension boundary required for Anathrion
+
+[HOST-EXTENSIONS.md](HOST-EXTENSIONS.md) is the accepted contract for fully
+replaceable/suppressible menus, interactive semantic markers, host paint/hit layers,
+pointer capture/tooltips and scoped callbacks. It explicitly distinguishes current
+selection/layout/range foundations from public hooks not yet implemented. Future
+integration must retain independent views, current geometry, immutable revision
+contexts, owner-thread commands and host-controlled encrypted persistence.
+Typelior's new font picker is an independent host component, not a writer dependency.

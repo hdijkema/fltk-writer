@@ -83,3 +83,11 @@ independent windows. [Relocation evidence](RELOCATION.md) records the moved work
   canonical body commands and view-local selection/grouping.
 - [Editing architecture and qualification](EDITING.md) traces native events through
   transactions, other windows, layout and host recovery.
+
+## Host composition and future extensions
+
+[Host extensions](HOST-EXTENSIONS.md) assigns menus/interactive overlays to scoped
+widget hooks, semantic markers/actions/storage to the host and range/snapshot
+authority to Turjan. Public hooks still require implementation/acceptance tests.
+The standalone [font chooser](../../fltk-fontchooser/README.md) is composed by
+Typelior; no chooser, ribbon or recovery dependency enters fltk-writer.
