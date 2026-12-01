@@ -716,3 +716,7 @@ from remaining work. Anathrion extension hooks remain a separate open package.
 
 - [x] Preserve internal bookmarks/fields/styles and old/late tracked ranges during
   simple case conversion, including inverse UTF-8 growth/shrink mapping and undo/redo.
+
+- [ ] Isolate the earlier intermittent paragraph-selection UI smoke failure;
+  subsequent focused/source/installed/ASAN runs pass, but its precise cause remains
+  unproven. See [quality evidence](../typelior/docs/QUALITY.md).
