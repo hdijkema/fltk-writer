@@ -70,3 +70,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [052: Consistent native dropdown composition](052-consistent-native-dropdown-composition.md): one compound-field frame, supplied native menus and coherent ribbon CSS.
 
 - [053: Color palettes, font hierarchy and book typography](053-color-palettes-font-dialog-and-book-typography.md): reusable palettes/editor, byte RGB, rectangular plane and explicit next engine requirements.
+
+- [054: Word-style Font tab and canonical effects](054-word-font-tab-and-canonical-effects.md): native lists, effect checkboxes, SDK 0.5 output and compatible v6 recovery.

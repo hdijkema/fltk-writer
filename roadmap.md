@@ -770,3 +770,17 @@ remains the explicit next typography package above. See
 This corrects phase 4.1 UI behavior; book-typography and the other open engine/input
 requirements remain open. No authored document/checkpoint/SQLite format changes.
 See [integration design](../typelior/docs/DEVELOPMENT.md#dropdowns-inside-modal-dialogs-2026-12-01).
+
+## Word-style Font tab and effects (2026-12-01)
+
+- [x] Expanded family/face/point lists, color/underline row, three-column effects,
+  canonical preview and private reset/OK/Cancel; marker remains on the ribbon.
+- [x] 18 underline modes and own color; shadow/outline/opposing relief, synthetic
+  small capitals, simple display capitals and default hidden-text omission.
+- [x] Canonical inherited/mixed/typing/history, conditional v6 recovery with old
+  readers/encodings retained, and synthetic glyph/PDF/RGB/native validation.
+- [ ] Font-designed small caps, richer hidden visibility/structure, locale casing,
+  advanced OpenType and Word-equivalent typography/paint remain later work.
+
+See [ADR-054](docs/adr/054-word-font-tab-and-canonical-effects.md). Phase 4.1 remains
+in progress and the separate book-spacing package remains open.
