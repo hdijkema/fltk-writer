@@ -20,6 +20,19 @@ Small early probes of tables/floats/notes/review prevent the simple prototype fr
 hardcoding assumptions that make the full processor impossible. They are not an
 attempt to finish all those features before basic editing works.
 
+## Next book-typography package
+
+- [ ] Expanded/condensed character spacing in points, with canonical inheritance,
+  mixed/typing state, undo and compatible recovery.
+- [ ] Matching shaping/cluster advances, carets, line breaks, pagination, tables,
+  screen/PDF and focused synthetic book-layout regression cases.
+- [ ] Separate horizontal text scale and custom raise/lower properties; authored
+  kerning/point threshold rather than assuming default shaping is the full feature.
+- [ ] Font-aware OpenType ligature/figure/stylistic options after the core properties.
+
+Tracking is required for practical book composition. These are engine capabilities,
+not an empty Advanced settings tab. See [style scope](../typelior/docs/STYLE-CAPABILITIES.md).
+
 ## Progress at a glance
 
 Last updated: **2026-12-01**. Current position: phases 1 and 2 are complete within
@@ -732,3 +745,17 @@ from remaining work. Anathrion extension hooks remain a separate open package.
 
 See [ADR-052](docs/adr/052-consistent-native-dropdown-composition.md). These changes
 do not alter the engine SDK, authored document, checkpoint or SQLite format.
+
+## Color palettes and Font hierarchy (2026-12-01)
+
+- [x] Separate reusable FLTK colorchooser repo with visual text/highlight palettes,
+  document-reference contrast and Standard/Custom byte-RGB/hex editing.
+- [x] Put white at the free plane's top-left and black along its bottom, with
+  edge snapping, hue slider and exact keyboard/numeric input.
+- [x] Group native Font settings and center an exact natural-size sample; nested
+  color choices remain private until parent OK.
+- [x] Use 90% section captions aligned to the launcher's lower stroke.
+
+No engine/checkpoint/SQLite format changes. Book tracking/scale/kerning authoring
+remains the explicit next typography package above. See
+[ADR-053](docs/adr/053-color-palettes-font-dialog-and-book-typography.md).

@@ -68,3 +68,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [051: Character appearance and Font group](051-character-appearance-font-group.md): SDK 0.4 properties/paint, direct/style dialogs, clear/case and bounded v5 recovery.
 
 - [052: Consistent native dropdown composition](052-consistent-native-dropdown-composition.md): one compound-field frame, supplied native menus and coherent ribbon CSS.
+
+- [053: Color palettes, font hierarchy and book typography](053-color-palettes-font-dialog-and-book-typography.md): reusable palettes/editor, byte RGB, rectangular plane and explicit next engine requirements.
