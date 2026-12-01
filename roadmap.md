@@ -720,3 +720,15 @@ from remaining work. Anathrion extension hooks remain a separate open package.
 - [ ] Isolate the earlier intermittent paragraph-selection UI smoke failure;
   subsequent focused/source/installed/ASAN runs pass, but its precise cause remains
   unproven. See [quality evidence](../typelior/docs/QUALITY.md).
+
+## Native dropdown consistency (2026-12-01)
+
+- [x] Reuse native FLTK input/menu behavior with one compound field frame and
+  matching font/size arrow geometry and press timing.
+- [x] Let SplitButton adopt an actual styled native menu; share action/menu CSS
+  and clear its transient press after native cancellation.
+- [x] Give Aa separate text/arrow space and center group captions without a
+  duplicate outside label. Existing 64/88/130 geometry remains.
+
+See [ADR-052](docs/adr/052-consistent-native-dropdown-composition.md). These changes
+do not alter the engine SDK, authored document, checkpoint or SQLite format.

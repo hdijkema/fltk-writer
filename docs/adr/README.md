@@ -66,3 +66,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 
 - [050: Flat native font chrome](050-flat-native-font-chrome.md): explicit CSS flat scheme, compact ribbon and pinned SVG reuse.
 - [051: Character appearance and Font group](051-character-appearance-font-group.md): SDK 0.4 properties/paint, direct/style dialogs, clear/case and bounded v5 recovery.
+
+- [052: Consistent native dropdown composition](052-consistent-native-dropdown-composition.md): one compound-field frame, supplied native menus and coherent ribbon CSS.
