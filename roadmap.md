@@ -759,3 +759,14 @@ do not alter the engine SDK, authored document, checkpoint or SQLite format.
 No engine/checkpoint/SQLite format changes. Book tracking/scale/kerning authoring
 remains the explicit next typography package above. See
 [ADR-053](docs/adr/053-color-palettes-font-dialog-and-book-typography.md).
+
+## Modal dropdown correction (2026-12-01)
+
+- [x] Keep reusable font/color popups above an active modal using FLTK's native
+  modal-menu mechanism; verify Windows owner/stacking after raising the parent.
+- [x] Restore editable native font-size dropdowns in Modify style and Font/Style
+  font, sharing Home's list while retaining empty/inherit and decimal-comma input.
+
+This corrects phase 4.1 UI behavior; book-typography and the other open engine/input
+requirements remain open. No authored document/checkpoint/SQLite format changes.
+See [integration design](../typelior/docs/DEVELOPMENT.md#dropdowns-inside-modal-dialogs-2026-12-01).
