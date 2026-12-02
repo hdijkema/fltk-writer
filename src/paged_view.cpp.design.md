@@ -139,3 +139,7 @@ continues to use steady-clock elapsed time. Destruction removes this timer as be
 ## Screen sampling (2026-12-02)
 
 The Windows adapter reads the native font smoothing type/orientation and chooses renderer LCD RGB/BGR only when ClearType is enabled; other screen paths use grayscale_hinted. Canvas::draw compares the choice and evicts cached tiles only on change. Physical-DPI tile drawing stays unchanged. same_ink now compares complete CharacterStyle so new underline color/effects cannot leave stale pixels after a paint-only edit.
+
+## Paragraph/architecture increment (2026-12-02)
+
+same_ink also compares clip_to_line. Exact-at-natural-height can otherwise retain identical glyph positions while changing painted shadow/overhang pixels. Native repaint tests prove invalidation and exact Undo.

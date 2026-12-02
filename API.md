@@ -339,7 +339,7 @@ application ribbon/dialog/storage policy stays with each host. See
 
 ## Native screen sampling (2026-12-02)
 
-The paged adapter requires Turjan 0.6.0 and chooses LCD RGB/BGR from Windows
+The paged adapter requires Turjan 0.7.0 and chooses LCD RGB/BGR from Windows
 ClearType preferences for opaque physical-DPI tiles. Preference changes invalidate
 tiles, not layout/history. Other screen paths use hinted gray. Export uses portable unhinted gray. same_ink compares complete character
 paint state, including new effects and underline color. PDF/export remains portable.
@@ -348,3 +348,9 @@ See [ADR-056](docs/adr/056-screen-font-sampling.md).
 ## Book character geometry
 
 The adapter consumes Turjan 0.6 character scale/tracking/raise/kerning through canonical snapshots and LayoutSession. Existing full CharacterStyle paint comparisons include the new fields; no independent widget reflow is introduced. See [engine contract](../../turjan-docengine/docs/BOOK-TYPOGRAPHY.md).
+
+## Canonical paragraph line spacing
+
+Turjan SDK 0.7 owns authored line heights and exact clipping. The viewport consumes
+that geometry, including clipping-only cache invalidation; it does not calculate
+another line layout. See [engine contract](../../turjan-docengine/docs/PARAGRAPH-FORMATTING.md).

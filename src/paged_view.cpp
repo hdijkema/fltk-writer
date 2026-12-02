@@ -45,7 +45,7 @@ struct Overlay {
 // Compare paint inputs, not paragraph IDs/byte positions: editing an earlier line
 // can change logical offsets without changing the pixels of a later line.
 bool same_ink(const LineBox& a, const LineBox& b) {
-    if (a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.runs.size() != b.runs.size()) return false;
+    if (a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.runs.size() != b.runs.size()) return false;
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];

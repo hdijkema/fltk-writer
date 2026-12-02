@@ -72,3 +72,19 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [053: Color palettes, font hierarchy and book typography](053-color-palettes-font-dialog-and-book-typography.md): reusable palettes/editor, byte RGB, rectangular plane and explicit next engine requirements.
 
 - [054: Word-style Font tab and canonical effects](054-word-font-tab-and-canonical-effects.md): native lists, effect checkboxes, SDK 0.5 output and compatible v6 recovery.
+
+- [ADR-055: Native styles pane and shared style actions](055-style-pane-and-context-actions.md).
+
+- [ADR-056: Crisp physical-DPI screen text](056-screen-font-sampling.md).
+
+- [ADR-057: Stable native style cells and window utilities](057-style-table-and-window-utilities.md).
+
+- [ADR-058: Canonical book character typography and native Advanced controls](058-book-character-typography.md).
+
+- [ADR-059: Shared private Paragraph dialog before additional flow rules](059-shared-paragraph-dialog.md).
+
+- [ADR-060: Canonical paragraph line spacing](060-canonical-line-spacing.md).
+
+- [ADR-061: Reusable optional numeric spinner](061-native-optional-number.md).
+
+- [ADR-062: Private application ownership and fixture implementation boundaries](062-application-and-fixture-source-boundaries.md).

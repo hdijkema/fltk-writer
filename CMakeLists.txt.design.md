@@ -56,3 +56,7 @@ Require installed/source engine 0.5.1 for the per-renderer screen sampling API. 
 ## Book typography SDK boundary
 
 Require Turjan 0.6.0 so source and installed consumers rebuild the enlarged public character/shaping structures together. The adapter adds no second shaping or model authority; core-only discovery remains optional with respect to layout/render libraries.
+
+## Paragraph/architecture increment (2026-12-02)
+
+Require SDK 0.7 source/installed engine to keep grown paragraph/line structures coherent.

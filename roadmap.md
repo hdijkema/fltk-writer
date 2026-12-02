@@ -840,9 +840,9 @@ stay open. See [ADR-057](docs/adr/057-style-table-and-window-utilities.md).
      indents, before/after spacing, page-break and live preview.
    - [x] Reuse nested Tabs; preserve private child/parent Cancel, mixed state,
      explicit false/empty and one reversible paragraph command.
-   - [ ] Add canonical line-spacing mode/value: single, 1.5/double/multiple,
+   - [x] Add canonical line-spacing mode/value: single, 1.5/double/multiple,
      at-least/exact; include inheritance, typing/split rules, recovery and PDF.
-   - [ ] Match the two-page reference structure: Indents and spacing / Text flow,
+   - [x] Match the two-page reference structure: Indents and spacing / Text flow,
      centimeter indents, point spacing, native spinners and shared preview/Tabs.
    - [ ] Add text-flow rules: keep-with-next, keep-lines and widow/orphan policy
      in pagination, then expose native controls and add synthetic Word references.
@@ -862,3 +862,20 @@ because Word was already open; the existing Word baseline remains qualified. See
 
 The shared Paragraph first slice reuses existing canonical properties and keeps
 SQLite/checkpoint format unchanged. See [ADR-059](docs/adr/059-shared-paragraph-dialog.md).
+
+## Paragraph line spacing and architecture cleanup (2026-12-02)
+
+- [x] SDK 0.7 canonical rule/value, exact clipping and shared body/cell/page output.
+- [x] Conditional host v8 recovery, with exact v1-v7 compatibility and unchanged SQLite schema.
+- [x] fltk-utils OptionalNumber: native repeat controls, blank/zero, comma input and exact unedited values.
+- [x] Dedicated Paragraph/Tabs module and shared concrete native dialog helpers.
+- [x] Private Application ownership header; move UI/recovery fixture bodies under tests/.
+- [x] Central current architecture overview with API/ownership/edit-flow links.
+- [ ] Implement actual keep-with-next, keep-lines and widow/orphan pagination, then expose their controls.
+- [ ] Qualify full Word paragraph behavior and plan paragraph/pagination caches for large books.
+
+See [ADR-060](docs/adr/060-canonical-line-spacing.md),
+[ADR-061](docs/adr/061-native-optional-number.md),
+[ADR-062](docs/adr/062-application-and-fixture-source-boundaries.md) and
+[current host architecture](../typelior/docs/ARCHITECTURE.md). These completed initial
+profiles do not mark the remaining full phase 4.1/Word/performance requirements done.
