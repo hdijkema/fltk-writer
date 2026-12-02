@@ -835,14 +835,30 @@ stay open. See [ADR-057](docs/adr/057-style-table-and-window-utilities.md).
      undo/recovery, native UI, PDF and Word reference observations where available.
    - [x] Update designs/API/ADRs and source/installed consumers; commit/push the
      completed increment. Record limitations rather than claiming Word parity.
-4. **Paragraph formatting dialog (next active package).**
-   - [ ] Bring direct and style Paragraph workflows together with indents,
-     before/after and line spacing, preview, inheritance and text-flow controls.
-   - [ ] Implement missing canonical paragraph rules before enabling their UI;
-     retain native dialog cancellation and the same output/history tests.
+4. **Paragraph formatting dialog (active; first slice delivered).**
+   - [x] Share direct/style drafts, native grouping, alignment, side/special
+     indents, before/after spacing, page-break and live preview.
+   - [x] Reuse nested Tabs; preserve private child/parent Cancel, mixed state,
+     explicit false/empty and one reversible paragraph command.
+   - [ ] Add canonical line-spacing mode/value: single, 1.5/double/multiple,
+     at-least/exact; include inheritance, typing/split rules, recovery and PDF.
+   - [ ] Match the two-page reference structure: Indents and spacing / Text flow,
+     centimeter indents, point spacing, native spinners and shared preview/Tabs.
+   - [ ] Add text-flow rules: keep-with-next, keep-lines and widow/orphan policy
+     in pagination, then expose native controls and add synthetic Word references.
+   - [ ] Qualify combined paragraph/table/page behavior, units/accessibility,
+     Word parity and remaining tab alignments/leaders.
+   - [ ] Add outline level/collapsed headings, mirrored indents and contextual
+     same-style spacing with their navigation/page semantics. Keep line-number
+     suppression and no-hyphenation tied to implemented numbering/hyphenation.
+   - [ ] Add context-specific text-box wrapping and template defaults only when
+     those engine/template workflows exist; do not imply document-level behavior.
 
 Book typography uses Turjan SDK 0.6 and conditional host payload v7; SQLite schema
 remains unchanged. The new Word typography reference capture is still pending
 because Word was already open; the existing Word baseline remains qualified. See
 [ADR-058](docs/adr/058-book-character-typography.md) and
 [actual verification](../typelior/docs/QUALITY.md).
+
+The shared Paragraph first slice reuses existing canonical properties and keeps
+SQLite/checkpoint format unchanged. See [ADR-059](docs/adr/059-shared-paragraph-dialog.md).
