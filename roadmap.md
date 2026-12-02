@@ -879,3 +879,19 @@ See [ADR-060](docs/adr/060-canonical-line-spacing.md),
 [ADR-062](docs/adr/062-application-and-fixture-source-boundaries.md) and
 [current host architecture](../typelior/docs/ARCHITECTURE.md). These completed initial
 profiles do not mark the remaining full phase 4.1/Word/performance requirements done.
+
+## Formatting dialog follow-up (2026-12-02)
+
+The [detailed three-part sub-plan](../typelior/docs/FORMATTING-PLAN.md) now tracks
+individual dialog and engine requirements.
+
+- [x] Compact native Font/Paragraph composition and neutral inactive tabs.
+- [x] Native browser CSS text projection and preserved preview frames.
+- [x] Built-in Dutch chrome with reversible en/nl selection and saved host preference.
+- [x] Actual translated modal Cancel/light-dark checks without authored changes.
+- [ ] Next: canonical keep-with-next, keep-lines and widow/orphan rules, conditional
+  persistence, layout/PDF fixtures, then working Text flow controls.
+- [ ] Remaining: contextual/mirrored/outline/tab behavior, OpenType, defaults and
+  full Word/visual/DPI/accessibility qualification, itemized in the sub-plan.
+
+See [ADR-063](docs/adr/063-native-formatting-and-dutch-chrome.md).

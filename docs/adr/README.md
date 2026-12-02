@@ -88,3 +88,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-061: Reusable optional numeric spinner](061-native-optional-number.md).
 
 - [ADR-062: Private application ownership and fixture implementation boundaries](062-application-and-fixture-source-boundaries.md).
+
+- [ADR-063: Native formatting composition and Dutch chrome](063-native-formatting-and-dutch-chrome.md).
