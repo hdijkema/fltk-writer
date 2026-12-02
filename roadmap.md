@@ -20,13 +20,13 @@ Small early probes of tables/floats/notes/review prevent the simple prototype fr
 hardcoding assumptions that make the full processor impossible. They are not an
 attempt to finish all those features before basic editing works.
 
-## Next book-typography package
+## Book typography: initial package delivered (2026-12-02)
 
-- [ ] Expanded/condensed character spacing in points, with canonical inheritance,
+- [x] Expanded/condensed character spacing in points, with canonical inheritance,
   mixed/typing state, undo and compatible recovery.
-- [ ] Matching shaping/cluster advances, carets, line breaks, pagination, tables,
-  screen/PDF and focused synthetic book-layout regression cases.
-- [ ] Separate horizontal text scale and custom raise/lower properties; authored
+- [x] Shared shaping/cluster advances, carets, line wrapping and screen/PDF
+  geometry, with focused synthetic book-layout and existing table regressions.
+- [x] Separate horizontal text scale and custom raise/lower properties; authored
   kerning/point threshold rather than assuming default shaping is the full feature.
 - [ ] Font-aware OpenType ligature/figure/stylistic options after the core properties.
 
@@ -35,7 +35,7 @@ not an empty Advanced settings tab. See [style scope](../typelior/docs/STYLE-CAP
 
 ## Progress at a glance
 
-Last updated: **2026-12-01**. Current position: phases 1 and 2 are complete within
+Last updated: **2026-12-02**. Current position: phases 1 and 2 are complete within
 their stated scope; **3.1 is complete for the initial basic body-text profile**. Canonical topology,
 shaping, paragraph bidi/fallback, line/page flow and geometry queries are implemented.
 **3.2 is complete for the initial native body-text viewport. 4.1 is in progress:**
@@ -817,3 +817,32 @@ change or full Word-equivalence claim accompanies this UI/rendering increment.
 
 This corrects the phase 4.1 UI increment; remaining typography/style/Word targets
 stay open. See [ADR-057](docs/adr/057-style-table-and-window-utilities.md).
+
+## Next ordered package: book character typography, then Paragraph (2026-12-02)
+
+1. **Canonical character typography (delivered initial profile).**
+   - [x] Add tracking, horizontal scale, explicit baseline position and kerning
+     policy/size threshold to inherited, mixed and direct character formatting.
+   - [x] Reuse HarfBuzz/FreeType/Cairo for common wrap/caret/selection/ink/PDF
+     geometry. Keep UTF-8/IDs/history and unchanged-property rendering stable.
+2. **Recovery and the Advanced Font page.**
+   - [x] Preserve old checkpoint reads/exact old writes when new properties are
+     absent, retaining SQLite and reversible character/style/typing edits.
+   - [x] Compose native Advanced controls and exact preview for direct selection
+     and style definitions, including inherit/keep, Reset and private Cancel/OK.
+3. **Qualification and delivery.**
+   - [x] Cover geometry, line breaks, Unicode clusters, inherited/mixed state,
+     undo/recovery, native UI, PDF and Word reference observations where available.
+   - [x] Update designs/API/ADRs and source/installed consumers; commit/push the
+     completed increment. Record limitations rather than claiming Word parity.
+4. **Paragraph formatting dialog (next active package).**
+   - [ ] Bring direct and style Paragraph workflows together with indents,
+     before/after and line spacing, preview, inheritance and text-flow controls.
+   - [ ] Implement missing canonical paragraph rules before enabling their UI;
+     retain native dialog cancellation and the same output/history tests.
+
+Book typography uses Turjan SDK 0.6 and conditional host payload v7; SQLite schema
+remains unchanged. The new Word typography reference capture is still pending
+because Word was already open; the existing Word baseline remains qualified. See
+[ADR-058](docs/adr/058-book-character-typography.md) and
+[actual verification](../typelior/docs/QUALITY.md).
