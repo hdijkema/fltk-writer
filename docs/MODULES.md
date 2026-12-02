@@ -91,3 +91,11 @@ widget hooks, semantic markers/actions/storage to the host and range/snapshot
 authority to Turjan. Public hooks still require implementation/acceptance tests.
 The standalone [font chooser](../../fltk-fontchooser/README.md) is composed by
 Typelior; no chooser, ribbon or recovery dependency enters fltk-writer.
+
+## Native screen sampling (2026-12-02)
+
+The paged adapter requires Turjan 0.5.1 and chooses LCD RGB/BGR from Windows
+ClearType preferences for opaque physical-DPI tiles. Preference changes invalidate
+tiles, not layout/history. Other screen paths use hinted gray. Export uses portable unhinted gray. same_ink compares complete character
+paint state, including new effects and underline color. PDF/export remains portable.
+See [ADR-056](adr/056-screen-font-sampling.md).

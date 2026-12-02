@@ -9,11 +9,28 @@
 #include <cmath>
 #include <list>
 #include <limits>
+#ifdef _WIN32
+#define NOMINMAX
+#include <FL/platform.H>
+#endif
 
 namespace fltk_writer {
 namespace {
 constexpr int border = 18, gap = 20, tile_size = 256, bar = 16;
 constexpr std::size_t cache_limit = 16 * 1024 * 1024;
+// Match the user's Windows text smoothing preference. Export renderers remain
+// grayscale; RGB/BGR LCD sampling belongs only to the opaque physical screen.
+TextAntialias display_antialias() {
+#ifdef _WIN32
+    UINT type = 0, order = 0;
+    BOOL enabled = FALSE;
+    if (SystemParametersInfoW(SPI_GETFONTSMOOTHING,0,&enabled,0) && enabled &&
+        SystemParametersInfoW(SPI_GETFONTSMOOTHINGTYPE,0,&type,0) && type == FE_FONTSMOOTHINGCLEARTYPE &&
+        SystemParametersInfoW(SPI_GETFONTSMOOTHINGORIENTATION,0,&order,0))
+        return order == FE_FONTSMOOTHINGORIENTATIONBGR ? TextAntialias::subpixel_bgr : TextAntialias::subpixel_rgb;
+#endif
+    return TextAntialias::grayscale_hinted;
+}
 struct PixelRectangle {
     int x, y, width, height;
     bool operator==(const PixelRectangle&) const = default;
@@ -33,8 +50,7 @@ bool same_ink(const LineBox& a, const LineBox& b) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
         if (x.x != y.x || x.baseline_shift != y.baseline_shift || x.shaped.size != y.shaped.size ||
-            x.style.underline != y.style.underline || x.style.strike != y.style.strike ||
-            x.style.color != y.style.color || x.style.highlight != y.style.highlight ||
+            x.style != y.style ||
             x.shaped.face.bytes().data() != y.shaped.face.bytes().data() ||
             x.shaped.face.index() != y.shaped.face.index() ||
             x.shaped.glyphs.size() != y.shaped.glyphs.size()) return false;
@@ -647,6 +663,8 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
     fl_rectf(x(), y(), w(), h());
     try {
         data.update_palette();
+        const auto antialias = display_antialias();
+        if (antialias != data.renderer.text_antialias()) { data.renderer.text_antialias(antialias); data.clear_cache(); }
         const auto screen_scale = window() ? std::clamp(double(Fl::screen_scale(window()->screen_num())), 1., 4.) : 1.;
         if (screen_scale != data.device) { data.device = screen_scale; data.clear_cache(); }
         if (data.layout) {

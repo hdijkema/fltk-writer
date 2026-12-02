@@ -113,3 +113,11 @@ the canonical renderer. Selection overrides authored paint. Bounded caret fills/
 damage fringe handle fractional DPI without flushing full page rasters. Typelior
 owns actual pixel/cache/clear tests. See
 [ADR-051](adr/051-character-appearance-font-group.md). Host menu/marker hooks remain open.
+
+## Native screen sampling (2026-12-02)
+
+The paged adapter requires Turjan 0.5.1 and chooses LCD RGB/BGR from Windows
+ClearType preferences for opaque physical-DPI tiles. Preference changes invalidate
+tiles, not layout/history. Other screen paths use hinted gray. Export uses portable unhinted gray. same_ink compares complete character
+paint state, including new effects and underline color. PDF/export remains portable.
+See [ADR-056](adr/056-screen-font-sampling.md).

@@ -48,3 +48,7 @@ Require rebuilt Turjan SDK 0.5 for appended public character/shaping structures.
 Core-only discovery remains independent of GUI, shaping and rendering dependencies; the
 optional component requirements of this consumer remain explicit. Normal builds stay
 offline.
+
+## Screen sampling (2026-12-02)
+
+Require installed/source engine 0.5.1 for the per-renderer screen sampling API. No new toolkit or rendering library is added.

@@ -336,3 +336,11 @@ damages only changed ink/overlays. The plain diagnostic view is not a second ric
 renderer. Clear and Unicode simple case commands live in canonical TextEditor;
 application ribbon/dialog/storage policy stays with each host. See
 [appearance decision](docs/adr/051-character-appearance-font-group.md).
+
+## Native screen sampling (2026-12-02)
+
+The paged adapter requires Turjan 0.5.1 and chooses LCD RGB/BGR from Windows
+ClearType preferences for opaque physical-DPI tiles. Preference changes invalidate
+tiles, not layout/history. Other screen paths use hinted gray. Export uses portable unhinted gray. same_ink compares complete character
+paint state, including new effects and underline color. PDF/export remains portable.
+See [ADR-056](docs/adr/056-screen-font-sampling.md).

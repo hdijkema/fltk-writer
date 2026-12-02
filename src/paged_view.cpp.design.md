@@ -135,3 +135,7 @@ as well as exact partial/full repaint, blink bounds and retained tiles.
 The state-poll timer schedules its next add_timeout after refresh completes. There
 is no catch-up polling when rendering or instrumentation exceeds 30 ms; caret blink
 continues to use steady-clock elapsed time. Destruction removes this timer as before.
+
+## Screen sampling (2026-12-02)
+
+The Windows adapter reads the native font smoothing type/orientation and chooses renderer LCD RGB/BGR only when ClearType is enabled; other screen paths use grayscale_hinted. Canvas::draw compares the choice and evicts cached tiles only on change. Physical-DPI tile drawing stays unchanged. same_ink now compares complete CharacterStyle so new underline color/effects cannot leave stale pixels after a paint-only edit.

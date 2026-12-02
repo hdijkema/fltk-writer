@@ -784,3 +784,22 @@ See [integration design](../typelior/docs/DEVELOPMENT.md#dropdowns-inside-modal-
 
 See [ADR-054](docs/adr/054-word-font-tab-and-canonical-effects.md). Phase 4.1 remains
 in progress and the separate book-spacing package remains open.
+
+## Style navigation and screen text (2026-12-02)
+
+- [x] Reuse fltk-dock for the Styles launcher's dockable/floating pane and native rows.
+- [x] Share stable-key context/dropdown actions, actual-name previews, gallery
+  membership, custom-style edits and Undo; retain inherit/on/off semantics.
+- [x] Keep preview resources private and bounded to visible rows.
+- [x] Enable raster-only light hinting, automatic black ink and Windows ClearType
+  RGB/BGR sampling while retaining canonical glyph positions and vector PDF.
+- [x] Compare complete character paint state for partial repaint invalidation.
+- [ ] Persist pane/gallery preferences; implement character/linked styles and
+  disjoint style-use selection when their canonical engine semantics exist.
+- [ ] Continue book typography (tracking/scale/kerning/OpenType), remaining style
+  subdialogs and Word reference qualification. Phase 4.1 remains in progress.
+
+See [ADR-055](docs/adr/055-style-pane-and-context-actions.md),
+[ADR-056](docs/adr/056-screen-font-sampling.md) and
+[Typelior qualification](../typelior/docs/QUALITY.md). No checkpoint/SQLite schema
+change or full Word-equivalence claim accompanies this UI/rendering increment.
