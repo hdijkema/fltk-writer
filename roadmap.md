@@ -803,3 +803,17 @@ See [ADR-055](docs/adr/055-style-pane-and-context-actions.md),
 [ADR-056](docs/adr/056-screen-font-sampling.md) and
 [Typelior qualification](../typelior/docs/QUALITY.md). No checkpoint/SQLite schema
 change or full Word-equivalence claim accompanies this UI/rendering increment.
+
+## Style-list interaction correction and window placement (2026-12-02)
+
+- [x] Reproduce idle scroll-origin drift and partial-damage loss before correcting.
+- [x] Replace per-row widgets with Fl_Table plus fltk-cell name/image/menu cells.
+- [x] Fix generic dock child-only damage without whole-document repaint.
+- [x] Test native hits/menus/hover/wheel/drag cancel, resize/move/float/redock,
+  themes and previews at 100/125/150/200 percent; constant widgets at 1000 styles.
+- [x] Keep Escape from closing editing windows; retain dialog/menu cancellation.
+- [x] Remember the main window rectangle/maximization per monitor/DPI profile via
+  standalone fltk-utils, with isolated source/installed preference tests.
+
+This corrects the phase 4.1 UI increment; remaining typography/style/Word targets
+stay open. See [ADR-057](docs/adr/057-style-table-and-window-utilities.md).
