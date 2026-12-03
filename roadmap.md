@@ -846,7 +846,7 @@ stay open. See [ADR-057](docs/adr/057-style-table-and-window-utilities.md).
      centimeter indents, point spacing, native spinners and shared preview/Tabs.
    - [x] Add text-flow rules: keep-with-next, keep-lines and widow/orphan policy
      in pagination with working native controls and synthetic engine/PDF fixtures.
-   - [ ] Qualify the new pagination cases against Word.
+   - [x] Qualify seven initial pagination cases against captured Word output.
    - [ ] Qualify combined paragraph/table/page behavior, units/accessibility,
      Word parity and remaining tab alignments/leaders.
    - [ ] Add outline level/collapsed headings, mirrored indents and contextual
@@ -904,7 +904,8 @@ See [ADR-063](docs/adr/063-native-formatting-and-dutch-chrome.md).
 - [x] Conditional host v9 recovery preserving legacy-only v1-v8 bytes and SQLite schema.
 - [x] Working Text flow tri-state controls and Dutch captions.
 - [x] Synthetic page/chain/table/caret/selection and independent PDF checks.
-- [ ] Dedicated Word reference cases, full paragraph/table-row parity and large-book incremental/performance gates.
+- [x] Dedicated Word reference cases: seven matching cases across fifteen pages, retained as an offline baseline.
+- [ ] Full paragraph/table-row/glyph parity and large-book incremental/performance gates.
 
 See [ADR-064](docs/adr/064-paragraph-pagination.md),
 [engine policy](../../turjan-docengine/docs/PARAGRAPH-PAGINATION.md) and

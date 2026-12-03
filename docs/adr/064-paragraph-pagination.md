@@ -32,3 +32,11 @@ Word parity, DOCX mappings, accessibility, large-book incremental layout, row
 splitting and remaining paragraph controls are separate gates. See the
 [engine policy](../../../../turjan-docengine/docs/PARAGRAPH-PAGINATION.md) and
 [delivery plan](../../../typelior/docs/FORMATTING-PLAN.md).
+
+## Word reference evidence (2026-12-03)
+
+The dedicated seven-case Word 16.0.20625 campaign now matches the engine
+paragraph page boundaries across fifteen produced PDF pages. Typelior retains
+a reviewed baseline and an offline regression check. This completes the initial
+reference capture gate; exact glyph geometry, broader paragraph/table behavior
+and general DOCX/Word equivalence remain open. See Typelior tests/reference/README.md.
