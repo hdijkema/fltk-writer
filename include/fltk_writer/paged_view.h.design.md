@@ -58,3 +58,12 @@ the deepest canonical cell; no separate nested grid is owned by the widget.
 Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
 Only the attribution header changes; behavior and API contracts remain unchanged.
 See docs/LICENSING.md for third-party boundaries.
+
+## Row/column deletion (0.1.1)
+
+Fl_Paged_Writer_View::remove_table_row/column delegate to the current-cell engine
+commands, reject read-only before editing, reset goal-x and invoke the existing
+moved path for caret reveal/overlay/host notification. No table content or geometry
+is duplicated in the widget. Owner-thread only; one shared atomic engine history
+entry supplies Undo across views. Last-band deletion removes that table and reveals
+the parent story. Typelior's native smoke covers callbacks, cell boxes and rejection.

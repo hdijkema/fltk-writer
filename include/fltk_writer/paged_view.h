@@ -51,6 +51,8 @@ public:
     void remove_table(); // Current cell's table; read-only rejects; shared undo restores it.
     void insert_table_row(bool after); // Cell context; enter new row, reveal and notify.
     void insert_table_column(bool after); // Cell context; enter new column, reveal and notify.
+    void remove_table_row(); // Cell context; neighbor reveal, exact undo; read-only rejects.
+    void remove_table_column(); // Last band removes the table; ownership stays in engine.
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

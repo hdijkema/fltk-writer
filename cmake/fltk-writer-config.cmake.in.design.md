@@ -60,3 +60,10 @@ Exported discovery requires SDK 0.7, propagating only the requested optional eng
 ## Paragraph pagination (2026-12-03)
 
 Exported consumers require Turjan SDK 0.8; static widget packages must be rebuilt with matching engine headers/libraries.
+
+## Additive deletion API
+
+fltk-writer 0.1.1 requires Turjan SDK 0.8.1 in source/installed discovery. New
+paged-view removal methods resolve against rebuilt engine archives. Canonical
+value layouts and persisted formats do not change; core-only discovery remains
+independent of optional GUI/layout dependencies.

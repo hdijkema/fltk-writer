@@ -910,3 +910,19 @@ See [ADR-063](docs/adr/063-native-formatting-and-dutch-chrome.md).
 See [ADR-064](docs/adr/064-paragraph-pagination.md),
 [engine policy](../../turjan-docengine/docs/PARAGRAPH-PAGINATION.md) and
 [remaining detailed tasks](../typelior/docs/FORMATTING-PLAN.md).
+
+## Practical table editing and ribbon previews (2026-12-03)
+
+- [x] Typelior ribbon previews use the styles-table canonical renderer, resolved
+  styles and captions; invalidate on inheritance/history/size/density changes.
+- [x] Keep unchanged preview images during ordinary typing; cover actual RGB output.
+- [x] SDK 0.8.1 current-cell/indexed row and column deletion, nested ownership cleanup,
+  independent neighbor carets, atomic rollback and exact Undo/Redo.
+- [x] fltk-writer 0.1.1 read-only checked deletion/reveal commands; Typelior table
+  tools/native menu and Dutch labels. No new persisted model fields.
+- [ ] Next: canonical column widths, shared geometry and draggable separators,
+  followed by richer selections/cell formatting and professional page behavior.
+
+Follow the [three-part table plan](../typelior/docs/TABLE-EDITING-PLAN.md).
+Paragraph/OpenType/Word/performance requirements above remain open. See
+[ADR-065](docs/adr/065-table-band-deletion-and-ribbon-previews.md).

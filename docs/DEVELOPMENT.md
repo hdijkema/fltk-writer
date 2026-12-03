@@ -121,3 +121,12 @@ ClearType preferences for opaque physical-DPI tiles. Preference changes invalida
 tiles, not layout/history. Other screen paths use hinted gray. Export uses portable unhinted gray. same_ink compares complete character
 paint state, including new effects and underline color. PDF/export remains portable.
 See [ADR-056](adr/056-screen-font-sampling.md).
+
+## Table band commands, 0.1.1
+
+Fl_Paged_Writer_View::remove_table_row/column act on the current cell, reject
+read-only before mutation, reset horizontal navigation goal and use the standard
+caret reveal/notification path. Turjan SDK 0.8.1 owns nested deletion, selection
+mapping and exact atomic Undo; the host supplies menus/persistence. Removing the
+last band removes that table only. Existing equal-column layout remains unchanged.
+See [ADR-065](adr/065-table-band-deletion-and-ribbon-previews.md).

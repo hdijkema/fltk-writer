@@ -354,3 +354,12 @@ The adapter consumes Turjan 0.6 character scale/tracking/raise/kerning through c
 Turjan SDK 0.7 owns authored line heights and exact clipping. The viewport consumes
 that geometry, including clipping-only cache invalidation; it does not calculate
 another line layout. See [engine contract](../../turjan-docengine/docs/PARAGRAPH-FORMATTING.md).
+
+## Table band commands, 0.1.1
+
+Fl_Paged_Writer_View::remove_table_row/column act on the current cell, reject
+read-only before mutation, reset horizontal navigation goal and use the standard
+caret reveal/notification path. Turjan SDK 0.8.1 owns nested deletion, selection
+mapping and exact atomic Undo; the host supplies menus/persistence. Removing the
+last band removes that table only. Existing equal-column layout remains unchanged.
+See [ADR-065](docs/adr/065-table-band-deletion-and-ribbon-previews.md).

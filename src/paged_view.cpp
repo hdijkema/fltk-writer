@@ -523,6 +523,16 @@ void Fl_Paged_Writer_View::insert_table_column(bool after) {
     data_->editor.insert_table_column(after); data_->goal_x.reset(); data_->moved();
 }
 
+// Engine removal maps keep every view's live selection valid across deletion.
+void Fl_Paged_Writer_View::remove_table_row() {
+    if (!data_->editable) throw std::logic_error("View is read-only");
+    data_->editor.remove_table_row(); data_->goal_x.reset(); data_->moved();
+}
+void Fl_Paged_Writer_View::remove_table_column() {
+    if (!data_->editable) throw std::logic_error("View is read-only");
+    data_->editor.remove_table_column(); data_->goal_x.reset(); data_->moved();
+}
+
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
 // is available to isolated tests; normal application commands use clipboard 1.
 void Fl_Paged_Writer_View::copy_selection(int clipboard) {

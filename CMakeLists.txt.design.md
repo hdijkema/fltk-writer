@@ -64,3 +64,10 @@ Require SDK 0.7 source/installed engine to keep grown paragraph/line structures 
 ## Paragraph pagination (2026-12-03)
 
 Require Turjan SDK 0.8 for installed-engine mode. Source mode rebuilds the same canonical engine. No document properties or pagination algorithms are duplicated in widgets.
+
+## Additive deletion API
+
+fltk-writer 0.1.1 requires Turjan SDK 0.8.1 in source/installed discovery. New
+paged-view removal methods resolve against rebuilt engine archives. Canonical
+value layouts and persisted formats do not change; core-only discovery remains
+independent of optional GUI/layout dependencies.
