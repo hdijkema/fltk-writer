@@ -143,3 +143,7 @@ The Windows adapter reads the native font smoothing type/orientation and chooses
 ## Paragraph/architecture increment (2026-12-02)
 
 same_ink also compares clip_to_line. Exact-at-natural-height can otherwise retain identical glyph positions while changing painted shadow/overhang pixels. Native repaint tests prove invalidation and exact Undo.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

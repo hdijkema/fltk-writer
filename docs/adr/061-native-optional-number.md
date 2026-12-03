@@ -22,3 +22,7 @@ captures/themes. No document engine, database or unit convention enters the widg
 
 See [public contract](../../../fltk-utils/include/fltk_utils/optional_number.h.design.md)
 and [component architecture](../../../fltk-utils/docs/DEVELOPMENT.md).
+
+Licensing update (2026-12-03): original fltk-* project code now uses
+LGPL-2.0-only WITH FLTK-exception by owner instruction; see ../LICENSING.md.
+Independent engine/application/dependency terms remain unchanged.

@@ -59,3 +59,7 @@ Typelior additionally opens actual Home/style pickers, checks nested modal recov
 selection-command behavior and unchanged snapshot/font generation on browsing.
 Actual light/dark dropdowns and production embedded-font PDF are reviewed using
 synthetic isolated documents. No Word, user recovery, patient data or OS clipboard.
+
+Licensing update (2026-12-03): original fltk-* project code now uses
+LGPL-2.0-only WITH FLTK-exception by owner instruction; see ../LICENSING.md.
+Independent engine/application/dependency terms remain unchanged.

@@ -1,5 +1,9 @@
 # ADR-002: Explicit LGPL grants and dependency boundaries
 
+Superseded for original project code on 2026-12-03 by the owner-approved
+[LGPL-2.0-only WITH FLTK-exception grant](../LICENSING.md). The decision below is
+retained as historical research; its independent dependency warnings still apply.
+
 Status: new probe files use LGPL-3.0-or-later; final product licensing inventory
 remains a release gate. Date: 2026-11-27.
 

@@ -15,3 +15,7 @@ and evaluate a REF, verifying the new public header/symbols without source inclu
 The installed core/view consumers now also create a table, resolve a cell story,
 edit its paragraph and validate canonical structure using exported headers/symbols.
 This verifies packaging without source-tree include paths or structure sidecars.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

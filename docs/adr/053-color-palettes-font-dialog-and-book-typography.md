@@ -39,3 +39,7 @@ This delivery changes no engine SDK, canonical property, checkpoint version or
 SQLite schema. Component source/installed fixtures and actual Home/private Font
 captures qualify Windows behavior. Existing accessibility/platform/DOCX/style-
 precedence limits and the prior intermittent UI observation remain recorded.
+
+Licensing update (2026-12-03): original fltk-* project code now uses
+LGPL-2.0-only WITH FLTK-exception by owner instruction; see ../LICENSING.md.
+Independent engine/application/dependency terms remain unchanged.

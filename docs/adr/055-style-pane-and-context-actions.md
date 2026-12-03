@@ -23,3 +23,7 @@ its base becomes on. Direct mixed-text selection also needs the third state.
 Only paragraph-style actions supported today are shown. Session gallery/dock
 state is not persisted; character/linked styles, disjoint selection, template
 policies, accessibility and full Word parity remain explicit later work.
+
+Licensing update (2026-12-03): original fltk-* project code now uses
+LGPL-2.0-only WITH FLTK-exception by owner instruction; see ../LICENSING.md.
+Independent engine/application/dependency terms remain unchanged.

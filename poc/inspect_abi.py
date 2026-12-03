@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: LGPL-2.0-only WITH FLTK-exception
 """Synthetic, single-threaded source-audit companion. Uses the real shared ABI."""
 import argparse
 import ctypes as c

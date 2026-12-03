@@ -15,3 +15,7 @@ and heading explicitly identify a foundation/diagnostic view. No page editor,
 storage, DOCX, clinical integration, Scheme or AI service is implied. An eventual
 full word-processing demo will use the document layout/interaction engine instead
 of this diagnostic row drawing.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

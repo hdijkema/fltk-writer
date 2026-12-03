@@ -25,7 +25,7 @@ possible adapter/fallback choices rather than a dependency already adopted.
 | ABI/allocator errors | Multiple languages and owners | Opaque handles, upstream frees, revision checks, serial handle calls, native stress tests |
 | Unsafe macro execution | Interpreter IO/FFI can escape document API | Trusted macros initially; explicit isolation/cancellation for untrusted code |
 | GPL extraction changes distribution | AbiWord core GPL-2.0-or-later | Do not copy into LGPL-only component; retain as reference unless licensing direction changes |
-| LGPL version ambiguity | Existing LICENSE is LGPL2.1 text; Apache engine candidate | Explicit per-file grant for new code, dependency inventory, distribution review; no silent relicensing |
+| Independent license obligations | Writer has the explicit LGPL-2.0-only WITH FLTK-exception grant; engine/dependencies keep separate terms | Retain exact dependency grants/notices; do not extend the widget exception to third-party code |
 | Scope becomes a full office suite | Broad Word-like requirements | Gate editor, typography and formats separately; no promise of arbitrary VBA or DOCX fidelity |
 | Autosave races or corrupts source | Parallel persistence and old formats | Immutable revision snapshots, atomic replace, recovery history and original-byte retention |
 

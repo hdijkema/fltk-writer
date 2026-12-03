@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.0-only WITH FLTK-exception
 #include <fltk_writer/fields.h>
 #ifdef WRITER_CONSUMER_WITH_VIEW
 #include <fltk_writer/view.h>

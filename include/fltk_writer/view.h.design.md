@@ -17,3 +17,7 @@ Selection keeps its paragraph ID if present. If that ID disappears through join 
 undo, it selects the first remaining paragraph; this is a defined diagnostic-view
 fallback, not logical text-anchor rebasing. Full caret/range transforms are future
 engine work. FLTK font/color properties control the view's diagnostic appearance.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

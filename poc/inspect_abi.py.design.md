@@ -19,3 +19,7 @@ On Windows `memory_counters` calls GetProcessMemoryInfo with declared pointer an
 structure sizes. It reports working set/peak/private bytes for the entire Python
 host, including the loaded engine and earlier allocations. It is not engine-only
 memory or the C++ executable's memory. Other systems return no memory measurement.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

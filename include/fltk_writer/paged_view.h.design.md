@@ -54,3 +54,7 @@ then undo; canonical grid damage remains the only paint authority.
 insert_table accepts a collapsed body/cell caret and delegates nested authoring to
 the engine, preserving editable()/reveal/callback behavior. Native hit testing uses
 the deepest canonical cell; no separate nested grid is owned by the widget.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

@@ -10,3 +10,7 @@ The test uses fl_capture_window and fl_write_png and checks return values. This
 dependency belongs to the test only. The capture checks visible diagnostic rows,
 not a paginated editor or high-quality typography. Caret/IME/clipboard behavior is
 not implemented and cannot be inferred from this test.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

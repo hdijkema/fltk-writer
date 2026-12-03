@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.0-only WITH FLTK-exception
 #include "fltk_writer/paged_view.h"
 #include "fltk_writer/render.h"
 #include <FL/Fl.H>

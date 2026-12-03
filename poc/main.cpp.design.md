@@ -14,3 +14,7 @@ No handle escapes the scope. Inputs remain alive for each call.
 CTest checks the real native boundary. This does not establish interactive layout
 latency, unknown DOCX feature preservation, multiview editing or typography quality.
 The current sample uses bundled fonts; a separate book test must register EB Garamond.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

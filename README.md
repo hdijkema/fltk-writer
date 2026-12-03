@@ -46,6 +46,15 @@ Step 4.1 remains in progress: basic editing/recovery works, while real platform
 IME/clipboard and navigation refinements remain open. Selected-character font
 spans and typing attributes are implemented with Turjan SDK 0.2; rich-object layout,
 DOCX/ODT, Scheme and AI remain later work. Only Windows is qualified so far; no
-Word parity or performance target is claimed. Maintained sources use LGPL-3.0-or-later;
+Word parity or performance target is claimed. Maintained project sources use LGPL-2.0-only WITH FLTK-exception;
 [license inventory](LICENSES/README.md) records root/dependency scope. Earlier
 engine research remains archival in this repository.
+
+## Project license
+
+Original project code is licensed under **LGPL-2.0-only WITH FLTK-exception**, matching
+FLTK's LGPL version 2 plus its exception. See [LICENSE](LICENSE) for the full
+grant and [licensing scope](docs/LICENSING.md) for third-party boundaries.
+
+fltk-writer is based in part on the work of the
+[FLTK project](https://www.fltk.org/).

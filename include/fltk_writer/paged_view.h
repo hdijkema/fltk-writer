@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: LGPL-2.0-only WITH FLTK-exception
 #pragma once
 #include "fltk_writer/layout_session.h"
 #include "fltk_writer/text_editor.h"

@@ -16,3 +16,7 @@ navigation. It performs no document commands or clipboard/text editing. Both vie
 receive shared edits immediately while retaining local selection. GUI contracts
 cover two views, undo/redo and deleting one recipient before the next edit; optional
 PNG capture verifies the actual widget drawing with a display.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.

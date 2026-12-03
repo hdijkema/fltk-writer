@@ -1,9 +1,13 @@
 # License inventory for the component foundation
 
-New maintained C++ source explicitly grants LGPL-3.0-or-later. The applicable LGPL
-text and its GPLv3 base text are supplied here and installed with the library.
-The pre-existing root LICENSE contains LGPL2.1 and is retained without asserting
-that older or third-party files were relicensed. Per-file grants take precedence.
+Original maintained writer code is now licensed under
+**LGPL-2.0-only WITH FLTK-exception**, as approved by the project owner on
+2026-12-03. The root LICENSE contains the full grant and FLTK terms; source
+headers agree. See [licensing scope](../docs/LICENSING.md).
+
+The GPLv3/LGPLv3 texts retained in this folder remain relevant to the independent
+Turjan engine/dependencies; they no longer describe the writer's own source grant.
+This change does not relicense that engine, external libraries, fonts or data.
 
 utf8proc v2.12.0 is an independently built dependency. Its complete upstream
 LICENSE.md is copied unmodified to utf8proc.txt, including original copyrights and
