@@ -363,3 +363,12 @@ caret reveal/notification path. Turjan SDK 0.8.1 owns nested deletion, selection
 mapping and exact atomic Undo; the host supplies menus/persistence. Removing the
 last band removes that table only. Existing equal-column layout remains unchanged.
 See [ADR-065](docs/adr/065-table-band-deletion-and-ribbon-previews.md).
+
+## Preferred column resize, 0.1.2
+
+The native canvas offers internal separator dragging with a resize cursor, a
+non-authoring dashed guide and one revision-checked release commit. Escape,
+read-only, lost focus, viewport changes or a newer document cancel. Hosts can use
+set_table_column_widths(table,widths), including empty automatic reset, without
+changing selection or implicitly scrolling. Static clients rebuild for SDK 0.9.
+See [decision and limits](docs/adr/066-preferred-table-columns.md).

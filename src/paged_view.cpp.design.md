@@ -156,3 +156,22 @@ moved path for caret reveal/overlay/host notification. No table content or geome
 is duplicated in the widget. Owner-thread only; one shared atomic engine history
 entry supplies Undo across views. Last-band deletion removes that table and reveals
 the parent story. Typelior's native smoke covers callbacks, cell boxes and rejection.
+
+## Preferred table widths (2026-12-04)
+
+ColumnDrag retains the exact starting LayoutResult, table/index/page, materialized
+resolved twip widths, structural min/max delta and guide extent. separator_at uses
+current cell boxes, logical hit tolerance and innermost matching edge. Mouse move
+sets a horizontal resize cursor. Drag damages only old/new guide strips; release
+uses revision-checked Document::edit once. Escape/unfocus/read-only/scroll/zoom/
+widget resize/new document cancels. No shared intermediate edits or text-selection
+changes occur. A newer revision cannot be overwritten by a stale mouse gesture.
+
+Hover maps directly to one current visible page and scans its cell edges without
+materializing widths or walking descendants. Only mouse-down prepares resolved
+widths and structural constraints. This bounds hover work by visible-page cells;
+large-table latency/memory is still a separate measurement target.
+
+Adopting replacement geometry cancels an active column drag even when the
+Document snapshot is unchanged (for example after font-resource replacement).
+Unrelated text/layout updates do not reset the mouse cursor without an active drag.

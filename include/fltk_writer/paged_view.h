@@ -53,6 +53,9 @@ public:
     void insert_table_column(bool after); // Cell context; enter new column, reveal and notify.
     void remove_table_row(); // Cell context; neighbor reveal, exact undo; read-only rejects.
     void remove_table_column(); // Last band removes the table; ownership stays in engine.
+    // Set preferred physical widths (or empty for automatic). Read-only rejects;
+    // one atomic history entry, unchanged text selection, no implicit scrolling.
+    void set_table_column_widths(ObjectId table, const std::vector<Twips>& widths);
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

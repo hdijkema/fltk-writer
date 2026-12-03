@@ -926,3 +926,23 @@ See [ADR-064](docs/adr/064-paragraph-pagination.md),
 Follow the [three-part table plan](../typelior/docs/TABLE-EDITING-PLAN.md).
 Paragraph/OpenType/Word/performance requirements above remain open. See
 [ADR-065](docs/adr/065-table-band-deletion-and-ribbon-previews.md).
+
+## Complete table scope and preferred columns (2026-12-04)
+
+The [full table plan](../typelior/docs/TABLE-EDITING-PLAN.md) now explicitly includes
+cell/table split and merge, structural selections, row/table resizing, repeated
+headers, scoped properties, per-edge borders, cell fill/patterns, floating/in-flow
+placement, numbered captions/cross-references, accessibility and interoperability.
+
+- [x] SDK 0.9 preferred physical column widths, no-op/validation, band preservation,
+  nested structural constraints and common layout/hit/raster/PDF cell geometry.
+- [x] Reusable canvas internal-column dragging, logical hit tolerance/resize cursor,
+  guide-only feedback, release-only Undo entry and Escape/revision/viewport cancellation.
+- [x] Conditional host v10 recovery, exact v1-v9 compatibility and SQLite reopen.
+- [x] Automatic-width reset in contextual Table tools, with Dutch caption.
+- [ ] Finish exact numeric width/distribution controls, expanded nested/DPI/physical
+  input qualification, then structural selection and merge/split support.
+
+Current implementation uses fltk-writer 0.1.2 and Turjan SDK 0.9.0. See
+[ADR-066](docs/adr/066-preferred-table-columns.md) and
+[engine contract](../../turjan-docengine/docs/TABLE-WIDTHS.md).

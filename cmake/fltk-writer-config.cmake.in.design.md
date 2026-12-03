@@ -67,3 +67,8 @@ fltk-writer 0.1.1 requires Turjan SDK 0.8.1 in source/installed discovery. New
 paged-view removal methods resolve against rebuilt engine archives. Canonical
 value layouts and persisted formats do not change; core-only discovery remains
 independent of optional GUI/layout dependencies.
+
+## Preferred table widths (2026-12-04)
+
+Exported consumers require Turjan SDK 0.9.0. Preferred table widths change the
+public Table layout; mismatched old headers/archives must not satisfy this package.

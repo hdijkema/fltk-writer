@@ -67,3 +67,11 @@ moved path for caret reveal/overlay/host notification. No table content or geome
 is duplicated in the widget. Owner-thread only; one shared atomic engine history
 entry supplies Undo across views. Last-band deletion removes that table and reveals
 the parent story. Typelior's native smoke covers callbacks, cell boxes and rejection.
+
+## Preferred table widths (2026-12-04)
+
+set_table_column_widths(table,widths) exposes the canonical physical command to
+hosts (numeric dialogs, scripts and reset). Read-only rejects, text selection stays
+registered and no implicit scroll follows. Internal separator dragging is native
+canvas behavior, with guide-only feedback, release-only commit and cancellation.
+See ../../../../turjan-docengine/docs/TABLE-WIDTHS.md for ownership/model constraints.

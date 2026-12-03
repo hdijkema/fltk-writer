@@ -93,6 +93,16 @@ struct Fl_Paged_Writer_View::Data {
     double zoom = 1, device = 1, sx = 0, sy = 0;
     bool dark = false, dragging = false;
     Anchor drag_anchor{};
+    struct ColumnDrag {
+        std::shared_ptr<const LayoutResult> original;
+        ObjectId table;
+        std::size_t column, page;
+        std::vector<Twips> widths;
+        int start_x;
+        double boundary, top, bottom;
+        Twips delta=0, minimum_delta=0, maximum_delta=0;
+    };
+    std::optional<ColumnDrag> column_drag;
     std::list<std::unique_ptr<Tile>> tiles; // Front is most recently used.
     std::size_t bytes = 0;
     std::vector<Overlay> overlays;
@@ -135,6 +145,9 @@ struct Fl_Paged_Writer_View::Data {
     void invalidate(std::size_t page, const InkRectangle& ink);
     void draw_tiles(std::size_t page, bool selected = false);
     void update_palette();
+    std::optional<ColumnDrag> separator_at(int x,int y,bool prepare=true) const;
+    void cancel_column_drag();
+    void damage_column_guide();
 
 
     // Keep scroll positions in logical pixels; the raster device scale only affects
@@ -179,6 +192,55 @@ struct Fl_Paged_Writer_View::Data {
         return **tiles.begin();
     }
 };
+
+// Prefer the innermost matching cell edge. Hit tolerance is in logical pixels,
+// while dimensions/constraints stay in canonical twips at every zoom/DPI.
+std::optional<Fl_Paged_Writer_View::Data::ColumnDrag> Fl_Paged_Writer_View::Data::separator_at(int x,int y,bool prepare) const {
+    if(!editable || !current() || x<canvas->x() || x>=canvas->x()+canvas->w() || y<canvas->y() || y>=canvas->y()+canvas->h()) return {};
+    const auto index=std::floor((y-canvas->y()+sy-border)/(page_height()+gap));
+    if(index<0 || index>=layout->pages.size()) return {};
+    const auto page=static_cast<std::size_t>(index); const auto rect=page_rectangle(page);
+    if(y<rect.y || y>=rect.y+rect.height) return {};
+    std::optional<ColumnDrag> result;
+    std::size_t row=0;
+    double smallest=std::numeric_limits<double>::max();
+    for(const auto& cell : layout->pages[page].cells) {
+        if(cell.width>=smallest) continue;
+        const auto edge=cell.left+cell.width;
+        if(std::abs(x-(rect.x+edge*scale()))>4 || y<rect.y+cell.top*scale() || y>rect.y+(cell.top+cell.height)*scale()) continue;
+        const auto& table=find_table(*layout->document,cell.table);
+        if(cell.column+1>=table.columns) continue;
+        result=ColumnDrag{layout,table.id,cell.column,page,{},x,edge,cell.top,cell.top+cell.height};
+        row=cell.row; smallest=cell.width;
+    }
+    // Hover only needs the hit. Materialize widths and walk nested constraints
+    // once on mouse-down, never on every mouse move over a large document.
+    if(!result || !prepare) return result;
+    auto& drag=*result; const auto& table=find_table(*layout->document,drag.table);
+    drag.widths.resize(table.columns);
+    for(const auto& cell : layout->pages[page].cells) if(cell.table==table.id) {
+        drag.top=std::min(drag.top,cell.top); drag.bottom=std::max(drag.bottom,cell.top+cell.height);
+        if(cell.row==row) drag.widths[cell.column]=static_cast<Twips>(std::llround(cell.left+cell.width)-std::llround(cell.left));
+    }
+    const auto minimum=table_column_minimums(*layout->document,table.id);
+    drag.minimum_delta=static_cast<Twips>(std::ceil(minimum[drag.column]))-drag.widths[drag.column];
+    drag.maximum_delta=drag.widths[drag.column+1]-static_cast<Twips>(std::ceil(minimum[drag.column+1]));
+    if(drag.minimum_delta>0 || drag.maximum_delta<0) return {};
+    return result;
+}
+
+// Only the transient guide strip is damaged while dragging. The shared document
+// and layout remain untouched until release publishes one reversible edit.
+void Fl_Paged_Writer_View::Data::damage_column_guide() {
+    if(!column_drag) return;
+    const auto& drag=*column_drag; const auto rect=page_rectangle(drag.page);
+    const auto x=static_cast<int>(std::round(rect.x+(drag.boundary+drag.delta)*scale()));
+    damage({x-2,static_cast<int>(std::floor(rect.y+drag.top*scale())),5,static_cast<int>(std::ceil((drag.bottom-drag.top)*scale()))+1});
+}
+void Fl_Paged_Writer_View::Data::cancel_column_drag() {
+    damage_column_guide(); column_drag.reset();
+    if(canvas->window()) canvas->window()->cursor(FL_CURSOR_DEFAULT);
+}
 
 // Follow the ordinary FLTK widget selection color, including CSS/global palette
 // updates. Resolve RGB values because indexed colors can change without a new ID.
@@ -489,7 +551,7 @@ void Fl_Paged_Writer_View::dark_workspace(bool dark) {
 }
 std::string Fl_Paged_Writer_View::error() const { return data_->failure.empty() ? data_->session->error() : data_->failure; }
 bool Fl_Paged_Writer_View::editable() const noexcept { return data_->editable; }
-void Fl_Paged_Writer_View::editable(bool value) { data_->editable = value; data_->editor.break_group(); data_->update_overlays(); }
+void Fl_Paged_Writer_View::editable(bool value) { data_->cancel_column_drag(); data_->editable = value; data_->editor.break_group(); data_->update_overlays(); }
 TextEditor& Fl_Paged_Writer_View::editor() noexcept { return data_->editor; }
 void Fl_Paged_Writer_View::pending_label(std::string text) {
     data_->pending_label = std::move(text);
@@ -533,6 +595,14 @@ void Fl_Paged_Writer_View::remove_table_column() {
     data_->editor.remove_table_column(); data_->goal_x.reset(); data_->moved();
 }
 
+// Reuse the canonical width command; host controls can supply exact numeric values.
+void Fl_Paged_Writer_View::set_table_column_widths(ObjectId id,const std::vector<Twips>& widths) {
+    if(!data_->editable) throw std::logic_error("View is read-only");
+    data_->cancel_column_drag(); data_->editor.break_group();
+    data_->session->document()->edit("Table column widths",[&](Edit& edit) { edit.set_table_column_widths(id,widths); });
+    data_->goal_x.reset(); data_->moved(); data_->reveal=false;
+}
+
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
 // is available to isolated tests; normal application commands use clipboard 1.
 void Fl_Paged_Writer_View::copy_selection(int clipboard) {
@@ -557,6 +627,7 @@ void Fl_Paged_Writer_View::paste(int clipboard) {
 void Fl_Paged_Writer_View::zoom(double factor) {
     if (!std::isfinite(factor) || factor < .25 || factor > 4) throw std::invalid_argument("Zoom must be between 25% and 400%");
     if (factor == data_->zoom) return;
+    data_->cancel_column_drag();
     const auto ratio = factor / data_->zoom;
     data_->zoom = factor;
     data_->sx *= ratio; data_->sy *= ratio;
@@ -571,12 +642,14 @@ void Fl_Paged_Writer_View::scroll_to(double x, double y) {
     x = std::clamp(x, 0., std::max(0., data_->content_width() - data_->canvas->w()));
     y = std::clamp(y, 0., std::max(0., data_->content_height() - data_->canvas->h()));
     if (x == data_->sx && y == data_->sy) return;
+    data_->cancel_column_drag();
     data_->sx = x; data_->sy = y; data_->geometry();
 }
 
 // Keep the last complete picture during pending work; interaction still rejects
 // stale geometry. An idle poll itself must never cause a paint or cache eviction.
 void Fl_Paged_Writer_View::refresh() {
+    if(data_->column_drag && data_->column_drag->original->document!=data_->session->document()->snapshot()) data_->cancel_column_drag();
     data_->update_palette();
     auto result = data_->session->result();
     const auto failure = data_->session->error();
@@ -585,6 +658,8 @@ void Fl_Paged_Writer_View::refresh() {
         data_->damage({data_->canvas->x(), data_->canvas->y(), data_->canvas->w(), 45});
     }
     if (result && result != data_->layout) {
+        // Font-resource replacement can change geometry without an authored edit.
+        if(data_->column_drag) data_->cancel_column_drag();
         if (!data_->failure.empty()) {
             data_->failure.clear();
             data_->damage({data_->canvas->x(), data_->canvas->y(), data_->canvas->w(), 45});
@@ -614,6 +689,7 @@ void Fl_Paged_Writer_View::tick(void* context) {
 
 // Explicit child placement avoids proportional scrollbar stretching on resize.
 void Fl_Paged_Writer_View::resize(int x, int y, int width, int height) {
+    data_->cancel_column_drag();
     Fl_Widget::resize(x, y, width, height);
     data_->canvas->resize(x, y, std::max(1, width - bar), std::max(1, height - bar));
     data_->horizontal->resize(x, y + height - bar, std::max(1, width - bar), bar);
@@ -704,6 +780,13 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
             fl_color(data.dark ? FL_WHITE : FL_BLACK); fl_font(FL_HELVETICA, 14);
             fl_draw(message.c_str(), x() + 20, y() + 30);
         }
+        if(data.column_drag && data.current()) {
+            const auto& drag=*data.column_drag; const auto rect=data.page_rectangle(drag.page);
+            const auto guide=static_cast<int>(std::round(rect.x+(drag.boundary+drag.delta)*data.scale()));
+            fl_color(fl_rgb_color(40,110,210)); fl_line_style(FL_DASH);
+            fl_line(guide,static_cast<int>(std::round(rect.y+drag.top*data.scale())),guide,static_cast<int>(std::round(rect.y+drag.bottom*data.scale())));
+            fl_line_style(0);
+        }
         const auto diagnostic = data.view.error();
         if (!diagnostic.empty()) {
             fl_color(FL_RED); fl_font(FL_HELVETICA, 14);
@@ -721,6 +804,32 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
 // Dragging across page gaps keeps the last valid endpoint; keys share TextEditor.
 int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
     try {
+        if(data.column_drag) {
+            if(event==FL_UNFOCUS) { data.cancel_column_drag(); fl_reset_spot(); return 1; }
+            if(event==FL_KEYDOWN && Fl::event_key()==FL_Escape) { data.cancel_column_drag(); return 1; }
+            if(event==FL_DRAG) {
+                if(!data.current() || data.column_drag->original->document!=data.layout->document) { data.cancel_column_drag(); return 1; }
+                data.damage_column_guide();
+                auto& drag=*data.column_drag;
+                const auto movement=std::clamp((Fl::event_x()-double(drag.start_x))/data.scale(),double(drag.minimum_delta),double(drag.maximum_delta));
+                drag.delta=static_cast<Twips>(std::llround(movement)); data.damage_column_guide(); return 1;
+            }
+            if(event==FL_RELEASE) {
+                auto drag=*data.column_drag; data.cancel_column_drag();
+                if(drag.delta && data.editable) {
+                    drag.widths[drag.column]+=drag.delta; drag.widths[drag.column+1]-=drag.delta;
+                    data.session->document()->edit(drag.original->document->revision,"Resize table columns",[&](Edit& edit) { edit.set_table_column_widths(drag.table,drag.widths); });
+                    data.goal_x.reset(); data.moved(); data.reveal=false;
+                }
+                return 1;
+            }
+            if(event==FL_KEYDOWN) return 1;
+        }
+        if(event==FL_ENTER || event==FL_MOVE) {
+            if(window()) window()->cursor(data.separator_at(Fl::event_x(),Fl::event_y(),false) ? FL_CURSOR_WE : FL_CURSOR_INSERT);
+            return 1;
+        }
+        if(event==FL_LEAVE) { if(!data.column_drag && window()) window()->cursor(FL_CURSOR_DEFAULT); return 1; }
         if (event == FL_FOCUS || event == FL_UNFOCUS) {
             data.editor.break_group(); Fl::compose_reset();
             if (event == FL_UNFOCUS) fl_reset_spot();
@@ -785,6 +894,11 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
         if (event == FL_PUSH && Fl::event_button() == FL_LEFT_MOUSE) {
             take_focus();
             Fl::compose_reset(); data.editor.break_group(); data.goal_x.reset();
+            if(auto column=data.separator_at(Fl::event_x(),Fl::event_y())) {
+                data.dragging=false; data.column_drag=std::move(column); data.damage_column_guide();
+                if(window()) window()->cursor(FL_CURSOR_WE);
+                return 1;
+            }
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
                 if (Fl::event_state(FL_SHIFT) && paragraph_story(*data.layout->document, data.editor.selection().first.position.paragraph) !=
                     paragraph_story(*data.layout->document, hit->at.paragraph)) return 1;
@@ -818,7 +932,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             data.view.scroll_to(data.sx, data.sy + (Fl::event_key() == FL_Page_Down ? h() * .9 : -h() * .9));
             return 1;
         }
-    } catch (const std::exception& error) { data.failure = error.what(); redraw(); return 1; }
+    } catch (const std::exception& error) { data.cancel_column_drag(); data.failure = error.what(); redraw(); return 1; }
     return Fl_Widget::handle(event);
 }
 } // namespace fltk_writer
