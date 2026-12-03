@@ -844,8 +844,9 @@ stay open. See [ADR-057](docs/adr/057-style-table-and-window-utilities.md).
      at-least/exact; include inheritance, typing/split rules, recovery and PDF.
    - [x] Match the two-page reference structure: Indents and spacing / Text flow,
      centimeter indents, point spacing, native spinners and shared preview/Tabs.
-   - [ ] Add text-flow rules: keep-with-next, keep-lines and widow/orphan policy
-     in pagination, then expose native controls and add synthetic Word references.
+   - [x] Add text-flow rules: keep-with-next, keep-lines and widow/orphan policy
+     in pagination with working native controls and synthetic engine/PDF fixtures.
+   - [ ] Qualify the new pagination cases against Word.
    - [ ] Qualify combined paragraph/table/page behavior, units/accessibility,
      Word parity and remaining tab alignments/leaders.
    - [ ] Add outline level/collapsed headings, mirrored indents and contextual
@@ -871,7 +872,7 @@ SQLite/checkpoint format unchanged. See [ADR-059](docs/adr/059-shared-paragraph-
 - [x] Dedicated Paragraph/Tabs module and shared concrete native dialog helpers.
 - [x] Private Application ownership header; move UI/recovery fixture bodies under tests/.
 - [x] Central current architecture overview with API/ownership/edit-flow links.
-- [ ] Implement actual keep-with-next, keep-lines and widow/orphan pagination, then expose their controls.
+- [x] Implement actual keep-with-next, keep-lines and widow/orphan pagination, then expose their controls.
 - [ ] Qualify full Word paragraph behavior and plan paragraph/pagination caches for large books.
 
 See [ADR-060](docs/adr/060-canonical-line-spacing.md),
@@ -889,9 +890,22 @@ individual dialog and engine requirements.
 - [x] Native browser CSS text projection and preserved preview frames.
 - [x] Built-in Dutch chrome with reversible en/nl selection and saved host preference.
 - [x] Actual translated modal Cancel/light-dark checks without authored changes.
-- [ ] Next: canonical keep-with-next, keep-lines and widow/orphan rules, conditional
+- [x] Delivered: canonical keep-with-next, keep-lines and widow/orphan rules, conditional
   persistence, layout/PDF fixtures, then working Text flow controls.
 - [ ] Remaining: contextual/mirrored/outline/tab behavior, OpenType, defaults and
   full Word/visual/DPI/accessibility qualification, itemized in the sub-plan.
 
 See [ADR-063](docs/adr/063-native-formatting-and-dutch-chrome.md).
+
+## Paragraph pagination (2026-12-03)
+
+- [x] SDK 0.8 keep-with-next, keep-lines and two-line widow/orphan flow over shared line boxes.
+- [x] Optional style inheritance, mixed selection, explicit false and atomic history.
+- [x] Conditional host v9 recovery preserving legacy-only v1-v8 bytes and SQLite schema.
+- [x] Working Text flow tri-state controls and Dutch captions.
+- [x] Synthetic page/chain/table/caret/selection and independent PDF checks.
+- [ ] Dedicated Word reference cases, full paragraph/table-row parity and large-book incremental/performance gates.
+
+See [ADR-064](docs/adr/064-paragraph-pagination.md),
+[engine policy](../../turjan-docengine/docs/PARAGRAPH-PAGINATION.md) and
+[remaining detailed tasks](../typelior/docs/FORMATTING-PLAN.md).

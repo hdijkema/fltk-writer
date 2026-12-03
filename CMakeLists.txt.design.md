@@ -60,3 +60,7 @@ Require Turjan 0.6.0 so source and installed consumers rebuild the enlarged publ
 ## Paragraph/architecture increment (2026-12-02)
 
 Require SDK 0.7 source/installed engine to keep grown paragraph/line structures coherent.
+
+## Paragraph pagination (2026-12-03)
+
+Require Turjan SDK 0.8 for installed-engine mode. Source mode rebuilds the same canonical engine. No document properties or pagination algorithms are duplicated in widgets.

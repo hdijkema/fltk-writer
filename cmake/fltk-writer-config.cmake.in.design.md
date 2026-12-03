@@ -56,3 +56,7 @@ Require Turjan 0.6.0 so source and installed consumers rebuild the enlarged publ
 ## Paragraph/architecture increment (2026-12-02)
 
 Exported discovery requires SDK 0.7, propagating only the requested optional engine components.
+
+## Paragraph pagination (2026-12-03)
+
+Exported consumers require Turjan SDK 0.8; static widget packages must be rebuilt with matching engine headers/libraries.
