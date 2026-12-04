@@ -78,6 +78,8 @@ public:
     // canonical history edit; read-only rejects. No host database/menu policy.
     ObjectId split_table();
     void join_table();
+    // Selected root cells or caret cell; one history step, readonly rejects.
+    void align_cells_vertically(turjan::CellVerticalAlignment alignment);
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

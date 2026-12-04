@@ -89,3 +89,7 @@ Widget 0.1.4 requires Turjan SDK 0.11, matching revised Table/address/LayoutCell
 ## B.2 (2026-12-04)
 
 Version 0.1.5 requires engine 0.11.1 for additive split/join commands. Source and installed consumers retain explicit dependencies.
+
+## Vertical cell alignment (2026-12-04)
+
+Writer 0.1.6 requires engine 0.12.0 for Story alignment metadata/API. Reinstall bundled SDK headers/archives as well as the writer to avoid mixing ABI generations.

@@ -695,6 +695,11 @@ void Fl_Paged_Writer_View::join_table() {
     if(!data_->editable) throw std::logic_error("Writer view is read-only");
     data_->editor.join_table(); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
 }
+// Reuse the canonical property command and ordinary shared layout notification.
+void Fl_Paged_Writer_View::align_cells_vertically(turjan::CellVerticalAlignment alignment) {
+    if(!data_->editable) throw std::logic_error("Writer view is read-only");
+    data_->editor.align_cells_vertically(alignment); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
+}
 
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
 // is available to isolated tests; normal application commands use clipboard 1.

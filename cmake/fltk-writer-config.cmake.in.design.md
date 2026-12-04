@@ -84,3 +84,7 @@ Installed paged-view consumers require engine 0.11. Rebuild static clients for n
 ## B.2 (2026-12-04)
 
 Installed dependency discovery requires engine 0.11.1; older same-minor SDKs lack the new split/join symbols.
+
+## Vertical cell alignment (2026-12-04)
+
+Installed discovery requires engine 0.12.0; static consumers must rebuild for the Story layout and link the coherent installed SDK.

@@ -969,7 +969,7 @@ See [ADR-067](docs/adr/067-structural-table-selection.md) and the
 ## Ordered Word-level table delivery
 
 The [table plan](../typelior/docs/TABLE-EDITING-PLAN.md) is the authoritative current
-checklist: A basic editing; B merge/split (active); C full properties; D borders/
+checklist: A basic editing; B merge/split (delivered); C full properties (active); D borders/
 shading/styles; E pagination/floating/captions; F interoperability/production gates.
 B.1 starts with common engine cell addressing, then explicit coverage and atomic
 content/history semantics. Native commands follow working model/layout/recovery.
@@ -985,7 +985,20 @@ uses SDK 0.10.1, without a new payload or existing value-layout change.
 - [x] Writer 0.1.4 readonly commands; Typelior native ribbon/context/split dialog.
 - [x] Conditional v12 SQLite payload, installed consumers and Word-backed limited
   ownership/content/physical-width reference proof.
-- [ ] B.2 table split/join, then remaining property/style/pagination/interop gates.
+- [x] B.2 table split/join, preserving stable owners and multi-window history.
+- [ ] Remaining property/style/pagination/interop gates.
 
 See [ADR-069](docs/adr/069-cell-spans-merge-and-split.md) and the
 [authoritative checklist](../typelior/docs/TABLE-EDITING-PLAN.md).
+
+## C.1: Vertical cell alignment (2026-12-04)
+
+- [x] Engine 0.12 owns top/center/bottom per stable cell Story, structural scope,
+  nested/span geometry, history and inheritance without paragraph rewriting.
+- [x] Writer 0.1.6 readonly command; translated native ribbon/context and Cell
+  property draft; conditional host v13 persistence with old byte profiles intact.
+- [x] Synthetic model/recovery/layout/PDF/native behavior and installed consumers.
+- [ ] Remaining C: row heights/resizing, custom margins, direction and width modes.
+
+See [ADR-073](docs/adr/073-vertical-cell-alignment.md) and the
+[authoritative table plan](../typelior/docs/TABLE-EDITING-PLAN.md).

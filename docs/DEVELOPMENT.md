@@ -163,3 +163,16 @@ owner movement and history. No widget-specific topology or host menu policy is
 introduced. Current row selection/caret determines the split; host controls can
 use table_split_allowed/table_join_candidate for consistent enabled state.
 See [ADR 070](adr/070-table-split-and-join.md).
+
+## Vertical cell alignment (0.1.6)
+
+`Fl_Paged_Writer_View::align_cells_vertically(turjan::CellVerticalAlignment)`
+formats selected unique root cells, otherwise the caret cell, through the canonical
+editor. Read-only views reject before mutation. The existing moved path refreshes
+geometry and other views; there is no widget-side cell-property cache. Query the
+editor for uniform/mixed state. Hosts own controls, menus and private property drafts.
+
+Engine 0.12.0 owns Story metadata and complete-flow offsets, so nested tables,
+selection/caret/hit and screen/PDF agree while outer borders remain fixed. Rebuild
+static consumers and reinstall bundled SDK headers/archives. See ADR 073 for
+scope, persistence and qualification limits.

@@ -87,3 +87,7 @@ merge_cells/split_cell forward canonical operations after a readonly guard. Exis
 ## B.2 (2026-12-04)
 
 New additive split_table()/join_table() commands expose engine topology with a readonly guard. Lower-table ID is a value; references do not outlive a snapshot.
+
+## Vertical cell alignment (2026-12-04)
+
+align_cells_vertically(CellVerticalAlignment) is a reusable view command for selected root cells or the caret cell. It rejects read-only views before mutation; the host retains ribbon/menu/property policy.

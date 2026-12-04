@@ -102,3 +102,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-071: Compact table ribbon](071-compact-table-ribbon.md): reuse columns, split controls, shared themes and pinned SVGs.
 
 - [ADR-072: Word table layout reference](072-word-table-layout-reference.md): original thin SVGs, reference hierarchy and independent menu state.
+
+- [ADR-073: Vertical cell alignment](073-vertical-cell-alignment.md): canonical cell ownership, complete-flow offsets and native private drafts.

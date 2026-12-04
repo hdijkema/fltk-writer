@@ -187,3 +187,7 @@ Separator hits use the trailing logical column of a spanning owner. Mouse-down m
 ## B.2 (2026-12-04)
 
 Forward split/join to TextEditor, clear goal_x and use moved/retained view refresh. Reject readonly before mutation; no local layout/topology copy. Host context hooks remain replaceable.
+
+## Vertical cell alignment (2026-12-04)
+
+Forward vertical alignment through TextEditor after the read-only guard, clear navigation goal and use existing moved/invalidation handling. Shared engine geometry supplies ink, hit/selection/caret/PDF; do not cache separate widget cell properties.
