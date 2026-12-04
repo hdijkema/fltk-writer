@@ -940,8 +940,8 @@ placement, numbered captions/cross-references, accessibility and interoperabilit
   guide-only feedback, release-only Undo entry and Escape/revision/viewport cancellation.
 - [x] Conditional host v10 recovery, exact v1-v9 compatibility and SQLite reopen.
 - [x] Automatic-width reset in contextual Table tools, with Dutch caption.
-- [ ] Finish exact numeric width/distribution controls, expanded nested/DPI/physical
-  input qualification, then structural selection and merge/split support.
+- [x] Exact numeric width/distribution controls and structural selection (see next increment).
+- [ ] Expanded nested/DPI/physical-input qualification and merge/split support.
 
 Current implementation uses fltk-writer 0.1.2 and Turjan SDK 0.9.0. See
 [ADR-066](docs/adr/066-preferred-table-columns.md) and
@@ -965,3 +965,13 @@ Current implementation uses fltk-writer 0.1.2 and Turjan SDK 0.9.0. See
 
 See [ADR-067](docs/adr/067-structural-table-selection.md) and the
 [detailed table plan](../typelior/docs/TABLE-EDITING-PLAN.md).
+
+## Ordered Word-level table delivery
+
+The [table plan](../typelior/docs/TABLE-EDITING-PLAN.md) is the authoritative current
+checklist: A basic editing; B merge/split (active); C full properties; D borders/
+shading/styles; E pagination/floating/captions; F interoperability/production gates.
+B.1 starts with common engine cell addressing, then explicit coverage and atomic
+content/history semantics. Native commands follow working model/layout/recovery.
+See [ADR-068](docs/adr/068-table-grid-query-boundary.md). Pure query preparation
+uses SDK 0.10.1, without a new payload or existing value-layout change.

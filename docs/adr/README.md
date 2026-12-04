@@ -95,3 +95,4 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-065: Band deletion and ribbon previews](065-table-band-deletion-and-ribbon-previews.md).
 - [ADR-066: Preferred table columns](066-preferred-table-columns.md).
 - [ADR-067: Structural table selections and first properties](067-structural-table-selection.md).
+- [ADR-068: Logical table grid query boundary](068-table-grid-query-boundary.md).
