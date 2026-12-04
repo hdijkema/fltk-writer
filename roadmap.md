@@ -1002,3 +1002,13 @@ See [ADR-069](docs/adr/069-cell-spans-merge-and-split.md) and the
 
 See [ADR-073](docs/adr/073-vertical-cell-alignment.md) and the
 [authoritative table plan](../typelior/docs/TABLE-EDITING-PLAN.md).
+
+## C.2: Logical row heights (2026-12-04)
+
+- [x] Engine 0.13 row rules/history/structural inheritance and final ancestor clips.
+- [x] Writer 0.1.7 reusable readonly row command and shared visible paint/input bounds.
+- [x] Typelior native Row page/ribbon/context with private drafts and v14 recovery.
+- [ ] Remaining C: row/whole-table drag, distribution, margins, direction and auto-fit.
+
+See [ADR-074](docs/adr/074-row-heights-and-clipped-cell-flow.md) and the
+[authoritative table plan](../typelior/docs/TABLE-EDITING-PLAN.md).

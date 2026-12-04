@@ -176,3 +176,16 @@ Engine 0.12.0 owns Story metadata and complete-flow offsets, so nested tables,
 selection/caret/hit and screen/PDF agree while outer borders remain fixed. Rebuild
 static consumers and reinstall bundled SDK headers/archives. See ADR 073 for
 scope, persistence and qualification limits.
+
+## Row heights and exact-row clipping (writer 0.1.7)
+
+`Fl_Paged_Writer_View::set_row_height(turjan::TableRowHeight)` rejects read-only
+views before forwarding selected logical rows/caret-cell spans through the editor.
+Normal moved/invalidation updates shared geometry, with no view-side authored rows.
+
+The view uses SDK 0.13 `visible_vertical_bounds` for cell/menu/gutter/separator
+hits, selection/caret/IME overlays, reveal and vertical navigation. Hidden content
+remains logically editable; it cannot paint an out-of-cell caret or steal a hit
+outside its clipped ancestor. Clip changes participate in incremental ink matching.
+Hosts own units, property drafts and menus. Rebuild/reinstall all static clients
+and bundled SDK headers/archives. See ADR 074 for validation and limits.

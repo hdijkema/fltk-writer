@@ -45,7 +45,7 @@ struct Overlay {
 // Compare paint inputs, not paragraph IDs/byte positions: editing an earlier line
 // can change logical offsets without changing the pixels of a later line.
 bool same_ink(const LineBox& a, const LineBox& b) {
-    if (a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.runs.size() != b.runs.size()) return false;
+    if (a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.vertical_clip != b.vertical_clip || a.runs.size() != b.runs.size()) return false;
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
@@ -208,8 +208,10 @@ std::optional<std::pair<std::size_t,LayoutCell>> Fl_Paged_Writer_View::Data::cel
     const auto page=static_cast<std::size_t>(index); const auto rect=page_rectangle(page);
     const auto px=(x-rect.x)/scale(),py=(y-rect.y)/scale();
     std::optional<std::pair<std::size_t,LayoutCell>> found;
-    for(const auto& cell:layout->pages[page].cells)
-        if(px>=cell.left && px<cell.left+cell.width && py>=cell.top && py<cell.top+cell.height && (!found || cell.width<found->second.width)) found=std::pair{page,cell};
+    for(const auto& cell:layout->pages[page].cells) {
+        const auto bounds=visible_vertical_bounds(cell);
+        if(px>=cell.left && px<cell.left+cell.width && py>=bounds.top && py<bounds.bottom && (!found || cell.width<found->second.width)) found=std::pair{page,cell};
+    }
     return found;
 }
 // Conventional left/top gutters select rows/columns; the top-left corner selects
@@ -221,10 +223,11 @@ std::optional<std::pair<LayoutCell,TableSelectionKind>> Fl_Paged_Writer_View::Da
     const auto page=static_cast<std::size_t>(index); const auto rect=page_rectangle(page);
     std::optional<std::pair<LayoutCell,TableSelectionKind>> found;
     for(const auto& cell:layout->pages[page].cells) {
+        const auto bounds=visible_vertical_bounds(cell); if(bounds.bottom<=bounds.top) continue;
         const auto left=rect.x+cell.left*scale(),top=rect.y+cell.top*scale();
-        const bool row=cell.column==0 && x>=left-9 && x<left && y>=top && y<top+cell.height*scale();
-        const bool column=cell.row==0 && y>=top-9 && y<top && x>=left && x<left+cell.width*scale();
-        const bool table=cell.row==0 && cell.column==0 && x>=left-9 && x<left && y>=top-9 && y<top;
+        const bool row=cell.column==0 && x>=left-9 && x<left && y>=rect.y+bounds.top*scale() && y<rect.y+bounds.bottom*scale();
+        const bool column=cell.row==0 && bounds.top==cell.top && y>=top-9 && y<top && x>=left && x<left+cell.width*scale();
+        const bool table=cell.row==0 && bounds.top==cell.top && cell.column==0 && x>=left-9 && x<left && y>=top-9 && y<top;
         if((row || column || table) && (!found || cell.width<found->first.width)) found=std::pair{cell,table ? TableSelectionKind::table : row ? TableSelectionKind::rows : TableSelectionKind::columns};
     }
     return found;
@@ -263,8 +266,8 @@ std::optional<Fl_Paged_Writer_View::Data::ColumnDrag> Fl_Paged_Writer_View::Data
     double smallest=std::numeric_limits<double>::max();
     for(const auto& cell : layout->pages[page].cells) {
         if(cell.width>=smallest) continue;
-        const auto edge=cell.left+cell.width;
-        if(std::abs(x-(rect.x+edge*scale()))>4 || y<rect.y+cell.top*scale() || y>rect.y+(cell.top+cell.height)*scale()) continue;
+        const auto edge=cell.left+cell.width; const auto bounds=visible_vertical_bounds(cell);
+        if(bounds.bottom<=bounds.top || std::abs(x-(rect.x+edge*scale()))>4 || y<rect.y+bounds.top*scale() || y>rect.y+bounds.bottom*scale()) continue;
         const auto& table=find_table(*layout->document,cell.table);
         if(cell.column+cell.columns>=table.columns) continue;
         result=ColumnDrag{layout,table.id,cell.column+cell.columns-1,page,{},x,edge,cell.top,cell.top+cell.height};
@@ -280,7 +283,8 @@ std::optional<Fl_Paged_Writer_View::Data::ColumnDrag> Fl_Paged_Writer_View::Data
     double prefix=0; Twips previous=0;
     for(auto width:resolved) { prefix+=width; const auto next=static_cast<Twips>(std::llround(prefix)); drag.widths.push_back(next-previous); previous=next; }
     for(const auto& cell : layout->pages[page].cells) if(cell.table==table.id) {
-        drag.top=std::min(drag.top,cell.top); drag.bottom=std::max(drag.bottom,cell.top+cell.height);
+        const auto bounds=visible_vertical_bounds(cell); if(bounds.bottom<=bounds.top) continue;
+        drag.top=std::min(drag.top,bounds.top); drag.bottom=std::max(drag.bottom,bounds.bottom);
 
     }
     const auto minimum=table_column_minimums(*layout->document,table.id);
@@ -367,9 +371,10 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
         const auto grid=editor.table_selection();
         if(grid) for(std::size_t page=0;page<layout->pages.size();++page) for(const auto& cell:layout->pages[page].cells)
             if(cell.table==grid->table && cell.row>=grid->row && cell.row<grid->row+grid->rows && cell.column>=grid->column && cell.column<grid->column+grid->columns) {
+                const auto bounds=visible_vertical_bounds(cell); if(bounds.bottom<=bounds.top) continue;
                 const auto rect=page_rectangle(page);
-                next.push_back({{static_cast<int>(std::round(rect.x+cell.left*scale())),static_cast<int>(std::round(rect.y+cell.top*scale())),
-                    std::max(1,static_cast<int>(std::ceil(cell.width*scale()))),std::max(1,static_cast<int>(std::ceil(cell.height*scale())))},false,page});
+                next.push_back({{static_cast<int>(std::round(rect.x+cell.left*scale())),static_cast<int>(std::round(rect.y+bounds.top*scale())),
+                    std::max(1,static_cast<int>(std::ceil(cell.width*scale()))),std::max(1,static_cast<int>(std::ceil((bounds.bottom-bounds.top)*scale())))},false,page});
             }
         const auto range = editor.selection();
         const bool collapsed = range.first.position.paragraph == range.last.position.paragraph &&
@@ -388,9 +393,10 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
                 const auto& line = layout->pages[hit->page].lines[hit->line];
                 const auto rect = page_rectangle(hit->page);
                 const int x = static_cast<int>(std::round(rect.x + line.carets[hit->stop].x * scale()));
-                const int y = static_cast<int>(std::round(rect.y + line.top * scale()));
-                const int height = std::max(1, static_cast<int>(std::ceil(line.height * scale())));
-                if (blink && collapsed) next.push_back({{x, y, 1, height + 1}, true, hit->page});
+                const auto bounds=visible_vertical_bounds(line);
+                const int y = static_cast<int>(std::round(rect.y + bounds.top * scale()));
+                const int height = std::max(0, static_cast<int>(std::ceil((bounds.bottom-bounds.top) * scale())));
+                if (blink && collapsed && height>0) next.push_back({{x, y, 1, height+(line.vertical_clip ? 0 : 1)}, true, hit->page});
                 fl_set_spot(FL_HELVETICA, height, x, y + height, 1, height, canvas->window());
             }
         }
@@ -514,13 +520,15 @@ void Fl_Paged_Writer_View::Data::ensure_caret() {
     const auto& line = layout->pages[hit->page].lines[hit->line];
     const auto rect = view.page_rectangle(hit->page);
     const double x = rect.x + line.carets[hit->stop].x * scale();
-    const double y = rect.y + line.top * scale();
+    const auto bounds=visible_vertical_bounds(line);
+    const double y = rect.y + bounds.top * scale();
+    const auto height=(bounds.bottom-bounds.top)*scale();
     double nx = sx, ny = sy;
     if (x < canvas->x() + 8) nx -= canvas->x() + 8 - x;
     if (x > canvas->x() + canvas->w() - 8) nx += x - (canvas->x() + canvas->w() - 8);
     if (y < canvas->y() + 8) ny -= canvas->y() + 8 - y;
-    if (y + line.height * scale() > canvas->y() + canvas->h() - 8)
-        ny += y + line.height * scale() - (canvas->y() + canvas->h() - 8);
+    if (y + height > canvas->y() + canvas->h() - 8)
+        ny += y + height - (canvas->y() + canvas->h() - 8);
     reveal = false;
     view.scroll_to(nx, ny);
 }
@@ -568,15 +576,16 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
             for (std::size_t page = 0; page < layout->pages.size(); ++page) {
                 const auto& geometry = layout->pages[page];
                 for (const auto& next : geometry.lines) {
+                    const auto visible=visible_vertical_bounds(next); if(visible.bottom<=visible.top) continue;
                     if (next.story != body_story) {
                         const auto cell = std::find_if(geometry.cells.begin(), geometry.cells.end(), [&](const auto& box) { return box.story == next.story; });
                         if (cell == geometry.cells.end() || *goal_x < cell->left || *goal_x >= cell->left + cell->width) continue;
                     }
-                    const double distance = page * stride + next.top + next.height / 2 - origin;
+                    const double distance = page * stride + (visible.top+visible.bottom)/2 - origin;
                     if ((key == FL_Up && distance >= -.001) || (key == FL_Down && distance <= .001)) continue;
                     if (std::abs(distance) >= nearest) continue;
                     nearest = std::abs(distance);
-                    target = hit_test(*layout, page, *goal_x, next.top + next.height / 2);
+                    target = hit_test(*layout, page, *goal_x, (visible.top+visible.bottom)/2);
                 }
             }
             if (!target) return;
@@ -696,6 +705,11 @@ void Fl_Paged_Writer_View::join_table() {
     data_->editor.join_table(); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
 }
 // Reuse the canonical property command and ordinary shared layout notification.
+// Readonly guard precedes canonical row scope/height validation and publication.
+void Fl_Paged_Writer_View::set_row_height(turjan::TableRowHeight height) {
+    if(!data_->editable) throw std::logic_error("Writer view is read-only");
+    data_->editor.set_row_height(height); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
+}
 void Fl_Paged_Writer_View::align_cells_vertically(turjan::CellVerticalAlignment alignment) {
     if(!data_->editable) throw std::logic_error("Writer view is read-only");
     data_->editor.align_cells_vertically(alignment); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
@@ -832,7 +846,7 @@ void Fl_Paged_Writer_View::select_paragraph(ParagraphId id) {
         for (const auto& line : data_->layout->pages[page].lines) {
             if (line.paragraph != id) continue;
             select({{{id, 0}}, {{id, 0}}});
-            scroll_to(0, border + page * (data_->page_height() + gap) + line.top * data_->scale() - 20);
+            scroll_to(0, border + page * (data_->page_height() + gap) + visible_vertical_bounds(line).top * data_->scale() - 20);
             return;
         }
     }
@@ -937,7 +951,15 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
         if(event==FL_KEYDOWN && (Fl::event_key()==FL_Menu || (Fl::event_key()==FL_F+10 && Fl::event_state(FL_SHIFT)))) {
             if(const auto hit=data.caret()) {
                 const auto& line=data.layout->pages[hit->page].lines[hit->line]; const auto rect=data.page_rectangle(hit->page);
-                data.context(static_cast<int>(rect.x+line.left*data.scale()),static_cast<int>(rect.y+(line.top+line.height/2)*data.scale()));
+                const auto bounds=visible_vertical_bounds(line); double y=(bounds.top+bounds.bottom)/2;
+                if(line.story!=body_story) {
+                    const auto& cells=data.layout->pages[hit->page].cells;
+                    const auto cell=std::find_if(cells.begin(),cells.end(),[&](const auto& value) { return value.story==line.story; });
+                    if(cell==cells.end()) return 1;
+                    const auto visible=visible_vertical_bounds(*cell); if(visible.bottom<=visible.top) return 1;
+                    if(y<=visible.top || y>=visible.bottom) y=(visible.top+visible.bottom)/2;
+                }
+                data.context(static_cast<int>(rect.x+line.left*data.scale()),static_cast<int>(rect.y+y*data.scale()));
             }
             return 1;
         }

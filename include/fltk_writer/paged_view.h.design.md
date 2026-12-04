@@ -91,3 +91,7 @@ New additive split_table()/join_table() commands expose engine topology with a r
 ## Vertical cell alignment (2026-12-04)
 
 align_cells_vertically(CellVerticalAlignment) is a reusable view command for selected root cells or the caret cell. It rejects read-only views before mutation; the host retains ribbon/menu/property policy.
+
+## Row heights (2026-12-04)
+
+set_row_height(TableRowHeight) forwards a selected logical row/caret-cell scope in one history step. Read-only views reject. Host controls retain policy and unit conversion.

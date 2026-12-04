@@ -88,3 +88,7 @@ Installed dependency discovery requires engine 0.11.1; older same-minor SDKs lac
 ## Vertical cell alignment (2026-12-04)
 
 Installed discovery requires engine 0.12.0; static consumers must rebuild for the Story layout and link the coherent installed SDK.
+
+## Row heights (2026-12-04)
+
+Installed discovery requires SDK 0.13 for coherent public layouts and new symbols; no extra framework or runtime dependency.

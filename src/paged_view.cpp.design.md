@@ -191,3 +191,7 @@ Forward split/join to TextEditor, clear goal_x and use moved/retained view refre
 ## Vertical cell alignment (2026-12-04)
 
 Forward vertical alignment through TextEditor after the read-only guard, clear navigation goal and use existing moved/invalidation handling. Shared engine geometry supplies ink, hit/selection/caret/PDF; do not cache separate widget cell properties.
+
+## Row heights (2026-12-04)
+
+Forward row commands through TextEditor. Consume final visible_vertical_bounds for nested cell/context/gutter/separator hits, grid/text selection overlays, caret/IME placement, reveal and vertical navigation. Fully clipped content stays editable logically but paints no out-of-cell caret; changed line clips participate in incremental ink comparison. Reuse shared geometry instead of a widget-specific clipping model.

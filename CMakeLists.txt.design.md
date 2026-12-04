@@ -93,3 +93,7 @@ Version 0.1.5 requires engine 0.11.1 for additive split/join commands. Source an
 ## Vertical cell alignment (2026-12-04)
 
 Writer 0.1.6 requires engine 0.12.0 for Story alignment metadata/API. Reinstall bundled SDK headers/archives as well as the writer to avoid mixing ABI generations.
+
+## Row heights (2026-12-04)
+
+Writer 0.1.7 requires SDK 0.13 for row properties/clip geometry. Rebuild and reinstall bundled engine headers/archives with the writer.
