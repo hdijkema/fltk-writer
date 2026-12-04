@@ -76,3 +76,7 @@ public Table layout; mismatched old headers/archives must not satisfy this packa
 ## Structural tables, 0.1.3 (2026-12-04)
 
 Installed paged-view consumers require Turjan 0.10 to match structural selection and appended Table properties. Core/view separation and offline dependency discovery remain unchanged.
+
+## Spanning cell integration, 0.1.4
+
+Installed paged-view consumers require engine 0.11. Rebuild static clients for new canonical span values and LayoutCell stride.

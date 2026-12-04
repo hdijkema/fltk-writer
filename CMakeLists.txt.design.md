@@ -81,3 +81,7 @@ have the same minimum without implicit downloads.
 ## Structural tables, 0.1.3 (2026-12-04)
 
 Widget version 0.1.3 compiles against Turjan SDK 0.10, whose public Table/TextEditor layouts changed. Rebuild consumers; no new dependency or target is introduced.
+
+## Spanning cell integration, 0.1.4
+
+Widget 0.1.4 requires Turjan SDK 0.11, matching revised Table/address/LayoutCell value layouts. No new GUI or renderer dependency is introduced.

@@ -958,8 +958,8 @@ Current implementation uses fltk-writer 0.1.2 and Turjan SDK 0.9.0. See
 - [x] Exact numeric/distribution controls, in-flow alignment/indent and metadata;
   private native Table/Column/Alternative-text pages with one-command OK/Cancel.
 - [x] Conditional host v11 persistence; preserve earlier byte profiles and schema.
-- [ ] Next: canonical span/coverage model for merge/split and preservation of
-  content, references and structural selection through edits/history.
+- [x] Canonical span/coverage model, merge/split/refinement, retained content/references
+  and tracked selections through edits/history (B.1; see ADR-069).
 - [ ] Remaining property pages, row heights/headers, borders/shading, floating wrap,
   captions and full physical-input/DPI/Word/DOCX/performance qualification.
 
@@ -975,3 +975,17 @@ B.1 starts with common engine cell addressing, then explicit coverage and atomic
 content/history semantics. Native commands follow working model/layout/recovery.
 See [ADR-068](docs/adr/068-table-grid-query-boundary.md). Pure query preparation
 uses SDK 0.10.1, without a new payload or existing value-layout change.
+
+## B.1 delivered (2026-12-04)
+
+- [x] SDK 0.11 unique owners/explicit coverage, rectangle closure and validation.
+- [x] Atomic merge/split/shared-grid refinement, spanning band operations, nested
+  content/references/attachments and exact snapshot/history semantics.
+- [x] Span-aware layout/hits/selection/grid/PDF and unit-width separator geometry.
+- [x] Writer 0.1.4 readonly commands; Typelior native ribbon/context/split dialog.
+- [x] Conditional v12 SQLite payload, installed consumers and Word-backed limited
+  ownership/content/physical-width reference proof.
+- [ ] B.2 table split/join, then remaining property/style/pagination/interop gates.
+
+See [ADR-069](docs/adr/069-cell-spans-merge-and-split.md) and the
+[authoritative checklist](../typelior/docs/TABLE-EDITING-PLAN.md).

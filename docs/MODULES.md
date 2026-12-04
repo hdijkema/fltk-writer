@@ -106,3 +106,10 @@ The paged view exposes tracked cell/row/column/table selections, themed overlays
 gutter gestures and a replaceable GUI-thread table-context callback. Turjan 0.10
 owns clear/format/history and aligned/indented geometry; hosts own menus/dialogs.
 Rebuild static consumers. See [contracts, workflow and remaining scope](adr/067-structural-table-selection.md).
+
+## Merge/split and spanning geometry, 0.1.4
+
+Reuse canonical SDK 0.11 coverage/edits/history and shared cell geometry. The view
+adds readonly-checked merge/split forwarding and span-aware separator widths; the
+host supplies native commands/drafts. Rebuild static consumers. See
+[ownership, compatibility and qualification limits](adr/069-cell-spans-merge-and-split.md).

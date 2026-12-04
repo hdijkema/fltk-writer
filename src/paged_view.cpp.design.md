@@ -179,3 +179,7 @@ Unrelated text/layout updates do not reset the mouse cursor without an active dr
 ## Structural tables, 0.1.3 (2026-12-04)
 
 Data retains only cell-drag kind/transient gesture and the host context callback; canonical rectangles remain in TextEditor. Current-page LayoutCell boxes authorize precise innermost cell/gutter hits. Ctrl/Shift/cross-cell drag build rectangles; left/top/corner gutters expand row/column/table. Escape clears mode. Cell overlays reuse themed contrasted selection tiles and damage strips, suppressing the ordinary caret. Right-click and Menu/Shift-F10 preserve an existing range within it, otherwise position the caret, then invoke a copied callback. Empty hooks disable table menus; no app-specific labels or database code enter this component.
+
+## Spanning cell integration, 0.1.4
+
+Separator hits use the trailing logical column of a spanning owner. Mouse-down materializes actual unit widths through the shared engine resolver, preserving total twips via cumulative rounding. Ctrl/Shift selection resolves its initial owner through table_cell_at. Merge/split forward to TextEditor, reuse overlay/notification paths and preserve readonly/selection policy.

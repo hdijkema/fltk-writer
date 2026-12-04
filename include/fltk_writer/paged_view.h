@@ -72,6 +72,8 @@ public:
     // Host owns the entire context menu, labels and workflows. Empty disables it;
     // replace freely for embedding. Invoked for right-click/Menu/Shift-F10 in cells.
     void table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler);
+    void merge_cells(); // One canonical edit; read-only rejects before mutation.
+    void split_cell(std::size_t rows,std::size_t columns); // Exactly one owner.
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

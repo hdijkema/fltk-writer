@@ -266,18 +266,22 @@ std::optional<Fl_Paged_Writer_View::Data::ColumnDrag> Fl_Paged_Writer_View::Data
         const auto edge=cell.left+cell.width;
         if(std::abs(x-(rect.x+edge*scale()))>4 || y<rect.y+cell.top*scale() || y>rect.y+(cell.top+cell.height)*scale()) continue;
         const auto& table=find_table(*layout->document,cell.table);
-        if(cell.column+1>=table.columns) continue;
-        result=ColumnDrag{layout,table.id,cell.column,page,{},x,edge,cell.top,cell.top+cell.height};
+        if(cell.column+cell.columns>=table.columns) continue;
+        result=ColumnDrag{layout,table.id,cell.column+cell.columns-1,page,{},x,edge,cell.top,cell.top+cell.height};
         row=cell.row; smallest=cell.width;
     }
     // Hover only needs the hit. Materialize widths and walk nested constraints
     // once on mouse-down, never on every mouse move over a large document.
     if(!result || !prepare) return result;
     auto& drag=*result; const auto& table=find_table(*layout->document,drag.table);
-    drag.widths.resize(table.columns);
+    double extent=0;
+    for(const auto& cell:layout->pages[page].cells) if(cell.table==table.id && cell.row<=row && row<cell.row+cell.rows) extent+=cell.width;
+    const auto resolved=table_column_widths(*layout->document,table.id,extent);
+    double prefix=0; Twips previous=0;
+    for(auto width:resolved) { prefix+=width; const auto next=static_cast<Twips>(std::llround(prefix)); drag.widths.push_back(next-previous); previous=next; }
     for(const auto& cell : layout->pages[page].cells) if(cell.table==table.id) {
         drag.top=std::min(drag.top,cell.top); drag.bottom=std::max(drag.bottom,cell.top+cell.height);
-        if(cell.row==row) drag.widths[cell.column]=static_cast<Twips>(std::llround(cell.left+cell.width)-std::llround(cell.left));
+
     }
     const auto minimum=table_column_minimums(*layout->document,table.id);
     drag.minimum_delta=static_cast<Twips>(std::ceil(minimum[drag.column]))-drag.widths[drag.column];
@@ -674,6 +678,16 @@ std::optional<TableCellRange> Fl_Paged_Writer_View::table_selection() const { re
 void Fl_Paged_Writer_View::clear_table_selection() { data_->editor.clear_table_selection(); data_->moved(); }
 void Fl_Paged_Writer_View::table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler) { data_->context_menu=std::move(handler); }
 
+// The engine owns coverage/content/history; the view only enforces input policy.
+void Fl_Paged_Writer_View::merge_cells() {
+    if(!data_->editable) throw std::logic_error("Writer view is read-only");
+    data_->editor.merge_cells(); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
+}
+void Fl_Paged_Writer_View::split_cell(std::size_t rows,std::size_t columns) {
+    if(!data_->editable) throw std::logic_error("Writer view is read-only");
+    data_->editor.split_cell(rows,columns); data_->goal_x.reset(); data_->moved(); data_->reveal=false;
+}
+
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
 // is available to isolated tests; normal application commands use clipboard 1.
 void Fl_Paged_Writer_View::copy_selection(int clipboard) {
@@ -986,7 +1000,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             if(const auto cell=data.cell_at(Fl::event_x(),Fl::event_y()); cell && (Fl::event_state(FL_CTRL) || (Fl::event_state(FL_SHIFT) && data.editor.table_selection()))) {
                 const auto grid=data.editor.table_selection();
                 StoryId first=cell->second.story;
-                if(grid && grid->table==cell->second.table) first=find_table(*data.layout->document,grid->table).cells[grid->row*find_table(*data.layout->document,grid->table).columns+grid->column];
+                if(grid && grid->table==cell->second.table) first=table_cell_at(find_table(*data.layout->document,grid->table),grid->row,grid->column);
                 data.cell_drag_kind=Fl::event_state(FL_SHIFT) && grid ? grid->kind : TableSelectionKind::cells;
                 data.view.select_cells(cell->second.table,first,cell->second.story,data.cell_drag_kind); data.cell_dragging=true; data.drag_anchor=data.editor.selection().first; data.dragging=true; return 1;
             }
