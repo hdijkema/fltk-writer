@@ -175,3 +175,7 @@ large-table latency/memory is still a separate measurement target.
 Adopting replacement geometry cancels an active column drag even when the
 Document snapshot is unchanged (for example after font-resource replacement).
 Unrelated text/layout updates do not reset the mouse cursor without an active drag.
+
+## Structural tables, 0.1.3 (2026-12-04)
+
+Data retains only cell-drag kind/transient gesture and the host context callback; canonical rectangles remain in TextEditor. Current-page LayoutCell boxes authorize precise innermost cell/gutter hits. Ctrl/Shift/cross-cell drag build rectangles; left/top/corner gutters expand row/column/table. Escape clears mode. Cell overlays reuse themed contrasted selection tiles and damage strips, suppressing the ordinary caret. Right-click and Menu/Shift-F10 preserve an existing range within it, otherwise position the caret, then invoke a copied callback. Empty hooks disable table menus; no app-specific labels or database code enter this component.

@@ -77,3 +77,7 @@ independent of optional GUI/layout dependencies.
 fltk-writer 0.1.2 consumes SDK 0.9.0 for the appended Table member and pure layout
 minimum query. Rebuild all static adapters/consumers; source and installed discovery
 have the same minimum without implicit downloads.
+
+## Structural tables, 0.1.3 (2026-12-04)
+
+Widget version 0.1.3 compiles against Turjan SDK 0.10, whose public Table/TextEditor layouts changed. Rebuild consumers; no new dependency or target is introduced.

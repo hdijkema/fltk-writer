@@ -920,8 +920,8 @@ See [ADR-064](docs/adr/064-paragraph-pagination.md),
   independent neighbor carets, atomic rollback and exact Undo/Redo.
 - [x] fltk-writer 0.1.1 read-only checked deletion/reveal commands; Typelior table
   tools/native menu and Dutch labels. No new persisted model fields.
-- [ ] Next: canonical column widths, shared geometry and draggable separators,
-  followed by richer selections/cell formatting and professional page behavior.
+- [x] Preferred column widths and draggable separators (see completed width profile below).
+- [ ] Complete spanning/merged topology, cell formatting and professional pagination.
 
 Follow the [three-part table plan](../typelior/docs/TABLE-EDITING-PLAN.md).
 Paragraph/OpenType/Word/performance requirements above remain open. See
@@ -946,3 +946,22 @@ placement, numbered captions/cross-references, accessibility and interoperabilit
 Current implementation uses fltk-writer 0.1.2 and Turjan SDK 0.9.0. See
 [ADR-066](docs/adr/066-preferred-table-columns.md) and
 [engine contract](../../turjan-docengine/docs/TABLE-WIDTHS.md).
+
+## Structural selections and first properties (2026-12-04)
+
+- [x] SDK 0.10 tracked rectangular/row/column/table selection, independent views,
+  quoted TSV, atomic content clear/replacement and selected multi-band deletion.
+- [x] Recursive selection formatting, theme-aware overlays, row/column/corner
+  gutters, Ctrl/Shift/cross-cell drag and keyboard context entry.
+- [x] fltk-writer 0.1.3 entirely replaceable table context callback; Typelior native
+  menu/ribbon commands and Dutch labels.
+- [x] Exact numeric/distribution controls, in-flow alignment/indent and metadata;
+  private native Table/Column/Alternative-text pages with one-command OK/Cancel.
+- [x] Conditional host v11 persistence; preserve earlier byte profiles and schema.
+- [ ] Next: canonical span/coverage model for merge/split and preservation of
+  content, references and structural selection through edits/history.
+- [ ] Remaining property pages, row heights/headers, borders/shading, floating wrap,
+  captions and full physical-input/DPI/Word/DOCX/performance qualification.
+
+See [ADR-067](docs/adr/067-structural-table-selection.md) and the
+[detailed table plan](../typelior/docs/TABLE-EDITING-PLAN.md).

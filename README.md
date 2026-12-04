@@ -58,3 +58,12 @@ grant and [licensing scope](docs/LICENSING.md) for third-party boundaries.
 
 fltk-writer is based in part on the work of the
 [FLTK project](https://www.fltk.org/).
+
+## Current table interaction increment
+
+Tracked cell/row/column/table selections, plain TSV copying, selected-content clearing
+and selected-band operations now share canonical history. First properties cover
+physical widths/distribution, in-flow alignment/indent and title/description.
+The engine is SDK 0.10; fltk-writer is 0.1.3. Rebuild static consumers.
+See [contracts, progress and remaining scope](docs/adr/067-structural-table-selection.md). Merge/split, Row/Cell
+properties, headers, borders/shading, floating wrap and captions remain open.

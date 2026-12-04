@@ -75,3 +75,7 @@ hosts (numeric dialogs, scripts and reset). Read-only rejects, text selection st
 registered and no implicit scroll follows. Internal separator dragging is native
 canvas behavior, with guide-only feedback, release-only commit and cancellation.
 See ../../../../turjan-docengine/docs/TABLE-WIDTHS.md for ownership/model constraints.
+
+## Structural tables, 0.1.3 (2026-12-04)
+
+Public select_table/select_cells/table_selection/clear_table_selection expose per-view canonical-editor selection without authoring revisions. TableContext owns an immutable snapshot/value IDs and optional normalized range; coordinates are window-local logical pixels. table_context_menu installs/replaces a GUI-thread callback, empty to disable; hosts retain captures and own native commands/labels. See ../../docs/adr/067-structural-table-selection.md for full lifetime and interaction contracts.

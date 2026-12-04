@@ -90,3 +90,8 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-062: Private application ownership and fixture implementation boundaries](062-application-and-fixture-source-boundaries.md).
 
 - [ADR-063: Native formatting composition and Dutch chrome](063-native-formatting-and-dutch-chrome.md).
+
+- [ADR-064: Paragraph pagination](064-paragraph-pagination.md).
+- [ADR-065: Band deletion and ribbon previews](065-table-band-deletion-and-ribbon-previews.md).
+- [ADR-066: Preferred table columns](066-preferred-table-columns.md).
+- [ADR-067: Structural table selections and first properties](067-structural-table-selection.md).

@@ -99,3 +99,10 @@ ClearType preferences for opaque physical-DPI tiles. Preference changes invalida
 tiles, not layout/history. Other screen paths use hinted gray. Export uses portable unhinted gray. same_ink compares complete character
 paint state, including new effects and underline color. PDF/export remains portable.
 See [ADR-056](adr/056-screen-font-sampling.md).
+
+## Structural table interaction, 0.1.3
+
+The paged view exposes tracked cell/row/column/table selections, themed overlays,
+gutter gestures and a replaceable GUI-thread table-context callback. Turjan 0.10
+owns clear/format/history and aligned/indented geometry; hosts own menus/dialogs.
+Rebuild static consumers. See [contracts, workflow and remaining scope](adr/067-structural-table-selection.md).

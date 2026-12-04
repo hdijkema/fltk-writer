@@ -139,3 +139,10 @@ read-only, lost focus, viewport changes or a newer document cancel. Hosts can us
 set_table_column_widths(table,widths), including empty automatic reset, without
 changing selection or implicitly scrolling. Static clients rebuild for SDK 0.9.
 See [decision and limits](adr/066-preferred-table-columns.md).
+
+## Structural table interaction, 0.1.3
+
+The paged view exposes tracked cell/row/column/table selections, themed overlays,
+gutter gestures and a replaceable GUI-thread table-context callback. Turjan 0.10
+owns clear/format/history and aligned/indented geometry; hosts own menus/dialogs.
+Rebuild static consumers. See [contracts, workflow and remaining scope](adr/067-structural-table-selection.md).

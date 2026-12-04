@@ -86,3 +86,10 @@ Before claiming support, add a synthetic host fixture with two independent views
   represented as authored content; never access patient data in qualification.
 
 These are tracked implementation requirements, not completed roadmap checkmarks.
+
+## Structural table interaction, 0.1.3
+
+The paged view exposes tracked cell/row/column/table selections, themed overlays,
+gutter gestures and a replaceable GUI-thread table-context callback. Turjan 0.10
+owns clear/format/history and aligned/indented geometry; hosts own menus/dialogs.
+Rebuild static consumers. See [contracts, workflow and remaining scope](adr/067-structural-table-selection.md).

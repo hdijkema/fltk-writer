@@ -4,8 +4,16 @@
 #include "fltk_writer/text_editor.h"
 #include <FL/Fl_Group.H>
 #include <optional>
+#include <functional>
 
 namespace fltk_writer {
+struct TableContext {
+    Snapshot state;
+    ObjectId table;
+    StoryId cell;
+    std::optional<TableCellRange> selection;
+    int x,y; // Window-local logical coordinates; callback runs on the GUI thread.
+};
 struct PageRectangle { double x, y, width, height; }; // Absolute FLTK logical pixels.
 
 // goal: Display canonical pages with independent scroll, zoom and text selection.
@@ -56,6 +64,14 @@ public:
     // Set preferred physical widths (or empty for automatic). Read-only rejects;
     // one atomic history entry, unchanged text selection, no implicit scrolling.
     void set_table_column_widths(ObjectId table, const std::vector<Twips>& widths);
+    // Structural selection is view-local and survives model history through IDs.
+    void select_table(TableSelectionKind kind);
+    void select_cells(ObjectId table,StoryId first,StoryId last,TableSelectionKind kind=TableSelectionKind::cells);
+    std::optional<TableCellRange> table_selection() const;
+    void clear_table_selection();
+    // Host owns the entire context menu, labels and workflows. Empty disables it;
+    // replace freely for embedding. Invoked for right-click/Menu/Shift-F10 in cells.
+    void table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler);
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

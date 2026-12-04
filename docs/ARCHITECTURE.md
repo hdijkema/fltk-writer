@@ -93,3 +93,10 @@ selection/layout/range foundations from public hooks not yet implemented. Future
 integration must retain independent views, current geometry, immutable revision
 contexts, owner-thread commands and host-controlled encrypted persistence.
 Typelior's new font picker is an independent host component, not a writer dependency.
+
+## Structural table interaction, 0.1.3
+
+The paged view exposes tracked cell/row/column/table selections, themed overlays,
+gutter gestures and a replaceable GUI-thread table-context callback. Turjan 0.10
+owns clear/format/history and aligned/indented geometry; hosts own menus/dialogs.
+Rebuild static consumers. See [contracts, workflow and remaining scope](adr/067-structural-table-selection.md).

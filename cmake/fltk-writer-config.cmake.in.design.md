@@ -72,3 +72,7 @@ independent of optional GUI/layout dependencies.
 
 Exported consumers require Turjan SDK 0.9.0. Preferred table widths change the
 public Table layout; mismatched old headers/archives must not satisfy this package.
+
+## Structural tables, 0.1.3 (2026-12-04)
+
+Installed paged-view consumers require Turjan 0.10 to match structural selection and appended Table properties. Core/view separation and offline dependency discovery remain unchanged.

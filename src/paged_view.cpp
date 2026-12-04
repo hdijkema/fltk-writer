@@ -93,6 +93,9 @@ struct Fl_Paged_Writer_View::Data {
     double zoom = 1, device = 1, sx = 0, sy = 0;
     bool dark = false, dragging = false;
     Anchor drag_anchor{};
+    bool cell_dragging=false;
+    TableSelectionKind cell_drag_kind=TableSelectionKind::cells;
+    std::function<void(Fl_Paged_Writer_View&,const TableContext&)> context_menu;
     struct ColumnDrag {
         std::shared_ptr<const LayoutResult> original;
         ObjectId table;
@@ -145,6 +148,9 @@ struct Fl_Paged_Writer_View::Data {
     void invalidate(std::size_t page, const InkRectangle& ink);
     void draw_tiles(std::size_t page, bool selected = false);
     void update_palette();
+    std::optional<std::pair<std::size_t,LayoutCell>> cell_at(int x,int y) const;
+    void context(int x,int y);
+    std::optional<std::pair<LayoutCell,TableSelectionKind>> selector_at(int x,int y) const;
     std::optional<ColumnDrag> separator_at(int x,int y,bool prepare=true) const;
     void cancel_column_drag();
     void damage_column_guide();
@@ -192,6 +198,57 @@ struct Fl_Paged_Writer_View::Data {
         return **tiles.begin();
     }
 };
+
+// Exact cell containment avoids interpreting a nearest text hit in the page
+// margin as a table action. Nested cells take precedence over their parent.
+std::optional<std::pair<std::size_t,LayoutCell>> Fl_Paged_Writer_View::Data::cell_at(int x,int y) const {
+    if(!current() || x<canvas->x() || x>=canvas->x()+canvas->w() || y<canvas->y() || y>=canvas->y()+canvas->h()) return {};
+    const auto index=std::floor((y-canvas->y()+sy-border)/(page_height()+gap));
+    if(index<0 || index>=layout->pages.size()) return {};
+    const auto page=static_cast<std::size_t>(index); const auto rect=page_rectangle(page);
+    const auto px=(x-rect.x)/scale(),py=(y-rect.y)/scale();
+    std::optional<std::pair<std::size_t,LayoutCell>> found;
+    for(const auto& cell:layout->pages[page].cells)
+        if(px>=cell.left && px<cell.left+cell.width && py>=cell.top && py<cell.top+cell.height && (!found || cell.width<found->second.width)) found=std::pair{page,cell};
+    return found;
+}
+// Conventional left/top gutters select rows/columns; the top-left corner selects
+// a table. Only current visible page boxes authorize selection, including nesting.
+std::optional<std::pair<LayoutCell,TableSelectionKind>> Fl_Paged_Writer_View::Data::selector_at(int x,int y) const {
+    if(!current() || x<canvas->x() || x>=canvas->x()+canvas->w() || y<canvas->y() || y>=canvas->y()+canvas->h()) return {};
+    const auto index=std::floor((y-canvas->y()+sy-border)/(page_height()+gap));
+    if(index<0 || index>=layout->pages.size()) return {};
+    const auto page=static_cast<std::size_t>(index); const auto rect=page_rectangle(page);
+    std::optional<std::pair<LayoutCell,TableSelectionKind>> found;
+    for(const auto& cell:layout->pages[page].cells) {
+        const auto left=rect.x+cell.left*scale(),top=rect.y+cell.top*scale();
+        const bool row=cell.column==0 && x>=left-9 && x<left && y>=top && y<top+cell.height*scale();
+        const bool column=cell.row==0 && y>=top-9 && y<top && x>=left && x<left+cell.width*scale();
+        const bool table=cell.row==0 && cell.column==0 && x>=left-9 && x<left && y>=top-9 && y<top;
+        if((row || column || table) && (!found || cell.width<found->first.width)) found=std::pair{cell,table ? TableSelectionKind::table : row ? TableSelectionKind::rows : TableSelectionKind::columns};
+    }
+    return found;
+}
+
+// Preserve an existing rectangle when opening a menu within it. A click outside
+// it moves the text caret first; the host receives immutable identity/context.
+void Fl_Paged_Writer_View::Data::context(int x,int y) {
+    const auto found=cell_at(x,y); if(!found || !context_menu) return;
+    const auto& cell=found->second; const auto grid=editor.table_selection();
+    const bool inside=grid && grid->table==cell.table && cell.row>=grid->row && cell.row<grid->row+grid->rows && cell.column>=grid->column && cell.column<grid->column+grid->columns;
+    const auto text=editor.selection();
+    const bool selected_text=!grid && paragraph_story(*layout->document,text.first.position.paragraph)==cell.story &&
+        (text.first.position.paragraph!=text.last.position.paragraph || text.first.position.byte_offset!=text.last.position.byte_offset);
+    if(!inside && !selected_text) {
+        ParagraphId paragraph=0;
+        for(const auto& block:find_story(*layout->document,cell.story).blocks) if(block.kind==BlockKind::paragraph) { paragraph=block.id; break; }
+        if(const auto hit=view.hit_at(x,y); hit && paragraph_story(*layout->document,hit->at.paragraph)==cell.story) editor.select({{hit->at},{hit->at}});
+        else editor.select({{{paragraph,0}},{{paragraph,0}}});
+        moved(); reveal=false;
+    }
+    auto callback=context_menu;
+    callback(view,{layout->document,cell.table,cell.story,editor.table_selection(),x,y});
+}
 
 // Prefer the innermost matching cell edge. Hit tolerance is in logical pixels,
 // while dimensions/constraints stay in canonical twips at every zoom/DPI.
@@ -303,10 +360,17 @@ void Fl_Paged_Writer_View::Data::damage(PixelRectangle r) {
 void Fl_Paged_Writer_View::Data::update_overlays() {
     std::vector<Overlay> next;
     if (current()) {
+        const auto grid=editor.table_selection();
+        if(grid) for(std::size_t page=0;page<layout->pages.size();++page) for(const auto& cell:layout->pages[page].cells)
+            if(cell.table==grid->table && cell.row>=grid->row && cell.row<grid->row+grid->rows && cell.column>=grid->column && cell.column<grid->column+grid->columns) {
+                const auto rect=page_rectangle(page);
+                next.push_back({{static_cast<int>(std::round(rect.x+cell.left*scale())),static_cast<int>(std::round(rect.y+cell.top*scale())),
+                    std::max(1,static_cast<int>(std::ceil(cell.width*scale()))),std::max(1,static_cast<int>(std::ceil(cell.height*scale())))},false,page});
+            }
         const auto range = editor.selection();
         const bool collapsed = range.first.position.paragraph == range.last.position.paragraph &&
             range.first.position.byte_offset == range.last.position.byte_offset;
-        if (!collapsed) {
+        if (!grid && !collapsed) {
             for (const auto& box : selection_boxes(*layout, range)) {
                 const auto rect = page_rectangle(box.page);
                 next.push_back({{static_cast<int>(std::round(rect.x + box.x * scale())),
@@ -315,7 +379,7 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
                     std::max(1, static_cast<int>(std::ceil(box.height * scale())))}, false, box.page});
             }
         }
-        if (editable && Fl::focus() == canvas) {
+        if (!grid && editable && Fl::focus() == canvas) {
             if (const auto hit = caret()) {
                 const auto& line = layout->pages[hit->page].lines[hit->line];
                 const auto rect = page_rectangle(hit->page);
@@ -603,6 +667,13 @@ void Fl_Paged_Writer_View::set_table_column_widths(ObjectId id,const std::vector
     data_->goal_x.reset(); data_->moved(); data_->reveal=false;
 }
 
+// These are transient metadata operations: no document revision/history entry.
+void Fl_Paged_Writer_View::select_table(TableSelectionKind kind) { data_->editor.select_table(kind); data_->moved(); data_->reveal=false; }
+void Fl_Paged_Writer_View::select_cells(ObjectId id,StoryId first,StoryId last,TableSelectionKind kind) { data_->editor.select_cells(id,first,last,kind); data_->moved(); data_->reveal=false; }
+std::optional<TableCellRange> Fl_Paged_Writer_View::table_selection() const { return data_->editor.table_selection(); }
+void Fl_Paged_Writer_View::clear_table_selection() { data_->editor.clear_table_selection(); data_->moved(); }
+void Fl_Paged_Writer_View::table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler) { data_->context_menu=std::move(handler); }
+
 // FLTK owns native clipboard conversion and asynchronous delivery. Clipboard 0
 // is available to isolated tests; normal application commands use clipboard 1.
 void Fl_Paged_Writer_View::copy_selection(int clipboard) {
@@ -826,7 +897,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             if(event==FL_KEYDOWN) return 1;
         }
         if(event==FL_ENTER || event==FL_MOVE) {
-            if(window()) window()->cursor(data.separator_at(Fl::event_x(),Fl::event_y(),false) ? FL_CURSOR_WE : FL_CURSOR_INSERT);
+            if(window()) window()->cursor(data.selector_at(Fl::event_x(),Fl::event_y()) ? FL_CURSOR_DEFAULT : data.separator_at(Fl::event_x(),Fl::event_y(),false) ? FL_CURSOR_WE : FL_CURSOR_INSERT);
             return 1;
         }
         if(event==FL_LEAVE) { if(!data.column_drag && window()) window()->cursor(FL_CURSOR_DEFAULT); return 1; }
@@ -835,6 +906,15 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             if (event == FL_UNFOCUS) fl_reset_spot();
             data.blink = true; data.update_overlays(); return 1;
         }
+        if(event==FL_PUSH && Fl::event_button()==FL_RIGHT_MOUSE) { take_focus(); data.context(Fl::event_x(),Fl::event_y()); return 1; }
+        if(event==FL_KEYDOWN && (Fl::event_key()==FL_Menu || (Fl::event_key()==FL_F+10 && Fl::event_state(FL_SHIFT)))) {
+            if(const auto hit=data.caret()) {
+                const auto& line=data.layout->pages[hit->page].lines[hit->line]; const auto rect=data.page_rectangle(hit->page);
+                data.context(static_cast<int>(rect.x+line.left*data.scale()),static_cast<int>(rect.y+(line.top+line.height/2)*data.scale()));
+            }
+            return 1;
+        }
+        if(event==FL_KEYDOWN && Fl::event_key()==FL_Escape && data.editor.table_selection()) { data.view.clear_table_selection(); return 1; }
         if (event == FL_PASTE) {
             if (data.editable && Fl::event_text() && Fl::event_length() > 0) {
                 data.editor.insert(std::string_view(Fl::event_text(), Fl::event_length()));
@@ -894,11 +974,23 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
         if (event == FL_PUSH && Fl::event_button() == FL_LEFT_MOUSE) {
             take_focus();
             Fl::compose_reset(); data.editor.break_group(); data.goal_x.reset();
+            if(const auto selector=data.selector_at(Fl::event_x(),Fl::event_y())) {
+                data.view.select_cells(selector->first.table,selector->first.story,selector->first.story,selector->second);
+                data.cell_drag_kind=selector->second; data.cell_dragging=true; data.drag_anchor=data.editor.selection().first; data.dragging=true; return 1;
+            }
             if(auto column=data.separator_at(Fl::event_x(),Fl::event_y())) {
                 data.dragging=false; data.column_drag=std::move(column); data.damage_column_guide();
                 if(window()) window()->cursor(FL_CURSOR_WE);
                 return 1;
             }
+            if(const auto cell=data.cell_at(Fl::event_x(),Fl::event_y()); cell && (Fl::event_state(FL_CTRL) || (Fl::event_state(FL_SHIFT) && data.editor.table_selection()))) {
+                const auto grid=data.editor.table_selection();
+                StoryId first=cell->second.story;
+                if(grid && grid->table==cell->second.table) first=find_table(*data.layout->document,grid->table).cells[grid->row*find_table(*data.layout->document,grid->table).columns+grid->column];
+                data.cell_drag_kind=Fl::event_state(FL_SHIFT) && grid ? grid->kind : TableSelectionKind::cells;
+                data.view.select_cells(cell->second.table,first,cell->second.story,data.cell_drag_kind); data.cell_dragging=true; data.drag_anchor=data.editor.selection().first; data.dragging=true; return 1;
+            }
+            data.cell_dragging=false; data.cell_drag_kind=TableSelectionKind::cells;
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
                 if (Fl::event_state(FL_SHIFT) && paragraph_story(*data.layout->document, data.editor.selection().first.position.paragraph) !=
                     paragraph_story(*data.layout->document, hit->at.paragraph)) return 1;
@@ -913,8 +1005,12 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
         }
         if (event == FL_DRAG && data.dragging) {
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
-                if (paragraph_story(*data.layout->document, data.drag_anchor.position.paragraph) !=
-                    paragraph_story(*data.layout->document, hit->at.paragraph)) return 1;
+                const auto& anchor=find_story(*data.layout->document,paragraph_story(*data.layout->document,data.drag_anchor.position.paragraph));
+                const auto& target=find_story(*data.layout->document,paragraph_story(*data.layout->document,hit->at.paragraph));
+                if(anchor.kind==StoryKind::table_cell && target.kind==StoryKind::table_cell && anchor.owner==target.owner && (anchor.id!=target.id || data.cell_dragging)) {
+                    data.view.select_cells(anchor.owner,anchor.id,target.id,data.cell_drag_kind); data.cell_dragging=true; return 1;
+                }
+                if(anchor.id!=target.id) return 1;
                 data.view.select({data.drag_anchor, {hit->at}});
                 data.caret_hint = hit;
                 data.update_overlays();
@@ -922,7 +1018,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             }
             return 1;
         }
-        if (event == FL_RELEASE) { data.dragging = false; return 1; }
+        if (event == FL_RELEASE) { data.cell_dragging=false; data.dragging = false; return 1; }
         if (event == FL_MOUSEWHEEL) {
             if (Fl::event_state(FL_CTRL)) data.view.zoom(std::clamp(data.zoom * std::pow(1.1, -Fl::event_dy()), .25, 4.));
             else data.view.scroll_to(data.sx + 40 * Fl::event_dx(), data.sy + 40 * Fl::event_dy());
