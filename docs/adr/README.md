@@ -100,3 +100,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 
 - [070: table split/join](070-table-split-and-join.md): conservative neighbors, stable owners and one shared history path.
 - [ADR-071: Compact table ribbon](071-compact-table-ribbon.md): reuse columns, split controls, shared themes and pinned SVGs.
+
+- [ADR-072: Word table layout reference](072-word-table-layout-reference.md): original thin SVGs, reference hierarchy and independent menu state.
