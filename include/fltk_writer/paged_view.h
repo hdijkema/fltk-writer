@@ -74,6 +74,10 @@ public:
     void table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler);
     void merge_cells(); // One canonical edit; read-only rejects before mutation.
     void split_cell(std::size_t rows,std::size_t columns); // Exactly one owner.
+    // Split before selected/caret row, or join compatible next sibling. One
+    // canonical history edit; read-only rejects. No host database/menu policy.
+    ObjectId split_table();
+    void join_table();
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

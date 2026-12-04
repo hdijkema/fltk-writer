@@ -64,6 +64,16 @@ fltk-writer is based in part on the work of the
 Tracked cell/row/column/table selections, plain TSV copying, selected-content clearing
 and selected-band operations now share canonical history. First properties cover
 physical widths/distribution, in-flow alignment/indent and title/description.
-The engine is SDK 0.11; fltk-writer is 0.1.4. Rebuild static consumers.
-See [contracts, progress and remaining scope](docs/adr/067-structural-table-selection.md). Merge/split and spanning coverage are delivered in B.1. Table split/join, Row/Cell
+The engine is SDK 0.11.1; fltk-writer is 0.1.5. Rebuild static consumers.
+See [contracts, progress and remaining scope](docs/adr/067-structural-table-selection.md). Merge/split and spanning coverage are delivered in B.1. B.2 also delivers table split/join. Row/Cell
 properties, headers, borders/shading, floating wrap and captions remain open.
+
+## B.2 table split/join (0.1.5)
+
+Paged views forward `split_table()` (returns lower ID) and `join_table()` to the
+canonical TextEditor after readonly checking, reset horizontal navigation goals
+and invalidate through the existing moved path. Engine 0.11.1 supplies queries,
+owner movement and history. No widget-specific topology or host menu policy is
+introduced. Current row selection/caret determines the split; host controls can
+use table_split_allowed/table_join_candidate for consistent enabled state.
+See [ADR 070](docs/adr/070-table-split-and-join.md).

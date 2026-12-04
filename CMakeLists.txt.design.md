@@ -85,3 +85,7 @@ Widget version 0.1.3 compiles against Turjan SDK 0.10, whose public Table/TextEd
 ## Spanning cell integration, 0.1.4
 
 Widget 0.1.4 requires Turjan SDK 0.11, matching revised Table/address/LayoutCell value layouts. No new GUI or renderer dependency is introduced.
+
+## B.2 (2026-12-04)
+
+Version 0.1.5 requires engine 0.11.1 for additive split/join commands. Source and installed consumers retain explicit dependencies.

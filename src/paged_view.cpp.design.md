@@ -183,3 +183,7 @@ Data retains only cell-drag kind/transient gesture and the host context callback
 ## Spanning cell integration, 0.1.4
 
 Separator hits use the trailing logical column of a spanning owner. Mouse-down materializes actual unit widths through the shared engine resolver, preserving total twips via cumulative rounding. Ctrl/Shift selection resolves its initial owner through table_cell_at. Merge/split forward to TextEditor, reuse overlay/notification paths and preserve readonly/selection policy.
+
+## B.2 (2026-12-04)
+
+Forward split/join to TextEditor, clear goal_x and use moved/retained view refresh. Reject readonly before mutation; no local layout/topology copy. Host context hooks remain replaceable.

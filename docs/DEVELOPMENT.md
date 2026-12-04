@@ -153,3 +153,13 @@ Reuse canonical SDK 0.11 coverage/edits/history and shared cell geometry. The vi
 adds readonly-checked merge/split forwarding and span-aware separator widths; the
 host supplies native commands/drafts. Rebuild static consumers. See
 [ownership, compatibility and qualification limits](adr/069-cell-spans-merge-and-split.md).
+
+## B.2 table split/join (0.1.5)
+
+Paged views forward `split_table()` (returns lower ID) and `join_table()` to the
+canonical TextEditor after readonly checking, reset horizontal navigation goals
+and invalidate through the existing moved path. Engine 0.11.1 supplies queries,
+owner movement and history. No widget-specific topology or host menu policy is
+introduced. Current row selection/caret determines the split; host controls can
+use table_split_allowed/table_join_candidate for consistent enabled state.
+See [ADR 070](adr/070-table-split-and-join.md).

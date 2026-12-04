@@ -97,3 +97,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-067: Structural table selections and first properties](067-structural-table-selection.md).
 - [ADR-068: Logical table grid query boundary](068-table-grid-query-boundary.md).
 - [ADR-069: Cell spans, merge and split](069-cell-spans-merge-and-split.md).
+
+- [070: table split/join](070-table-split-and-join.md): conservative neighbors, stable owners and one shared history path.

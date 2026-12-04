@@ -83,3 +83,7 @@ Public select_table/select_cells/table_selection/clear_table_selection expose pe
 ## Spanning cell integration, 0.1.4
 
 merge_cells/split_cell forward canonical operations after a readonly guard. Existing selection/context APIs now carry span-closed rectangles. Hosts still own menus, labels, property drafts and optional layout preflight.
+
+## B.2 (2026-12-04)
+
+New additive split_table()/join_table() commands expose engine topology with a readonly guard. Lower-table ID is a value; references do not outlive a snapshot.

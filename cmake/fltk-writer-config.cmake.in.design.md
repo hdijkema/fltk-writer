@@ -80,3 +80,7 @@ Installed paged-view consumers require Turjan 0.10 to match structural selection
 ## Spanning cell integration, 0.1.4
 
 Installed paged-view consumers require engine 0.11. Rebuild static clients for new canonical span values and LayoutCell stride.
+
+## B.2 (2026-12-04)
+
+Installed dependency discovery requires engine 0.11.1; older same-minor SDKs lack the new split/join symbols.
