@@ -223,3 +223,10 @@ state or additional dependency is introduced. See engine TABLE-HEADERS.md.
 See ADR 082 and engine docs/TABLE-ROW-CONTINUATIONS.md. Writer 0.1.12 uses SDK
 0.18.0 continuation geometry for existing hit/edit/selection and suppresses unsafe
 fragment row/corner scaling. This is a bounded profile, not full table pagination.
+
+## Cell paragraph links
+
+SDK 0.18.1 extends direct cell continuation to keep-with-next chains without an
+ABI change. Writer 0.1.12 needs no new input/render path; rebuilt static SDK
+libraries provide the behavior. See ADR 083 and engine TABLE-ROW-CONTINUATIONS.md.
+Native linked-row edit/Undo cases live in Typelior tests/viewport/row_fragments.cpp.

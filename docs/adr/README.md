@@ -109,3 +109,6 @@ license/API. Record measured consequences and supersede the record explicitly.
 
 - [ADR-082: Simple row continuations](082-simple-row-continuations.md): independent
   cell cursors, stable source geometry, guarded recursive profiles and safe resize.
+
+- [ADR-083: Cell paragraph keep chains](083-cell-paragraph-keep-chains.md): feasible
+  successor starts/tails, bounded chain relaxation and unchanged source identity.
