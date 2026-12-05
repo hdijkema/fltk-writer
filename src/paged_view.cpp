@@ -86,6 +86,7 @@ struct Fl_Paged_Writer_View::Data {
     bool editable = true, reveal = false, blink = true;
     double blink_time = 0;
     std::optional<Hit> caret_hint;
+    std::optional<std::size_t> caret_page; // Preferred visual occurrence of repeated source text.
     std::optional<double> goal_x;
     Canvas* canvas;
     Fl_Scrollbar* horizontal;
@@ -279,6 +280,7 @@ std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data:
     double inner=std::numeric_limits<double>::max();
     const auto px=(x-rect.x)/scale();
     for(const auto& row:layout->pages[page].rows) {
+        if(row.repeated) continue; // Resize the authored row on its primary occurrence.
         const auto bounds=row.vertical_clip.value_or(VerticalClip{row.top,row.top+row.height});
         if(bounds.bottom<=bounds.top || std::abs(bounds.bottom-row.top-row.height)>.001) continue;
         const auto& table=find_table(*layout->document,row.table);
@@ -468,7 +470,7 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
     if(current() && editable) {
         const auto& owner=find_story(*layout->document,paragraph_story(*layout->document,editor.selection().last.position.paragraph));
         if(owner.kind==StoryKind::table_cell) for(std::size_t page=0;page<layout->pages.size();++page) for(const auto& row:layout->pages[page].rows)
-            if(row.table==owner.owner && row.row+1==find_table(*layout->document,row.table).rows && !row.vertical_clip) {
+            if(row.table==owner.owner && row.row+1==find_table(*layout->document,row.table).rows && !row.vertical_clip && !row.repeated) {
                 const auto rect=page_rectangle(page);
                 handle=PixelRectangle{static_cast<int>(std::round(rect.x+(row.left+row.width)*scale()))+1,
                     static_cast<int>(std::round(rect.y+(row.top+row.height)*scale()))+1,6,6};
@@ -512,6 +514,7 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
     auto previous = layout;
     layout = std::move(result);
     editor.normalize_selection();
+    if(caret_hint) caret_page=caret_hint->page;
     caret_hint.reset();
     if (!previous || previous->document->page.width != layout->document->page.width ||
         previous->document->page.height != layout->document->page.height) {
@@ -586,14 +589,22 @@ std::optional<Hit> Fl_Paged_Writer_View::Data::caret() const {
                 line.carets[caret_hint->stop].byte_offset == at.byte_offset) return caret_hint;
         }
     }
+    std::optional<Hit> closest; std::size_t distance=std::numeric_limits<std::size_t>::max();
     for (std::size_t page = 0; page < layout->pages.size(); ++page)
         for (std::size_t line = 0; line < layout->pages[page].lines.size(); ++line) {
             const auto& value = layout->pages[page].lines[line];
             if (value.paragraph != at.paragraph) continue;
             for (std::size_t stop = 0; stop < value.carets.size(); ++stop)
-                if (value.carets[stop].byte_offset == at.byte_offset) return Hit{at, page, line, stop};
+                if(value.carets[stop].byte_offset==at.byte_offset) {
+                    // The usual unique/unchanged occurrence needs no whole-document
+                    // scan. Only a moved preferred page needs nearest-copy search.
+                    if(!caret_page || page==*caret_page) return Hit{at,page,line,stop};
+                    const auto delta=page>*caret_page ? page-*caret_page : *caret_page-page;
+                    if(!closest || delta<distance) { closest=Hit{at,page,line,stop}; distance=delta; }
+                    break;
+                }
         }
-    return {};
+    return closest;
 }
 
 // Reveal only the current caret; pending full layout never guesses new geometry.
@@ -614,7 +625,9 @@ void Fl_Paged_Writer_View::Data::ensure_caret() {
     view.scroll_to(nx, ny);
 }
 void Fl_Paged_Writer_View::Data::moved() {
-    blink = true; reveal = true; caret_hint.reset();
+    blink = true; reveal = true;
+    if(caret_hint) caret_page=caret_hint->page;
+    caret_hint.reset();
     blink_time = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
     update_overlays();
     view.do_callback();
@@ -978,6 +991,7 @@ void Fl_Paged_Writer_View::select(TextRange range) {
     data_->editor.select(range);
     data_->blink = true;
     data_->reveal = true;
+    if(data_->caret_hint) data_->caret_page=data_->caret_hint->page;
     data_->caret_hint.reset();
     data_->update_overlays();
 }

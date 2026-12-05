@@ -455,3 +455,15 @@ with the engine helpers. Input still returns logical UTF-8 positions and the exa
 layout snapshot; no rotated text copy or second document model exists. Nested tables
 retain their own orientation. Rebuild all static consumers after these struct/API
 changes. See ADR 077 and engine CELL-TEXT-DIRECTION.md for measurement and scope.
+
+## Repeated source occurrences (0.1.10 / SDK 0.16)
+
+Repeated table headers share canonical paragraph/story IDs with their original
+source. PagedView retains a preferred caret page before invalidating an exact hit
+on editing, selection or relayout. Fallback caret resolution chooses the nearest
+valid occurrence, so continuation editing does not jump to the primary header.
+All shared views render fresh immutable layout; no duplicate text is authored.
+Repeated rows do not expose row/corner resize selectors. Original geometry and
+ordinary column/property edits retain existing behavior. Native two-view editing,
+Undo and readonly qualification belongs to Typelior's viewport suite. Public engine
+struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.

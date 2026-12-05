@@ -199,3 +199,15 @@ Writer 0.1.8 uses SDK 0.14 logical row geometry for row/corner guides and exact-
 ## Cell text orientation (2026-12-05)
 
 Writer 0.1.9 consumes SDK 0.15 quarter-turn geometry for caret/selection/hit/reveal/context/IME and physical arrow navigation. goal_x retains the preferred physical cross-line coordinate: x for ordinary lines, y for rotated columns. Host dialogs/persistence remain in Typelior; no app-specific widget or CSS was added.
+
+## Repeated source occurrences (0.1.10 / SDK 0.16)
+
+Repeated table headers share canonical paragraph/story IDs with their original
+source. PagedView retains a preferred caret page before invalidating an exact hit
+on editing, selection or relayout. Fallback caret resolution chooses the nearest
+valid occurrence, so continuation editing does not jump to the primary header.
+All shared views render fresh immutable layout; no duplicate text is authored.
+Repeated rows do not expose row/corner resize selectors. Original geometry and
+ordinary column/property edits retain existing behavior. Native two-view editing,
+Undo and readonly qualification belongs to Typelior's viewport suite. Public engine
+struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.
