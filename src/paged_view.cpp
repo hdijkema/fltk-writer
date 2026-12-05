@@ -268,6 +268,13 @@ void Fl_Paged_Writer_View::Data::context(int x,int y) {
 
 // Prefer the innermost matching cell edge. Hit tolerance is in logical pixels,
 // while dimensions/constraints stay in canonical twips at every zoom/DPI.
+// A page fragment is not a logical row height. Whole-table scaling remains
+// available only when every source row has intact geometry.
+static bool fragmented_table(const LayoutResult& layout,ObjectId id) {
+    for(const auto& page:layout.pages) for(const auto& row:page.rows)
+        if(row.table==id && (row.continues_before || row.continues_after)) return true;
+    return false;
+}
 std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data::table_resize_at(int x,int y,bool prepare) const {
     if(!editable || !current() || x<canvas->x() || x>=canvas->x()+canvas->w() || y<canvas->y() || y>=canvas->y()+canvas->h()) return {};
     const auto index=std::floor((y-canvas->y()+sy-border)/(page_height()+gap));
@@ -280,11 +287,11 @@ std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data:
     double inner=std::numeric_limits<double>::max();
     const auto px=(x-rect.x)/scale();
     for(const auto& row:layout->pages[page].rows) {
-        if(row.repeated) continue; // Resize the authored row on its primary occurrence.
+        if(row.repeated || row.continues_before || row.continues_after) continue; // Resize the authored row on its primary occurrence.
         const auto bounds=row.vertical_clip.value_or(VerticalClip{row.top,row.top+row.height});
         if(bounds.bottom<=bounds.top || std::abs(bounds.bottom-row.top-row.height)>.001) continue;
         const auto& table=find_table(*layout->document,row.table);
-        const bool corner=row.row+1==table.rows && std::abs(x-(rect.x+(row.left+row.width)*scale())-3)<=5 && std::abs(y-(rect.y+(row.top+row.height)*scale())-3)<=5;
+        const bool corner=row.row+1==table.rows && !fragmented_table(*layout,table.id) && std::abs(x-(rect.x+(row.left+row.width)*scale())-3)<=5 && std::abs(y-(rect.y+(row.top+row.height)*scale())-3)<=5;
         bool edge=false;
         if(px>=row.left && px<row.left+row.width && std::abs(y-(rect.y+(row.top+row.height)*scale()))<=3)
             for(const auto& cell:layout->pages[page].cells)
@@ -470,7 +477,7 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
     if(current() && editable) {
         const auto& owner=find_story(*layout->document,paragraph_story(*layout->document,editor.selection().last.position.paragraph));
         if(owner.kind==StoryKind::table_cell) for(std::size_t page=0;page<layout->pages.size();++page) for(const auto& row:layout->pages[page].rows)
-            if(row.table==owner.owner && row.row+1==find_table(*layout->document,row.table).rows && !row.vertical_clip && !row.repeated) {
+            if(row.table==owner.owner && row.row+1==find_table(*layout->document,row.table).rows && !row.vertical_clip && !row.repeated && !row.continues_before && !row.continues_after && !fragmented_table(*layout,row.table)) {
                 const auto rect=page_rectangle(page);
                 handle=PixelRectangle{static_cast<int>(std::round(rect.x+(row.left+row.width)*scale()))+1,
                     static_cast<int>(std::round(rect.y+(row.top+row.height)*scale()))+1,6,6};
@@ -840,7 +847,7 @@ void Fl_Paged_Writer_View::distribute_rows() {
     const auto begin=range ? range->row : 0,count=range ? range->rows : table.rows;
     const auto heights=table_row_heights(*data_->layout,table.id); double tallest=0;
     for(auto r=begin;r<begin+count;++r) tallest=std::max(tallest,heights[r]);
-    auto apply=[&](Edit& edit) { for(auto r=begin;r<begin+count;++r) edit.set_table_row_height(table.id,r,{RowHeightRule::minimum,static_cast<Twips>(std::ceil(tallest))}); };
+    auto apply=[&](Edit& edit) { for(auto r=begin;r<begin+count;++r) edit.set_table_row_height(table.id,r,{RowHeightRule::minimum,static_cast<Twips>(std::ceil(tallest)),table_row_height(table,r).allow_split}); };
     Document validation(data_->session->document()->checkpoint()); validation.edit("Distribute rows",apply); (void)data_->session->preview(validation.snapshot());
     data_->session->document()->edit(state->revision,"Distribute rows",apply); data_->moved(); data_->reveal=false;
 }
@@ -1111,13 +1118,13 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
                         }
                         if(drag.kind==TableDrag::row_edge && drag.delta_y) {
                             const auto rule=table_row_height(table,drag.row).rule==RowHeightRule::exact ? RowHeightRule::exact : RowHeightRule::minimum;
-                            edit.set_table_row_height(drag.table,drag.row,{rule,static_cast<Twips>(std::llround(drag.heights[drag.row]+drag.delta_y))});
+                            edit.set_table_row_height(drag.table,drag.row,{rule,static_cast<Twips>(std::llround(drag.heights[drag.row]+drag.delta_y)),table_row_height(table,drag.row).allow_split});
                         } else if(drag.kind==TableDrag::table_corner && drag.delta_y) {
                             const auto total=std::accumulate(drag.heights.begin(),drag.heights.end(),0.); double cumulative=0; Twips previous=0;
                             for(std::size_t r=0;r<drag.heights.size();++r) {
                                 cumulative+=drag.heights[r]; const auto next=static_cast<Twips>(std::llround((total+drag.delta_y)*cumulative/total));
                                 const auto rule=table_row_height(table,r).rule==RowHeightRule::exact ? RowHeightRule::exact : RowHeightRule::minimum;
-                                edit.set_table_row_height(drag.table,r,{rule,std::max<Twips>(1,next-previous)}); previous=next;
+                                edit.set_table_row_height(drag.table,r,{rule,std::max<Twips>(1,next-previous),table_row_height(table,r).allow_split}); previous=next;
                             }
                         }
                     };

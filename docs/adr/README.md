@@ -106,3 +106,6 @@ license/API. Record measured consequences and supersede the record explicitly.
 - [ADR-073: Vertical cell alignment](073-vertical-cell-alignment.md): canonical cell ownership, complete-flow offsets and native private drafts.
 
 - [ADR-074: Row heights and clipped cell flow](074-row-heights-and-clipped-cell-flow.md): logical height rules, preserved content and shared ancestor clipping.
+
+- [ADR-082: Simple row continuations](082-simple-row-continuations.md): independent
+  cell cursors, stable source geometry, guarded recursive profiles and safe resize.

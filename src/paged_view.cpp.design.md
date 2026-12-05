@@ -228,3 +228,11 @@ See engine docs/TABLE-HEADERS.md and Typelior docs/TABLE-EDITING-PLAN.md for con
 Caret lookup returns immediately for the ordinary first occurrence or an exact
 preferred page. Only a moved preferred occurrence needs the nearest-page fallback;
 ordinary input does not acquire an unconditional scan of all document lines.
+
+## Simple row continuations (2026-12-05)
+
+Writer 0.1.12 requires SDK 0.18.0. Page pieces retain canonical paragraph/story/byte
+identity and use the existing preferred-page caret mechanism. Row handles on
+fragments and whole-table scaling on fragmented tables are suppressed to avoid
+writing physical piece sizes into source rows. Intact resize edits preserve split
+permission. See ADR 082 and engine TABLE-ROW-CONTINUATIONS.md; nested flow remains open.

@@ -115,3 +115,11 @@ See engine docs/TABLE-HEADERS.md and Typelior docs/TABLE-EDITING-PLAN.md for con
 ## Table flow and insertion increment (2026-12-05)
 
 Discover the current engine ABI in installed consumers.
+
+## Simple row continuations (2026-12-05)
+
+Writer 0.1.12 requires SDK 0.18.0. Page pieces retain canonical paragraph/story/byte
+identity and use the existing preferred-page caret mechanism. Row handles on
+fragments and whole-table scaling on fragmented tables are suppressed to avoid
+writing physical piece sizes into source rows. Intact resize edits preserve split
+permission. See ADR 082 and engine TABLE-ROW-CONTINUATIONS.md; nested flow remains open.

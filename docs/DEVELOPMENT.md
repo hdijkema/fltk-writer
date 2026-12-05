@@ -217,3 +217,9 @@ struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.
 Writer 0.1.11 requires SDK 0.17 and rebuilt static consumers for TableProperties.
 The table keep-together option remains engine-owned; no widget-side pagination
 state or additional dependency is introduced. See engine TABLE-HEADERS.md.
+
+## Simple row continuations
+
+See ADR 082 and engine docs/TABLE-ROW-CONTINUATIONS.md. Writer 0.1.12 uses SDK
+0.18.0 continuation geometry for existing hit/edit/selection and suppresses unsafe
+fragment row/corner scaling. This is a bounded profile, not full table pagination.
