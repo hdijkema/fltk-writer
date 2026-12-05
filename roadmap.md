@@ -1028,3 +1028,26 @@ Full row splitting, floating tables and broad physical-input/DPI qualification
 remain open. Text-to-table conversion is not yet implemented.
 
 See [the table plan](../typelior/docs/TABLE-EDITING-PLAN.md) for checked delivered items and explicit remaining gates.
+
+## Contextual table design and menu images
+
+Table layout and Table design are separate contextual pages, both hidden outside
+cells. Layout keeps structure, sizing and cell alignment. Design hosts the shared
+border/shading/header dialogs, five existing table presets and six appearance
+flags. Native choice/check callbacks author one revision-checked property edit;
+readonly is inert and Undo restores canonical and control state. These appearance
+flags are independent of actual repeated-header count. No new engine property is
+needed for these existing styles.
+
+Table context SVGs use fltk-toolbar MenuIcons after complete submenu construction
+and CSS application. Resolve final indices by command ID, since inserting children
+into an earlier submenu shifts later numeric positions. The adapter preserves
+original CSS text label type, native shortcuts/checks, and restores FLTK caption
+ownership before cleanup. Use the source window screen for DPI, not monitor zero.
+No application-specific ribbon CSS or custom menu painter is introduced.
+
+Floating formatting toolbar and a live draft table preview remain open; the shared
+style selector is currently a native choice, not a Word-style preview gallery.
+
+Keep fitting tables and the insertion/control increments are recorded in the
+Typelior table plan; original 1.2/1.3 completion and broader 2.2 gates remain open.

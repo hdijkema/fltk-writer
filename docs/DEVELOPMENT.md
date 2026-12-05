@@ -211,3 +211,9 @@ Repeated rows do not expose row/corner resize selectors. Original geometry and
 ordinary column/property edits retain existing behavior. Native two-view editing,
 Undo and readonly qualification belongs to Typelior's viewport suite. Public engine
 struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.
+
+## SDK 0.17 compatibility
+
+Writer 0.1.11 requires SDK 0.17 and rebuilt static consumers for TableProperties.
+The table keep-together option remains engine-owned; no widget-side pagination
+state or additional dependency is introduced. See engine TABLE-HEADERS.md.

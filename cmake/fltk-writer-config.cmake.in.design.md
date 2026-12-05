@@ -111,3 +111,7 @@ exact/auto measurement, inheritance, clipping and current qualification limits.
 Installed discovery requires SDK 0.16 for the source occurrence ABI.
 
 See engine docs/TABLE-HEADERS.md and Typelior docs/TABLE-EDITING-PLAN.md for contracts, qualification and open flow limits.
+
+## Table flow and insertion increment (2026-12-05)
+
+Discover the current engine ABI in installed consumers.
