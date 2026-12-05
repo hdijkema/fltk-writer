@@ -195,3 +195,17 @@ Forward vertical alignment through TextEditor after the read-only guard, clear n
 ## Row heights (2026-12-04)
 
 Forward row commands through TextEditor. Consume final visible_vertical_bounds for nested cell/context/gutter/separator hits, grid/text selection overlays, caret/IME placement, reveal and vertical navigation. Fully clipped content stays editable logically but paints no out-of-cell caret; changed line clips participate in incremental ink comparison. Reuse shared geometry instead of a widget-specific clipping model.
+
+## Table sections 1.2/1.3: sizing and cell geometry
+
+Generalize column gesture state to table resizing: real row boundaries and visible bottom-right corner use guide-only feedback, Escape/focus/stale cancellation, private preview and expected-revision release. Whole resizing preserves ratios/row rules, clips no data and becomes physical on an explicit width change. Row distribution uses the tallest selected measured row; content/window fitting uses canonical shaping or percent parent width. Existing gutter/context/caret behavior remains independent.
+
+
+## Table appearance extension
+
+Border-only layout changes invalidate affected cached tile rectangles, including stroke width. Row/corner sizing and content/window fitting preflight immutable copies before revision-checked edits.
+
+
+## Sizing/appearance qualification
+
+The corner handle is a retained transient PixelRectangle, recomputed with selection/current-layout/readonly/scroll changes. Both its old and new rectangle damage independently of text-selection overlays. Drawing no longer introduces an untracked out-of-cell frame. Native partial/full captures verify insertion, removal, history and paint-only changes.

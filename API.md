@@ -422,3 +422,20 @@ remains logically editable; it cannot paint an out-of-cell caret or steal a hit
 outside its clipped ancestor. Clip changes participate in incremental ink matching.
 Hosts own units, property drafts and menus. Rebuild/reinstall all static clients
 and bundled SDK headers/archives. See ADR 074 for validation and limits.
+
+
+## Writer 0.1.8: table sizing and appearance
+
+SDK 0.14 provides logical row geometry, parent-relative widths, physical cell
+margins and shared border/shading styles. Rebuild all static clients. Paged view
+row-edge/bottom-right-corner gestures retain only guide state until release;
+Escape/focus/readonly/stale changes cancel. Release preflights a private snapshot
+and publishes one revision-checked edit. Existing column interaction shares that
+path. No gesture state is authored or persisted by the widget.
+
+`distribute_rows()` sets selected rows, otherwise the table, to a minimum matching
+the tallest resolved row. `auto_fit_table(true)` measures content using exact
+session fonts; false selects parent-relative 100% width. Both require a current
+editable table view, preflight before publication and form one Undo. Host controls
+own numerical units, palettes and private property dialogs. Border-only changes
+invalidate canonical stroke rectangles even when glyph geometry is unchanged.

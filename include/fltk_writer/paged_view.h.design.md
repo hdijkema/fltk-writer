@@ -95,3 +95,7 @@ align_cells_vertically(CellVerticalAlignment) is a reusable view command for sel
 ## Row heights (2026-12-04)
 
 set_row_height(TableRowHeight) forwards a selected logical row/caret-cell scope in one history step. Read-only views reject. Host controls retain policy and unit conversion.
+
+## Table sections 1.2/1.3: sizing and cell geometry
+
+Reusable distribute_rows and auto_fit_table commands guard readonly, require current geometry, preflight privately and publish one history edit. They use canonical heights, fonts and parent extents.

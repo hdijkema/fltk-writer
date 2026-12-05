@@ -97,3 +97,7 @@ Writer 0.1.6 requires engine 0.12.0 for Story alignment metadata/API. Reinstall 
 ## Row heights (2026-12-04)
 
 Writer 0.1.7 requires SDK 0.13 for row properties/clip geometry. Rebuild and reinstall bundled engine headers/archives with the writer.
+
+## Table sections 1.2/1.3: sizing and cell geometry
+
+Writer 0.1.8 requires SDK 0.14 and reinstall of bundled SDK headers/archives.

@@ -82,6 +82,11 @@ public:
     void align_cells_vertically(turjan::CellVerticalAlignment alignment);
     // Selected logical rows, otherwise caret cell rows; one Undo, readonly rejects.
     void set_row_height(turjan::TableRowHeight height);
+    // Current selected rows (or table): minimum equal to their tallest resolved row.
+    // Current table content fit/window fit: intrinsic canonical fonts or parent width.
+    // All commands are readonly-checked, preflighted and one atomic Undo.
+    void distribute_rows();
+    void auto_fit_table(bool contents);
     void copy_selection(int clipboard = 1);
     void cut_selection(int clipboard = 1);
     void paste(int clipboard = 1); // FLTK delivers FL_PASTE to the owned canvas.

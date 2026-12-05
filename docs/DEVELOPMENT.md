@@ -189,3 +189,8 @@ remains logically editable; it cannot paint an out-of-cell caret or steal a hit
 outside its clipped ancestor. Clip changes participate in incremental ink matching.
 Hosts own units, property drafts and menus. Rebuild/reinstall all static clients
 and bundled SDK headers/archives. See ADR 074 for validation and limits.
+
+
+## Table sizing and appearance (2026-12-04)
+
+Writer 0.1.8 uses SDK 0.14 logical row geometry for row/corner guides and exact-font preflight. Existing PagedView owns transient gesture state; Turjan owns all authored widths/heights/margins/appearance. Typelior owns property dialogs and persistence. No widget-specific style data enters the document.

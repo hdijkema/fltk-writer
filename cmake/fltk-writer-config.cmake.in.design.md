@@ -92,3 +92,7 @@ Installed discovery requires engine 0.12.0; static consumers must rebuild for th
 ## Row heights (2026-12-04)
 
 Installed discovery requires SDK 0.13 for coherent public layouts and new symbols; no extra framework or runtime dependency.
+
+## Table sections 1.2/1.3: sizing and cell geometry
+
+Discover coherent SDK 0.14 for the new model/layout API.
