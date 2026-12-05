@@ -1,4 +1,4 @@
-# C++ component API — experimental 0.1
+# C++ component API - experimental 0.1.9
 
 Current repository boundary (2026-11-29): canonical engine implementation now lives
 in turjan-docengine. This repository owns native widgets and temporary engine
@@ -439,3 +439,19 @@ session fonts; false selects parent-relative 100% width. Both require a current
 editable table view, preflight before publication and form one Undo. Host controls
 own numerical units, palettes and private property dialogs. Border-only changes
 invalidate canonical stroke rectangles even when glyph geometry is unchanged.
+
+
+## Writer 0.1.9: cell text orientation
+
+Requires SDK 0.15. Native Cell properties is a host workflow; standalone consumers
+can author `Edit::set_cell_text_direction` through their shared Document. Paged view
+uses canonical projection for caret/selection, reveal, keyboard context and IME
+placement. Up/down follows the text axis of a rotated paragraph; left/right follows
+its neighboring text column while retaining the preferred physical inline position.
+Mixed style/rotation paint invalidates old/new ink without a full document refresh.
+
+Embedding hosts drawing annotations must project raw line/run/caret coordinates
+with the engine helpers. Input still returns logical UTF-8 positions and the exact
+layout snapshot; no rotated text copy or second document model exists. Nested tables
+retain their own orientation. Rebuild all static consumers after these struct/API
+changes. See ADR 077 and engine CELL-TEXT-DIRECTION.md for measurement and scope.

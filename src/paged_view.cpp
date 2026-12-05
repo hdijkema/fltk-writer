@@ -46,7 +46,7 @@ struct Overlay {
 // Compare paint inputs, not paragraph IDs/byte positions: editing an earlier line
 // can change logical offsets without changing the pixels of a later line.
 bool same_ink(const LineBox& a, const LineBox& b) {
-    if (a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.vertical_clip != b.vertical_clip || a.runs.size() != b.runs.size()) return false;
+    if (a.rotation != b.rotation || a.horizontal_clip != b.horizontal_clip || a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.vertical_clip != b.vertical_clip || a.runs.size() != b.runs.size()) return false;
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
@@ -455,12 +455,12 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
             if (const auto hit = caret()) {
                 const auto& line = layout->pages[hit->page].lines[hit->line];
                 const auto rect = page_rectangle(hit->page);
-                const int x = static_cast<int>(std::round(rect.x + line.carets[hit->stop].x * scale()));
-                const auto bounds=visible_vertical_bounds(line);
-                const int y = static_cast<int>(std::round(rect.y + bounds.top * scale()));
-                const int height = std::max(0, static_cast<int>(std::ceil((bounds.bottom-bounds.top) * scale())));
-                if (blink && collapsed && height>0) next.push_back({{x, y, 1, height+(line.vertical_clip ? 0 : 1)}, true, hit->page});
-                fl_set_spot(FL_HELVETICA, height, x, y + height, 1, height, canvas->window());
+                const auto caret=caret_rectangle(line,hit->stop);
+                const int x=static_cast<int>(std::round(rect.x+caret.x*scale())),y=static_cast<int>(std::round(rect.y+caret.y*scale()));
+                const int width=std::max(1,static_cast<int>(std::ceil(caret.width*scale()))),height=std::max(1,static_cast<int>(std::ceil(caret.height*scale())));
+                const bool visible=line.rotation.direction==CellTextDirection::horizontal ? caret.height>0 : caret.width>0;
+                if(blink && collapsed && visible) next.push_back({{x,y,width,height},true,hit->page});
+                fl_set_spot(FL_HELVETICA,std::max(1,static_cast<int>(std::ceil(line.height*scale()))),x,y+height,width,height,canvas->window());
             }
         }
     }
@@ -602,13 +602,11 @@ void Fl_Paged_Writer_View::Data::ensure_caret() {
     if (!hit) return;
     const auto& line = layout->pages[hit->page].lines[hit->line];
     const auto rect = view.page_rectangle(hit->page);
-    const double x = rect.x + line.carets[hit->stop].x * scale();
-    const auto bounds=visible_vertical_bounds(line);
-    const double y = rect.y + bounds.top * scale();
-    const auto height=(bounds.bottom-bounds.top)*scale();
+    const auto caret=caret_rectangle(line,hit->stop);
+    const double x=rect.x+caret.x*scale(),y=rect.y+caret.y*scale(),height=caret.height*scale(),width=caret.width*scale();
     double nx = sx, ny = sy;
     if (x < canvas->x() + 8) nx -= canvas->x() + 8 - x;
-    if (x > canvas->x() + canvas->w() - 8) nx += x - (canvas->x() + canvas->w() - 8);
+    if (x+width > canvas->x() + canvas->w() - 8) nx += x+width - (canvas->x() + canvas->w() - 8);
     if (y < canvas->y() + 8) ny -= canvas->y() + 8 - y;
     if (y + height > canvas->y() + canvas->h() - 8)
         ny += y + height - (canvas->y() + canvas->h() - 8);
@@ -626,6 +624,34 @@ void Fl_Paged_Writer_View::Data::moved() {
 // remains available while layout is pending. No stale line geometry is consumed.
 void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
     Fl::compose_reset(); editor.break_group();
+    if(current()) if(const auto active=caret()) {
+        const auto& line=layout->pages[active->page].lines[active->line];
+        if(line.rotation.direction!=CellTextDirection::horizontal) {
+            const bool clockwise=line.rotation.direction==CellTextDirection::clockwise;
+            if(key==FL_Up || key==FL_Down) {
+                const int direction=(key==FL_Down)==clockwise ? 1 : -1;
+                if(control) editor.move_word(direction,extend); else editor.move_horizontal(direction,extend);
+                goal_x.reset(); moved(); return;
+            }
+            if(key==FL_Left || key==FL_Right) {
+                const auto point=line_point(line,line.carets[active->stop].x,line.top+line.height/2);
+                if(!goal_x) goal_x=point.y;
+                double nearest=std::numeric_limits<double>::max(); std::optional<Hit> target;
+                for(const auto& candidate:layout->pages[active->page].lines) {
+                    if(candidate.story!=line.story || &candidate==&line) continue;
+                    const auto box=line_bounds(candidate); if(box.width<=0) continue;
+                    const auto distance=box.x+box.width/2-point.x;
+                    if((key==FL_Left && distance>=-.001) || (key==FL_Right && distance<=.001) || std::abs(distance)>=nearest) continue;
+                    nearest=std::abs(distance); target=hit_test(*layout,active->page,box.x+box.width/2,*goal_x);
+                }
+                if(target) {
+                    const auto range=editor.selection(); editor.select({extend ? range.first : Anchor{target->at},{target->at}});
+                    moved(); caret_hint=target; update_overlays();
+                }
+                return;
+            }
+        }
+    }
     if (key == FL_Left || key == FL_Right) {
         if (control) editor.move_word(key == FL_Left ? -1 : 1, extend);
         else editor.move_horizontal(key == FL_Left ? -1 : 1, extend);
@@ -649,11 +675,12 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
             at = {line.paragraph, key == FL_Home ? line.first : line.last};
             goal_x.reset();
         } else {
-            if (!goal_x) goal_x = line.carets[hit->stop].x;
+            if (!goal_x) goal_x = line_point(line,line.carets[hit->stop].x,line.top).x;
             // Follow physical vertical position and the preferred column, rather
             // than row-major storage (which would jump sideways between cells).
             const double stride = layout->document->page.height + gap / scale();
-            const double origin = hit->page * stride + line.top + line.height / 2;
+            const auto physical=line_bounds(line);
+            const double origin = hit->page * stride + physical.y + physical.height / 2;
             double nearest = std::numeric_limits<double>::max();
             std::optional<Hit> target;
             for (std::size_t page = 0; page < layout->pages.size(); ++page) {
@@ -1112,7 +1139,8 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
                     const auto visible=visible_vertical_bounds(*cell); if(visible.bottom<=visible.top) return 1;
                     if(y<=visible.top || y>=visible.bottom) y=(visible.top+visible.bottom)/2;
                 }
-                data.context(static_cast<int>(rect.x+line.left*data.scale()),static_cast<int>(rect.y+y*data.scale()));
+                const auto caret=caret_rectangle(line,hit->stop);
+                data.context(static_cast<int>(rect.x+caret.x*data.scale()),static_cast<int>(rect.y+y*data.scale()));
             }
             return 1;
         }

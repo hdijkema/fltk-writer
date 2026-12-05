@@ -209,3 +209,12 @@ Border-only layout changes invalidate affected cached tile rectangles, including
 ## Sizing/appearance qualification
 
 The corner handle is a retained transient PixelRectangle, recomputed with selection/current-layout/readonly/scroll changes. Both its old and new rectangle damage independently of text-selection overlays. Drawing no longer introduces an untracked out-of-cell frame. Native partial/full captures verify insertion, removal, history and paint-only changes.
+
+
+## Cell text orientation (SDK 0.15 / writer 0.1.9)
+
+Direct cell paragraph flows retain horizontal glyph/cluster shaping and a canonical
+quarter-turn frame. Projection drives ink, hit/selection/caret, navigation and PDF;
+nested tables keep independent direction. Host Cell properties uses private drafts
+and conditional v17 complete ID records. See engine CELL-TEXT-DIRECTION.md for
+exact/auto measurement, inheritance, clipping and current qualification limits.

@@ -194,3 +194,8 @@ and bundled SDK headers/archives. See ADR 074 for validation and limits.
 ## Table sizing and appearance (2026-12-04)
 
 Writer 0.1.8 uses SDK 0.14 logical row geometry for row/corner guides and exact-font preflight. Existing PagedView owns transient gesture state; Turjan owns all authored widths/heights/margins/appearance. Typelior owns property dialogs and persistence. No widget-specific style data enters the document.
+
+
+## Cell text orientation (2026-12-05)
+
+Writer 0.1.9 consumes SDK 0.15 quarter-turn geometry for caret/selection/hit/reveal/context/IME and physical arrow navigation. goal_x retains the preferred physical cross-line coordinate: x for ordinary lines, y for rotated columns. Host dialogs/persistence remain in Typelior; no app-specific widget or CSS was added.
