@@ -15,8 +15,8 @@ SDK 0.18.3 keeps source cell cursors across pages of consecutive complete logica
 rows. Every connected row must opt in, use auto/minimum height and fit fresh;
 outer flows remain horizontal/top-aligned. Candidate planning is pure: terminal
 owners must fit their slot, with growth allowed only in the candidate's final row.
-A shorter candidate can move an earlier terminal owner to that position. Remaining
-owners consume fitting prefixes or defer a kept unit until a later row group.
+A shorter candidate can move an earlier terminal owner to that position. Every unfinished active
+owner must consume a legal prefix; otherwise a different row-group cut is tried.
 
 Each canonical owner occurs once on a page; original row/rows and continuation
 flags identify it. Child bands/headers reuse existing emission and parent caret
@@ -41,3 +41,10 @@ For column dragging on a continued spanning owner, the visible logical row under
 the pointer resolves the full width. Using the off-page owner-start row would omit
 neighboring columns and author an incorrect reduced extent. Native tests require
 the full total width after each release, not merely nonempty preferences.
+
+First-prefix reservation uses real keep constraints for owners starting in the
+first logical row. This avoids orphaning an original header before a kept spanning
+paragraph. A frame's measured height alone is not sufficient reservation.
+
+The separator boundary includes the last visible row bottom; native qualification
+checks exact-frame-edge dragging as well as interior hits.

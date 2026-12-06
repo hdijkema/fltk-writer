@@ -250,3 +250,6 @@ For column dragging on a continued spanning owner, the visible logical row under
 the pointer resolves the full width. Using the off-page owner-start row would omit
 neighboring columns and author an incorrect reduced extent. Native tests require
 the full total width after each release, not merely nonempty preferences.
+
+The logical-row containment includes the bottom edge accepted by separator hits.
+This prevents falling back to an off-page owner row at the exact page-frame edge.

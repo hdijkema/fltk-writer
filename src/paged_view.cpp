@@ -344,7 +344,7 @@ std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data:
         // widths from the logical row physically under this separator hit.
         const auto py=(y-rect.y)/scale();
         for(const auto& logical:layout->pages[page].rows)
-            if(logical.table==cell.table && logical.row>=cell.row && logical.row<cell.row+cell.rows && py>=logical.top && py<logical.top+logical.height) { row=logical.row; break; }
+            if(logical.table==cell.table && logical.row>=cell.row && logical.row<cell.row+cell.rows && py>=logical.top && py<=logical.top+logical.height) { row=logical.row; break; }
         smallest=cell.width;
     }
     // Hover only needs the hit. Materialize widths and walk nested constraints
