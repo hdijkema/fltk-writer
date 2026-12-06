@@ -272,7 +272,7 @@ void Fl_Paged_Writer_View::Data::context(int x,int y) {
 // available only when every source row has intact geometry.
 static bool fragmented_table(const LayoutResult& layout,ObjectId id) {
     for(const auto& page:layout.pages) for(const auto& row:page.rows)
-        if(row.table==id && (row.continues_before || row.continues_after)) return true;
+        if(row.table==id && (row.continues_before || row.continues_after || row.source_height>0)) return true;
     return false;
 }
 std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data::table_resize_at(int x,int y,bool prepare) const {
@@ -287,7 +287,7 @@ std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data:
     double inner=std::numeric_limits<double>::max();
     const auto px=(x-rect.x)/scale();
     for(const auto& row:layout->pages[page].rows) {
-        if(row.repeated || row.continues_before || row.continues_after) continue; // Resize the authored row on its primary occurrence.
+        if(row.repeated || row.continues_before || row.continues_after || row.source_height>0) continue; // Resize the authored row on its primary occurrence.
         const auto bounds=row.vertical_clip.value_or(VerticalClip{row.top,row.top+row.height});
         if(bounds.bottom<=bounds.top || std::abs(bounds.bottom-row.top-row.height)>.001) continue;
         const auto& table=find_table(*layout->document,row.table);
@@ -339,7 +339,13 @@ std::optional<Fl_Paged_Writer_View::Data::TableDrag> Fl_Paged_Writer_View::Data:
         if(cell.column+cell.columns>=table.columns) continue;
         result=TableDrag{layout,table.id,cell.column+cell.columns-1,page,{},x,edge,cell.top,cell.top+cell.height};
         result->horizontal_sign=table.properties.right_to_left ? -1 : 1;
-        row=cell.row; smallest=cell.width;
+        row=cell.row;
+        // A continued spanning owner starts on an earlier source row. Resolve
+        // widths from the logical row physically under this separator hit.
+        const auto py=(y-rect.y)/scale();
+        for(const auto& logical:layout->pages[page].rows)
+            if(logical.table==cell.table && logical.row>=cell.row && logical.row<cell.row+cell.rows && py>=logical.top && py<logical.top+logical.height) { row=logical.row; break; }
+        smallest=cell.width;
     }
     // Hover only needs the hit. Materialize widths and walk nested constraints
     // once on mouse-down, never on every mouse move over a large document.

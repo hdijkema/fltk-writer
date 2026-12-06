@@ -236,3 +236,17 @@ identity and use the existing preferred-page caret mechanism. Row handles on
 fragments and whole-table scaling on fragmented tables are suppressed to avoid
 writing physical piece sizes into source rows. Intact resize edits preserve split
 permission. See ADR 082 and engine TABLE-ROW-CONTINUATIONS.md; nested flow remains open.
+
+## Connected span compatibility (writer 0.1.13)
+
+SDK 0.18.3 supplies whole-row span pages. source_height marks flowed row geometry
+whose physical height must not become an authored row size through row/corner
+handles. Existing canonical source hit/edit and independent column resize remain
+shared. No new widget, ABI or checkpoint is introduced. See ADR 085.
+
+Nonfinal span pages fill available space through the last flexible row; final
+pages grow only for terminal tails. First-group reservation remains minimal.
+For column dragging on a continued spanning owner, the visible logical row under
+the pointer resolves the full width. Using the off-page owner-start row would omit
+neighboring columns and author an incorrect reduced extent. Native tests require
+the full total width after each release, not merely nonempty preferences.

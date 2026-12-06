@@ -114,3 +114,5 @@ license/API. Record measured consequences and supersede the record explicitly.
   successor starts/tails, bounded chain relaxation and unchanged source identity.
 
 Nested row-band continuation: see [ADR 084](084-nested-row-band-continuations.md). SDK 0.18.2 reuses writer 0.1.12 geometry/input paths; rebuild static consumers.
+
+- [ADR 085: Connected vertical-span pages](085-connected-vertical-span-pages.md): whole logical rows, canonical owner cursors and safe physical handles.

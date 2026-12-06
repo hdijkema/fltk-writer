@@ -232,3 +232,10 @@ libraries provide the behavior. See ADR 083 and engine TABLE-ROW-CONTINUATIONS.m
 Native linked-row edit/Undo cases live in Typelior tests/viewport/row_fragments.cpp.
 
 Nested row-band continuation: see [ADR 084](adr/084-nested-row-band-continuations.md). SDK 0.18.2 reuses writer 0.1.12 geometry/input paths; rebuild static consumers.
+
+## Connected span compatibility (writer 0.1.13)
+
+SDK 0.18.3 supplies whole-row span pages. source_height marks flowed row geometry
+whose physical height must not become an authored row size through row/corner
+handles. Existing canonical source hit/edit and independent column resize remain
+shared. No new widget, ABI or checkpoint is introduced. See ADR 085.
