@@ -230,3 +230,5 @@ SDK 0.18.1 extends direct cell continuation to keep-with-next chains without an
 ABI change. Writer 0.1.12 needs no new input/render path; rebuilt static SDK
 libraries provide the behavior. See ADR 083 and engine TABLE-ROW-CONTINUATIONS.md.
 Native linked-row edit/Undo cases live in Typelior tests/viewport/row_fragments.cpp.
+
+Nested row-band continuation: see [ADR 084](adr/084-nested-row-band-continuations.md). SDK 0.18.2 reuses writer 0.1.12 geometry/input paths; rebuild static consumers.

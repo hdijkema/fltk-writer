@@ -112,3 +112,5 @@ license/API. Record measured consequences and supersede the record explicitly.
 
 - [ADR-083: Cell paragraph keep chains](083-cell-paragraph-keep-chains.md): feasible
   successor starts/tails, bounded chain relaxation and unchanged source identity.
+
+Nested row-band continuation: see [ADR 084](084-nested-row-band-continuations.md). SDK 0.18.2 reuses writer 0.1.12 geometry/input paths; rebuild static consumers.
