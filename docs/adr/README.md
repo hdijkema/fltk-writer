@@ -118,3 +118,5 @@ Nested row-band continuation: see [ADR 084](084-nested-row-band-continuations.md
 - [ADR 085: Connected vertical-span pages](085-connected-vertical-span-pages.md): whole logical rows, canonical owner cursors and safe physical handles.
 
 Per-fragment vertical cell alignment: see [ADR 086](086-fragment-cell-vertical-alignment.md). SDK 0.18.4 reuses writer 0.1.13 geometry/input paths.
+
+[ADR 087: Tall rows inside spans](087-tall-rows-inside-spans.md): reuse the existing fragment contract with SDK 0.18.5.
