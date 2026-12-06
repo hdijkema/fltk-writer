@@ -123,3 +123,11 @@ identity and use the existing preferred-page caret mechanism. Row handles on
 fragments and whole-table scaling on fragmented tables are suppressed to avoid
 writing physical piece sizes into source rows. Intact resize edits preserve split
 permission. See ADR 082 and engine TABLE-ROW-CONTINUATIONS.md; nested flow remains open.
+
+## Cell options increment (2026-12-07)
+
+Writer 0.1.14 requires SDK 0.19.0 after its public model/layout extension. All
+static consumers rebuild. same_ink compares derived PlacedRun.inline_scale as a
+paint input, so fit-only changes invalidate retained tiles. Existing cell source,
+selection/context APIs and FLTK widget/theme ownership remain unchanged.
+See ADR 088 for native fit semantics and interoperability limits.

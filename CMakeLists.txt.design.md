@@ -135,3 +135,11 @@ SDK 0.18.3 supplies whole-row span pages. source_height marks flowed row geometr
 whose physical height must not become an authored row size through row/corner
 handles. Existing canonical source hit/edit and independent column resize remain
 shared. No new widget, ABI or checkpoint is introduced. See ADR 085.
+
+## Cell options increment (2026-12-07)
+
+Writer 0.1.14 requires SDK 0.19.0 after its public model/layout extension. All
+static consumers rebuild. same_ink compares derived PlacedRun.inline_scale as a
+paint input, so fit-only changes invalidate retained tiles. Existing cell source,
+selection/context APIs and FLTK widget/theme ownership remain unchanged.
+See ADR 088 for native fit semantics and interoperability limits.

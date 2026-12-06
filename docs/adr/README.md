@@ -120,3 +120,5 @@ Nested row-band continuation: see [ADR 084](084-nested-row-band-continuations.md
 Per-fragment vertical cell alignment: see [ADR 086](086-fragment-cell-vertical-alignment.md). SDK 0.18.4 reuses writer 0.1.13 geometry/input paths.
 
 [ADR 087: Tall rows inside spans](087-tall-rows-inside-spans.md): reuse the existing fragment contract with SDK 0.18.5.
+
+[ADR 088: Cell options and default margins](088-cell-options-and-default-margins.md): SDK 0.19.0, writer 0.1.14 and conditional host checkpoint v21.

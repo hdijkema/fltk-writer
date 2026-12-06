@@ -50,7 +50,7 @@ bool same_ink(const LineBox& a, const LineBox& b) {
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
-        if (x.x != y.x || x.baseline_shift != y.baseline_shift || x.shaped.size != y.shaped.size ||
+        if (x.inline_scale != y.inline_scale || x.x != y.x || x.baseline_shift != y.baseline_shift || x.shaped.size != y.shaped.size ||
             x.style != y.style ||
             x.shaped.face.bytes().data() != y.shaped.face.bytes().data() ||
             x.shaped.face.index() != y.shaped.face.index() ||

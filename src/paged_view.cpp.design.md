@@ -253,3 +253,11 @@ the full total width after each release, not merely nonempty preferences.
 
 The logical-row containment includes the bottom edge accepted by separator hits.
 This prevents falling back to an off-page owner row at the exact page-frame edge.
+
+## Cell options increment (2026-12-07)
+
+Writer 0.1.14 requires SDK 0.19.0 after its public model/layout extension. All
+static consumers rebuild. same_ink compares derived PlacedRun.inline_scale as a
+paint input, so fit-only changes invalidate retained tiles. Existing cell source,
+selection/context APIs and FLTK widget/theme ownership remain unchanged.
+See ADR 088 for native fit semantics and interoperability limits.
