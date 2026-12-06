@@ -239,3 +239,5 @@ SDK 0.18.3 supplies whole-row span pages. source_height marks flowed row geometr
 whose physical height must not become an authored row size through row/corner
 handles. Existing canonical source hit/edit and independent column resize remain
 shared. No new widget, ABI or checkpoint is introduced. See ADR 085.
+
+Per-fragment vertical cell alignment: see [ADR 086](adr/086-fragment-cell-vertical-alignment.md). SDK 0.18.4 reuses writer 0.1.13 geometry/input paths.
