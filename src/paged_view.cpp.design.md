@@ -272,3 +272,12 @@ No authored state, geometry, paint cache or command/history model is added.
 Typelior's installed two-window regression covers both rotations, reverse arrows,
 Shift, zoom and source immutability. Incomplete synthetic event payloads were a
 separate host-test cause; production compose/key handling is unchanged.
+
+## Document and mixed-block selection (writer 0.3)
+
+Public select_all and Ctrl+A call the engine's select_document, including from
+inside a cell. Pointer/Shift selection may cross structural stories through the
+engine's mixed scope; same-table rectangular cell dragging remains separate.
+Overlays choose the BlockSelection geometry overload, retaining cached document
+ink and theme contrast. Arrow collapse uses source order, not a stale physical goal.
+No host-specific document traversal or copied text buffer is introduced.

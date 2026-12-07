@@ -457,8 +457,10 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
         const auto range = editor.selection();
         const bool collapsed = range.first.position.paragraph == range.last.position.paragraph &&
             range.first.position.byte_offset == range.last.position.byte_offset;
-        if (!grid && !collapsed) {
-            for (const auto& box : selection_boxes(*layout, range)) {
+        const auto blocks=editor.block_selection();
+        if (!grid && (!collapsed || blocks)) {
+            const auto boxes=blocks ? selection_boxes(*layout,*blocks) : selection_boxes(*layout, range);
+            for (const auto& box : boxes) {
                 const auto rect = page_rectangle(box.page);
                 next.push_back({{static_cast<int>(std::round(rect.x + box.x * scale())),
                     static_cast<int>(std::round(rect.y + box.y * scale())),
@@ -474,13 +476,13 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
                 const int x=static_cast<int>(std::round(rect.x+caret.x*scale())),y=static_cast<int>(std::round(rect.y+caret.y*scale()));
                 const int width=std::max(1,static_cast<int>(std::ceil(caret.width*scale()))),height=std::max(1,static_cast<int>(std::ceil(caret.height*scale())));
                 const bool visible=line.rotation.direction==CellTextDirection::horizontal ? caret.height>0 : caret.width>0;
-                if(blink && collapsed && visible) next.push_back({{x,y,width,height},true,hit->page});
+                if(blink && collapsed && !blocks && visible) next.push_back({{x,y,width,height},true,hit->page});
                 fl_set_spot(FL_HELVETICA,std::max(1,static_cast<int>(std::ceil(line.height*scale()))),x,y+height,width,height,canvas->window());
             }
         }
     }
     std::optional<PixelRectangle> handle;
-    if(current() && editable) {
+    if(current() && editable && !editor.block_selection()) {
         const auto& owner=find_story(*layout->document,paragraph_story(*layout->document,editor.selection().last.position.paragraph));
         if(owner.kind==StoryKind::table_cell) for(std::size_t page=0;page<layout->pages.size();++page) for(const auto& row:layout->pages[page].rows)
             if(row.table==owner.owner && row.row+1==find_table(*layout->document,row.table).rows && !row.vertical_clip && !row.repeated && !row.continues_before && !row.continues_after && !fragmented_table(*layout,row.table)) {
@@ -650,6 +652,10 @@ void Fl_Paged_Writer_View::Data::moved() {
 // remains available while layout is pending. No stale line geometry is consumed.
 void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
     Fl::compose_reset(); editor.break_group();
+    if(editor.block_selection() && !extend) {
+        editor.move_horizontal(key==FL_Left || key==FL_Up || key==FL_Home ? -1 : 1);
+        goal_x.reset(); moved(); return;
+    }
     if(current()) if(const auto active=caret()) {
         const auto& line=layout->pages[active->page].lines[active->line];
         if(line.rotation.direction!=CellTextDirection::horizontal) {
@@ -726,15 +732,11 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
             }
             if (!target) return;
             hit = target;
-            if (extend && paragraph_story(*layout->document, range.first.position.paragraph) !=
-                paragraph_story(*layout->document, hit->at.paragraph)) return;
             at = hit->at;
             editor.select({extend ? range.first : Anchor{at}, {at}});
             moved(); caret_hint = hit; update_overlays(); return;
         }
     }
-    if (extend && paragraph_story(*session->document()->snapshot(), range.first.position.paragraph) !=
-        paragraph_story(*session->document()->snapshot(), at.paragraph)) return;
     editor.select({extend ? range.first : Anchor{at}, {at}});
     moved();
 }
@@ -771,7 +773,7 @@ void Fl_Paged_Writer_View::pending_label(std::string text) {
     if (!data_->layout) data_->canvas->redraw();
 }
 void Fl_Paged_Writer_View::focus_editor() { data_->canvas->take_focus(); }
-void Fl_Paged_Writer_View::select_all() { data_->editor.select_all(); data_->moved(); }
+void Fl_Paged_Writer_View::select_all() { data_->editor.select_document(); data_->goal_x.reset(); data_->moved(); }
 void Fl_Paged_Writer_View::insert_text(std::string_view text) {
     if (!data_->editable) throw std::logic_error("View is read-only");
     data_->editor.insert(text); data_->moved();
@@ -1195,7 +1197,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             if (control && key == 'c') { data.view.copy_selection(); return 1; }
             if (control && key == 'x') { data.view.cut_selection(); return 1; }
             if (control && key == 'v') { data.view.paste(); return 1; }
-            if (control && key == 'a') { data.editor.select_all(); data.moved(); return 1; }
+            if (control && key == 'a') { data.view.select_all(); return 1; }
             if (data.editable && control && (key == 'z' || key == 'y')) {
                 data.editor.break_group(); Fl::compose_reset();
                 data.editor.clear_typing_format();
@@ -1250,8 +1252,6 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             }
             data.cell_dragging=false; data.cell_drag_kind=TableSelectionKind::cells;
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
-                if (Fl::event_state(FL_SHIFT) && paragraph_story(*data.layout->document, data.editor.selection().first.position.paragraph) !=
-                    paragraph_story(*data.layout->document, hit->at.paragraph)) return 1;
                 data.drag_anchor = {hit->at}; data.dragging = true;
                 data.view.select({Fl::event_state(FL_SHIFT) ? data.editor.selection().first : data.drag_anchor, data.drag_anchor});
                 data.drag_anchor = data.editor.selection().first;
@@ -1268,7 +1268,6 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
                 if(anchor.kind==StoryKind::table_cell && target.kind==StoryKind::table_cell && anchor.owner==target.owner && (anchor.id!=target.id || data.cell_dragging)) {
                     data.view.select_cells(anchor.owner,anchor.id,target.id,data.cell_drag_kind); data.cell_dragging=true; return 1;
                 }
-                if(anchor.id!=target.id) return 1;
                 data.view.select({data.drag_anchor, {hit->at}});
                 data.caret_hint = hit;
                 data.update_overlays();

@@ -106,3 +106,11 @@ select(range) still requires current geometry and changes only the view's
 selection/reveal metadata. It now explicitly clears any preceding physical
 arrow-navigation goal, so the next across-line movement begins at the placed
 caret. Other views, authored snapshots and history remain unchanged.
+
+## Select All scope (0.3)
+
+The widget Select All command means the whole main document, including nested
+tables and intervening paragraphs. The editor's legacy scoped select_all remains
+available explicitly to embedding callers. Mixed block selection metadata is
+queried through editor().block_selection(); ordinary selection() retains the
+pointer endpoints. All operations stay on the owner thread.

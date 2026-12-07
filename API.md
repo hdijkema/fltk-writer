@@ -473,3 +473,14 @@ struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.
 Writer 0.1.11 requires SDK 0.17 and rebuilt static consumers for TableProperties.
 The table keep-together option remains engine-owned; no widget-side pagination
 state or additional dependency is introduced. See engine TABLE-HEADERS.md.
+
+## Mixed selection (writer 0.3 / SDK 0.22)
+
+Fl_Paged_Writer_View::select_all and Ctrl+A select the whole main story even when
+the caret is in a cell. Pointer/Shift endpoints can cross tables and paragraphs;
+editor().block_selection() exposes common-story structural bounds. Boundary tables
+are whole structure, paragraph bytes remain exact. Ordinary selection() reports
+pointer endpoints and may therefore project different child stories; it is not a
+single cross-story LiveRange. Canonical boxes drive themed selection paint.
+Selection is view-local and source/PDF content is unchanged. Readonly allows
+selection/copy but rejects replacement. See ADR 098 for scope and limits.

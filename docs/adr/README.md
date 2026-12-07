@@ -140,3 +140,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 [ADR 093: bounded headless DOCX interchange](093-docx-interchange-component.md): optional `turjan::docx` reusing pinned MIT pugixml/miniz, strict-by-default coverage reports, bounded packages and host-owned file policy.
 
 - [097: DOCX outline and private preservation](097-docx-outline-and-private-preservation.md).
+
+- [098: Mixed block selection](098-mixed-block-selection.md).
