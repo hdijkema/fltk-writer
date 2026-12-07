@@ -132,3 +132,5 @@ Per-fragment vertical cell alignment: see [ADR 086](086-fragment-cell-vertical-a
 - [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
 
 See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.
+
+[ADR 091: DOCX compatibility corpora](091-docx-compatibility-corpora.md): reuse pinned, provenance-qualified cases with separate schema, semantic, visual and editing measurements.

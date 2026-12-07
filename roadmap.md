@@ -1074,3 +1074,11 @@ rotated/floating table flow and physical-input stress remain open.
 - [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
 
 See [ADR 090](docs/adr/090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.
+
+## External DOCX reference corpus research (2026-12-07)
+
+- [x] Inspect pinned LibreOffice, neurotic_docx_bench, Open XML SDK/PowerTools and POI inventories and actual test/scorer code.
+- [x] Record Make or Reuse Open Source boundary and fixture licensing/provenance distinction in [ADR 091](docs/adr/091-docx-compatibility-corpora.md).
+- [ ] Admit an initial 30-document manifest, implement the declared DOCX import/export profile and run schema/semantic/Word-rendering tests.
+
+See [the host review](../typelior/docs/DOCX-COMPATIBILITY-CORPORA.md). Research is complete; external-corpus execution and a Typelior DOCX compatibility score are not yet delivered.
