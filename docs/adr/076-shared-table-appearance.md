@@ -21,7 +21,7 @@ The host stores conditional v16 complete ID-keyed records and uses private draft
 canonical preflight and one Undo. The sample preview is illustrative 3x3 geometry;
 actual selected/nested geometry is validated separately on acceptance.
 
-See engine TABLE-APPEARANCE.md and Typelior TABLE-EDITING-PLAN.md for evidence and
+See engine TABLE-APPEARANCE.md and Typelior [table chapter](../../../typelior/docs/ROADMAP.md#tables-table-editing-plan) for evidence and
 remaining pagination/interoperability/device qualification boundaries.
 
 

@@ -49,7 +49,7 @@ an optional Word 16.0.20625 open/save capture of two synthetic documents. These
 show interchange of the declared profile. They are not an arbitrary-document
 compatibility score, XSD validation, pagination/pixel equivalence, a security proof
 or Linux/macOS evidence. Open/Save As, coverage UI and floating-object mapping are
-later host and engine work; see the [floating plan](../../../typelior/docs/FLOATING-OBJECTS-PLAN.md).
+later host and engine work; see the [floating plan](../../../typelior/docs/ROADMAP.md#floating-floating-units-shared-foundation-and-delivery-plan).
 
 See the engine's [DOCX profile](../../../../turjan-docengine/docs/DOCX-PROFILE.md) and
 [dependency provenance](../../../../turjan-docengine/third_party/README.md).
@@ -73,4 +73,4 @@ lay them out yet, so importing them would create documents the engine cannot dis
 
 Typelior's File menu (Open DOCX, Save, Save as DOCX) uses this API with a dialog for
 unsupported content and atomic saving. The ordered plan for the rest of the format is
-in [DOCX-PLAN.md](../../../typelior/docs/DOCX-PLAN.md).
+in [DOCX chapter](../../../typelior/docs/ROADMAP.md#docx-docx-support-plan).

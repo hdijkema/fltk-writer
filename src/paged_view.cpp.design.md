@@ -223,7 +223,7 @@ exact/auto measurement, inheritance, clipping and current qualification limits.
 
 Retain a preferred caret page across hit invalidation and choose the nearest matching source occurrence. Repeated row/corner selectors are omitted; source properties remain shared.
 
-See engine docs/TABLE-HEADERS.md and Typelior docs/TABLE-EDITING-PLAN.md for contracts, qualification and open flow limits.
+See engine docs/TABLE-HEADERS.md and Typelior [table chapter](../../typelior/docs/ROADMAP.md#tables-table-editing-plan) for contracts, qualification and open flow limits.
 
 Caret lookup returns immediately for the ordinary first occurrence or an exact
 preferred page. Only a moved preferred occurrence needs the nearest-page fallback;

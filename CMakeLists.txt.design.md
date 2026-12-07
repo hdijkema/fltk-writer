@@ -115,7 +115,7 @@ exact/auto measurement, inheritance, clipping and current qualification limits.
 
 Writer 0.1.10 requires SDK 0.16 and rebuilt static clients.
 
-See engine docs/TABLE-HEADERS.md and Typelior docs/TABLE-EDITING-PLAN.md for contracts, qualification and open flow limits.
+See engine docs/TABLE-HEADERS.md and Typelior [table chapter](../typelior/docs/ROADMAP.md#tables-table-editing-plan) for contracts, qualification and open flow limits.
 
 ## Table flow and insertion increment (2026-12-05)
 
@@ -143,3 +143,7 @@ static consumers rebuild. same_ink compares derived PlacedRun.inline_scale as a
 paint input, so fit-only changes invalidate retained tiles. Existing cell source,
 selection/context APIs and FLTK widget/theme ownership remain unchanged.
 See ADR 088 for native fit semantics and interoperability limits.
+
+## Package alignment: writer 0.1.15 / SDK 0.20.2
+
+Source installed-engine discovery and exported find_dependency now consistently require SDK 0.20.2. The former 0.19.0 requirement rejected the new 0.20 SDK under its SameMinorVersion policy. This is a package/dependency correction, not a second engine or widget API change; normal source and installed consumers retain the same targets.

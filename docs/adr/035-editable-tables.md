@@ -54,4 +54,4 @@ Typelior owns synthetic core cell/history/late-caret tests, native editing and
 partial/full grid repaint comparisons, app insert/remove/undo, isolated SQLite
 table recovery and an independent two-page PDF/font/text/grid check. The original
 four-page body layout and frozen pre-extraction checkpoint remain unchanged.
-See [recorded results and the open intermittent smoke observation](../../../typelior/docs/PHASE4-PROGRESS.md#first-editable-rectangular-tables-2026-11-29).
+See [recorded results and the open intermittent smoke observation](../../../typelior/docs/ROADMAP.md#stage4-first-editable-rectangular-tables-2026-11-29).

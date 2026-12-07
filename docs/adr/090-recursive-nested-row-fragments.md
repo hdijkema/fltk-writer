@@ -28,6 +28,6 @@ all data pages. Native retains its existing all-level repeat policy. No exact
 font/page/DOCX parity is claimed. Floating/rotated flow, independent row grids and
 physical DPI/sustained OS-window/performance gates remain open.
 
-See [host plan](../../../typelior/docs/TABLE-EDITING-PLAN.md),
+See [host plan](../../../typelior/docs/ROADMAP.md#tables-table-editing-plan),
 [qualification](../../../typelior/docs/QUALITY.md) and
 [engine contract](../../../../turjan-docengine/docs/TABLE-ROW-CONTINUATIONS.md).

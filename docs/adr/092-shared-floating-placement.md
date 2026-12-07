@@ -30,6 +30,6 @@ tables use tblpPr; wrapping a native table in a text story does not make exporti
 it as a Word text box equivalent. Reference frames, distances to text, overlap,
 page overflow and float/unfloat ownership require explicit subsequent decisions.
 
-See [the ordered host plan](../../../typelior/docs/FLOATING-OBJECTS-PLAN.md) and
+See [the ordered host plan](../../../typelior/docs/ROADMAP.md#floating-floating-units-shared-foundation-and-delivery-plan) and
 [qualification](../../../typelior/docs/QUALITY.md). First external corpus checks
 qualify three pinned DOCX packages and expected XML properties, not engine import.

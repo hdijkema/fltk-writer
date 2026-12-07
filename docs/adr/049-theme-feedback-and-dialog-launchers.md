@@ -35,4 +35,4 @@ parity are not claimed. Anathrion custom menu/marker hooks remain future work.
 
 Component details: [chooser decision](../../../fltk-fontchooser/docs/adr/001-native-font-chooser.md),
 [ribbon decision](../../../fltk-ribbon/docs/adr/004-dialog-launcher-and-caption-hierarchy.md),
-and [Typelior progress](../../../typelior/docs/PHASE4-PROGRESS.md).
+and [Typelior progress](../../../typelior/docs/ROADMAP.md#stage4-phase-41-progress---initial-editor-and-typelior-application).

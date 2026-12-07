@@ -37,5 +37,5 @@ and recovery, followed by keep-with-next, keep-lines and widow/orphan rules. Ena
 their UI only once screen, pagination and PDF consume the same behavior. Advanced
 tab alignments/leaders, units/locale/accessibility and Word parity remain open.
 
-See [roadmap](../../roadmap.md), [host flow](../../../typelior/docs/DEVELOPMENT.md)
+See [roadmap](../../../typelior/docs/ROADMAP.md#shared-implementation-roadmap--three-levels), [host flow](../../../typelior/docs/DEVELOPMENT.md)
 and [capabilities](../../../typelior/docs/STYLE-CAPABILITIES.md).

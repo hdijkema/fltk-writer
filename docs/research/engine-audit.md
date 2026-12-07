@@ -180,7 +180,7 @@ calling its extraction cheaper or more LGPL-compatible than the Rust routes.
 
 No measured evidence yet establishes equivalent overall quality between these
 engines. Therefore the C++ tie-break preference does not currently choose a winner.
-See [roadmap](../../roadmap.md) for the remaining decision gates.
+See [roadmap](../../../typelior/docs/ROADMAP.md#shared-implementation-roadmap--three-levels) for the remaining decision gates.
 
 All ten requested root design documents and the component ADRs are present. This
 delivery is source research and a working small proof; it does not select a

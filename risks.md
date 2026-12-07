@@ -7,7 +7,7 @@ Tracked text ranges, resolved styles and semantic fields are implemented. Actual
 interactive carets, advanced/incremental layout, cascading styles, formats, recovery
 and AI/review integration remain future work. Basic headless flow and geometry
 now pass their bounded profile tests; see [current layout](docs/LAYOUT.md). Phase 2 independent HB/FT/Cairo and structure
-experiments have passed; see [results](../typelior/docs/PHASE2-RESULTS.md). Existing-engine risks below document research and
+experiments have passed; see [results](../typelior/docs/ROADMAP.md#stage2-phase-2-results-and-phase-3-entry-gate). Existing-engine risks below document research and
 possible adapter/fallback choices rather than a dependency already adopted.
 
 | Risk | Evidence / consequence | Mitigation / gate |

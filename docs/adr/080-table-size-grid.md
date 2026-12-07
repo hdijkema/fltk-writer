@@ -33,7 +33,7 @@ These synthetic native events are not physical mouse/keyboard qualification.
 
 Deletion menus name selected rows/columns and their count; deleting the table and
 its contents is separate from clearing selected cell contents. Readonly disables
-destructive ribbon controls. See TABLE-EDITING-PLAN.md for remaining professional
+destructive ribbon controls. See [table chapter](../../../typelior/docs/ROADMAP.md#tables-table-editing-plan) for remaining professional
 row/cell, full physical/DPI, floating toolbar and accessibility gates.
 
 Qualification: utils 6/6 (four scales, light/dark) and installed consumers 3/3.

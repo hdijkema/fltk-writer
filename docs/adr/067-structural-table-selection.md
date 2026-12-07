@@ -59,7 +59,7 @@ Readers predating v11 reject it safely instead of dropping those properties.
 Typelior owns headless selection/clear/format/history, v11 recovery/SQLite and
 native ribbon/gutter/keyboard/menu/modal tests. Installed SDK consumers and
 layout/PDF regression suites exercise the revised public layouts and geometry.
-The detailed [table plan](../../../typelior/docs/TABLE-EDITING-PLAN.md) tracks
+The detailed [table plan](../../../typelior/docs/ROADMAP.md#tables-table-editing-plan) tracks
 merge/split/spans next, Row/Cell property pages, header pagination, borders,
 shading, floating placement, captions and full interoperability/performance/input
 qualification. A floating formatting toolbar is a separate host workflow.

@@ -31,7 +31,7 @@ payloads remain unchanged. The application stores original GUI message IDs and c
 translations, preserving callbacks/menu indexes and reversible runtime switching.
 Ordinary first startup defaults to nl; synthetic tests stay isolated and start English.
 
-[Sub-plan](../../../typelior/docs/FORMATTING-PLAN.md) orders pagination/typography work
+[Sub-plan](../../../typelior/docs/ROADMAP.md#formatting-formatting-dialogs-delivery-plan) orders pagination/typography work
 and records full visual/DPI/Word/accessibility qualification as open. No inactive
 checkboxes are presented as implementation of keep/widow/orphan rules.
 

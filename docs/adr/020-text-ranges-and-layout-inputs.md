@@ -47,4 +47,4 @@ than transient handles. No shaping/font/PDF library has been newly adopted here.
 Follow-up: [ADR-025](025-unicode-data-profile.md) upgrades the current qualified
 Unicode dependency to utf8proc 2.12.0/data 18. The original pin above describes the
 first implementation. Phase 2 foundation/research gates are now complete within
-scope; see [current results](../../../typelior/docs/PHASE2-RESULTS.md).
+scope; see [current results](../../../typelior/docs/ROADMAP.md#stage2-phase-2-results-and-phase-3-entry-gate).

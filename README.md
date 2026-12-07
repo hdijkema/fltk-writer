@@ -11,7 +11,7 @@ Turjan++. [Typelior](../typelior/README.md) supplies the word processor, chrome,
 shared windows and automatic SQLite recovery.
 
 ```cmake
-find_package(fltk-writer 0.1 CONFIG REQUIRED COMPONENTS paged-view)
+find_package(fltk-writer 0.1.15 CONFIG REQUIRED COMPONENTS paged-view)
 target_link_libraries(my_application PRIVATE fltk-writer::paged-view)
 ```
 
@@ -26,7 +26,7 @@ The FLTK parent owns the widget. The session/document are shared; each view keep
 independent state. Widget/model commands stay on the GUI owner thread. Native
 views consume exact immutable engine geometry.
 
-- [Shared roadmap and progress](roadmap.md)
+- [Shared roadmap and progress](../typelior/docs/ROADMAP.md#shared-progress-at-a-glance)
 - [Native editing and open qualification](docs/EDITING.md)
 - [Viewport contract](docs/VIEWPORT.md)
 - [Engine extraction decision](docs/adr/033-independent-engine.md)
@@ -77,3 +77,5 @@ owner movement and history. No widget-specific topology or host menu policy is
 introduced. Current row selection/caret determines the split; host controls can
 use table_split_allowed/table_join_candidate for consistent enabled state.
 See [ADR 070](docs/adr/070-table-split-and-join.md).
+
+Writer 0.1.15 aligns source and installed-package discovery with engine SDK 0.20.2. The widget API is unchanged; update both installed packages together.

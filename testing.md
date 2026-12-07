@@ -71,12 +71,12 @@ packages have now been captured in Word 16.0.20625, resaved and PDF-exported.
 Six DOCX self-roundtrips, seven PDF page dimensions and reviewed metadata pass
 independent checks. An offline Python test binds observations to exact input hashes.
 This is Word reference evidence, not writer import/export or layout equivalence.
-See [phase 2 results](../typelior/docs/PHASE2-RESULTS.md) for all current suites.
+See [phase 2 results](../typelior/docs/ROADMAP.md#stage2-phase-2-results-and-phase-3-entry-gate) for all current suites.
 
 ## Phase 3.1 current checks
 
 Canonical structure/history scenarios run in Typelior through public APIs. Source
 and installed suites pass 5/5; the standalone installed-core project passes 2/2.
 An installed optional shaping consumer passes 1/1 with pinned font bytes and no
-FLTK/Cairo/Word. See [phase 3 progress](../typelior/docs/PHASE3-PROGRESS.md).
+FLTK/Cairo/Word. See [phase 3 progress](../typelior/docs/ROADMAP.md#stage3-phase-3-progress-basic-layout-and-native-viewport-delivered).
 These do not qualify paragraph layout, pagination, object painting or performance.

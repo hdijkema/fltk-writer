@@ -34,7 +34,7 @@ presented. Anathrion menu/marker hooks remain a separate future contract.
 
 See [engine](../../../../turjan-docengine/docs/CHARACTER-APPEARANCE.md),
 [style limits](../../../typelior/docs/STYLE-CAPABILITIES.md) and
-[progress](../../../typelior/docs/PHASE4-PROGRESS.md).
+[progress](../../../typelior/docs/ROADMAP.md#stage4-phase-41-progress---initial-editor-and-typelior-application).
 
 ## Cache and fractional-DPI correction
 

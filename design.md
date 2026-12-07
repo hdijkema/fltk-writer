@@ -9,7 +9,7 @@ is retained where it describes valid legacy API or project history.
 Status: independent C++ core selected in [ADR-019](docs/adr/019-native-cpp-component.md).
 Document transactions/snapshots, canonical story/block topology, optional directed
 shaping/basic headless layout and a diagnostic FLTK view are implemented.
-[The current layout contract](docs/LAYOUT.md) and [progress](roadmap.md) separate
+[The current layout contract](docs/LAYOUT.md) and [progress](../typelior/docs/ROADMAP.md#shared-implementation-roadmap--three-levels) separate
 these from the remaining editor/format/book features in the broader diagram below.
 Hard constraints: FLTK, open source dependencies, offline operation, headless use
 and documented module/API contracts. Actual public contracts are in [API.md](API.md).

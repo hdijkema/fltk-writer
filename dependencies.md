@@ -107,7 +107,7 @@ selects Cairo 1.18.6 for the next adapter, with static pixman/zlib and retained
 LGPL/MIT/zlib notices. It is not linked into ordinary production targets yet.
 [ADR-025](docs/adr/025-unicode-data-profile.md) aligns core/shaper Unicode data on
 18.0.0 through utf8proc 2.12.0; upstream conformance tests pass 9/9.
-See [the consolidated evidence](../typelior/docs/PHASE2-RESULTS.md) for scope.
+See [the consolidated evidence](../typelior/docs/ROADMAP.md#stage2-phase-2-results-and-phase-3-entry-gate) for scope.
 
 ## Phase 3.1 adoption update
 
