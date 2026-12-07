@@ -80,3 +80,13 @@ and installed suites pass 5/5; the standalone installed-core project passes 2/2.
 An installed optional shaping consumer passes 1/1 with pinned font bytes and no
 FLTK/Cairo/Word. See [phase 3 progress](../typelior/docs/ROADMAP.md#stage3-phase-3-progress-basic-layout-and-native-viewport-delivered).
 These do not qualify paragraph layout, pagination, object painting or performance.
+
+## Rotated navigation and native-test correction (writer 0.1.16)
+
+Explicit view selection clears its previous physical arrow-navigation goal.
+The host's synthetic non-text keys now carry an empty text payload/reset compose
+state and restore all FLTK globals; native Windows polling could otherwise leave
+printable bytes behind even when dispatch was suppressed. Normal application
+compose/key behavior and canonical state are unchanged. A source-invariant,
+installed two-window regression covers both rotations, reverse/Shift arrows and
+zoom. Source designs and Typelior ROADMAP/QUALITY retain scope and evidence.

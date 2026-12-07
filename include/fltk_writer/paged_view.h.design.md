@@ -99,3 +99,10 @@ set_row_height(TableRowHeight) forwards a selected logical row/caret-cell scope 
 ## Table sections 1.2/1.3: sizing and cell geometry
 
 Reusable distribute_rows and auto_fit_table commands guard readonly, require current geometry, preflight privately and publish one history edit. They use canonical heights, fonts and parent extents.
+
+## Explicit selection navigation contract (0.1.16)
+
+select(range) still requires current geometry and changes only the view's
+selection/reveal metadata. It now explicitly clears any preceding physical
+arrow-navigation goal, so the next across-line movement begins at the placed
+caret. Other views, authored snapshots and history remain unchanged.

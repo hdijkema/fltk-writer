@@ -261,3 +261,14 @@ static consumers rebuild. same_ink compares derived PlacedRun.inline_scale as a
 paint input, so fit-only changes invalidate retained tiles. Existing cell source,
 selection/context APIs and FLTK widget/theme ownership remain unchanged.
 See ADR 088 for native fit semantics and interoperability limits.
+
+## Explicit placement and physical navigation goal (0.1.16)
+
+select(range) clears goal_x, the view-local remembered physical coordinate for
+across-line navigation. An API placement starts a new goal from that caret,
+including after switching between quarter-turn directions. Retaining the previous
+goal could select the end of a new rotated line despite placement at its start.
+No authored state, geometry, paint cache or command/history model is added.
+Typelior's installed two-window regression covers both rotations, reverse arrows,
+Shift, zoom and source immutability. Incomplete synthetic event payloads were a
+separate host-test cause; production compose/key handling is unchanged.

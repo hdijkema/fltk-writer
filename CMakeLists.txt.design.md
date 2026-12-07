@@ -147,3 +147,5 @@ See ADR 088 for native fit semantics and interoperability limits.
 ## Package alignment: writer 0.1.15 / SDK 0.20.2
 
 Source installed-engine discovery and exported find_dependency now consistently require SDK 0.20.2. The former 0.19.0 requirement rejected the new 0.20 SDK under its SameMinorVersion policy. This is a package/dependency correction, not a second engine or widget API change; normal source and installed consumers retain the same targets.
+
+Writer 0.1.16 fixes the existing explicit-selection navigation contract. Public declarations/value layouts and engine SDK dependency remain unchanged; static consumers must relink to receive the behavior fix.

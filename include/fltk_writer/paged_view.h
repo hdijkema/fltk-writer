@@ -47,6 +47,8 @@ public:
     PageRectangle page_rectangle(std::size_t page) const;
     // Endpoints must be current body grapheme boundaries. Selection is a tracked
     // live range; view callbacks fire on mouse changes, not document mutations.
+    // Explicit placement clears the previous physical arrow-navigation goal.
+    // The next across-line key starts from this caret; document/history is unchanged.
     void select(TextRange range);
     TextRange selection() const;
     ParagraphId selected_paragraph() const;

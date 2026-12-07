@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(fltk-writer VERSION 0.1.15 LANGUAGES CXX)
+project(fltk-writer VERSION 0.1.16 LANGUAGES CXX)
 option(FLTK_WRITER_BUILD_VIEW "Build the diagnostic FLTK view" ON)
 option(FLTK_WRITER_BUILD_EXAMPLE "Build the component example" ${PROJECT_IS_TOP_LEVEL})
 option(FLTK_WRITER_BUILD_TESTS "Build native widget contracts" ${PROJECT_IS_TOP_LEVEL})

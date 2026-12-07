@@ -1002,6 +1002,7 @@ std::optional<Hit> Fl_Paged_Writer_View::hit_at(double x, double y) const {
 void Fl_Paged_Writer_View::select(TextRange range) {
     if (!data_->current()) throw std::logic_error("Selection requires current layout");
     data_->editor.select(range);
+    data_->goal_x.reset(); // Explicit placement starts a new physical navigation goal.
     data_->blink = true;
     data_->reveal = true;
     if(data_->caret_hint) data_->caret_page=data_->caret_hint->page;

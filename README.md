@@ -11,7 +11,7 @@ Turjan++. [Typelior](../typelior/README.md) supplies the word processor, chrome,
 shared windows and automatic SQLite recovery.
 
 ```cmake
-find_package(fltk-writer 0.1.15 CONFIG REQUIRED COMPONENTS paged-view)
+find_package(fltk-writer 0.1.16 CONFIG REQUIRED COMPONENTS paged-view)
 target_link_libraries(my_application PRIVATE fltk-writer::paged-view)
 ```
 
@@ -79,3 +79,13 @@ use table_split_allowed/table_join_candidate for consistent enabled state.
 See [ADR 070](docs/adr/070-table-split-and-join.md).
 
 Writer 0.1.15 aligns source and installed-package discovery with engine SDK 0.20.2. The widget API is unchanged; update both installed packages together.
+
+## Rotated navigation and native-test correction (writer 0.1.16)
+
+Explicit view selection clears its previous physical arrow-navigation goal.
+The host's synthetic non-text keys now carry an empty text payload/reset compose
+state and restore all FLTK globals; native Windows polling could otherwise leave
+printable bytes behind even when dispatch was suppressed. Normal application
+compose/key behavior and canonical state are unchanged. A source-invariant,
+installed two-window regression covers both rotations, reverse/Shift arrows and
+zoom. Source designs and Typelior ROADMAP/QUALITY retain scope and evidence.
