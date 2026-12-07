@@ -1051,3 +1051,18 @@ style selector is currently a native choice, not a Word-style preview gallery.
 
 Keep fitting tables and the insertion/control increments are recorded in the
 Typelior table plan; original 1.2/1.3 completion and broader 2.2 gates remain open.
+
+## Architecture and Word cell-policy snapshot (2026-12-07)
+
+- [x] Document the actual engine/widget/host separation and its graphical data flow.
+- [x] Capture eight synthetic Word 16.0.20625 cell-option probes; retain hashes,
+  source preservation and reviewed offline policy observations.
+- [x] Correct short-fit expansion to natural glyph widths plus cluster spacing
+  in SDK 0.19.1, retaining writer 0.1.14 API and checkpoint v21.
+- [ ] Qualify noWrap/autofit width rules, exact font/layout agreement and general DOCX roundtrip.
+
+The [interim report](../typelior/docs/ARCHITECTURE-STATUS-2026-12-07.md) separates
+native editing/layout capability from file compatibility. General DOCX read/write,
+complete review/Scheme/AI and public interactive marking/custom paint embedding
+contracts are not delivered by these observations. Full incremental pagination,
+recursive/floating table flow and physical-input stress remain open.

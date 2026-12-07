@@ -122,3 +122,5 @@ Per-fragment vertical cell alignment: see [ADR 086](086-fragment-cell-vertical-a
 [ADR 087: Tall rows inside spans](087-tall-rows-inside-spans.md): reuse the existing fragment contract with SDK 0.18.5.
 
 [ADR 088: Cell options and default margins](088-cell-options-and-default-margins.md): SDK 0.19.0, writer 0.1.14 and conditional host checkpoint v21.
+
+[ADR 089: Word cell option observations](089-word-cell-option-observations.md): bounded Word evidence, corrected short-fit spacing and recorded noWrap mismatch.
