@@ -1065,4 +1065,12 @@ The [interim report](../typelior/docs/ARCHITECTURE-STATUS-2026-12-07.md) separat
 native editing/layout capability from file compatibility. General DOCX read/write,
 complete review/Scheme/AI and public interactive marking/custom paint embedding
 contracts are not delivered by these observations. Full incremental pagination,
-recursive/floating table flow and physical-input stress remain open.
+rotated/floating table flow and physical-input stress remain open.
+
+## Recursive nested rows (2026-12-07)
+
+- [x] Reuse SDK 0.19.2 row/span fragmentation for oversized opted-in nested rows.
+- [x] Preserve canonical text/IDs, all-level native headers, logical heights and existing writer input API.
+- [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
+
+See [ADR 090](docs/adr/090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.

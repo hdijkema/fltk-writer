@@ -135,3 +135,11 @@ Repeated rows do not expose row/corner resize selectors. Original geometry and
 ordinary column/property edits retain existing behavior. Native two-view editing,
 Undo and readonly qualification belongs to Typelior's viewport suite. Public engine
 struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.
+
+## Recursive nested rows (2026-12-07)
+
+- [x] Reuse SDK 0.19.2 row/span fragmentation for oversized opted-in nested rows.
+- [x] Preserve canonical text/IDs, all-level native headers, logical heights and existing writer input API.
+- [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
+
+See [ADR 090](adr/090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.

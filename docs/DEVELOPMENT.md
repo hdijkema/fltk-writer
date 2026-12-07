@@ -241,3 +241,11 @@ handles. Existing canonical source hit/edit and independent column resize remain
 shared. No new widget, ABI or checkpoint is introduced. See ADR 085.
 
 Per-fragment vertical cell alignment: see [ADR 086](adr/086-fragment-cell-vertical-alignment.md). SDK 0.18.4 reuses writer 0.1.13 geometry/input paths.
+
+## Recursive nested rows (2026-12-07)
+
+- [x] Reuse SDK 0.19.2 row/span fragmentation for oversized opted-in nested rows.
+- [x] Preserve canonical text/IDs, all-level native headers, logical heights and existing writer input API.
+- [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
+
+See [ADR 090](adr/090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.
