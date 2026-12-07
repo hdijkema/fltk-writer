@@ -70,8 +70,9 @@ remain later. [Evidence and limits](../typelior/docs/PHASE4-PROGRESS.md#first-ed
 | 8. Anathrion/release qualification | Planned | ZC4 adapter, preserved SQLite compatibility, portability and distribution qualification |
 
 Completed research does not mean the corresponding production feature exists.
-Initial native text-caret editing is implemented. There is currently no writer
-DOCX importer/exporter, Scheme runtime or AI provider. The native paginated viewport is implemented. Basic headless
+Initial native text-caret editing is implemented. The engine has an optional bounded
+DOCX import/export component (SDK 0.20), but Typelior has no Open/Save As workflow;
+there is also no Scheme runtime or AI provider. The native paginated viewport is implemented. Basic headless
 pagination is implemented; rich-object layout is still later work. No Word parity or performance target is
 claimed as achieved.
 
@@ -248,6 +249,8 @@ Word/rich-object compatibility remain later work.
   DOCX relationship preservation; define host policy for automatic URL detection.
 - Read/write a declared initial DOCX profile: paragraphs, styles, breaks, tabs and
   page setup. Introduce loss/preservation reports before advanced objects arrive.
+  Engine-level import/export with reports is delivered in SDK 0.20 (ADR 093);
+  Typelior Open/Save As and the remaining objects are open.
 - Connect one optional host-selected AI provider to snapshot-based proposals and
   ordinary commands; add preview/apply/cancel without inventing a second model.
 - Acceptance: basic DOCX survives an independent-reader roundtrip; unsupported
@@ -1090,3 +1093,12 @@ See [the host review](../typelior/docs/DOCX-COMPATIBILITY-CORPORA.md). Research 
 - [ ] Common physical placement/exclusion, floating-table layout, native selection/dragging and Word import/export mapping.
 
 See [ADR 092](docs/adr/092-shared-floating-placement.md) and [the ordered host plan](../typelior/docs/FLOATING-OBJECTS-PLAN.md). Current rendering still rejects anchored objects; fixture qualification is not a DOCX compatibility score.
+
+## Initial DOCX import/export (SDK 0.20, 2026-12-07)
+
+- [x] Optional headless `turjan::docx`: bounded OPC/ZIP/XML import and export of the declared strict profile (text, styles, character/paragraph properties, one section, ordinary/nested/merged tables, bookmarks), with structured unsupported/normalization reports. See [ADR 093](docs/adr/093-docx-interchange-component.md) and the [engine profile](../../turjan-docengine/docs/DOCX-PROFILE.md).
+- [x] Semantic roundtrip, independent ZIP/XML, hostile-package, 400 deterministic damaged-XML mutation and pinned-fixture tests; 1200 mutations also clean under MSVC AddressSanitizer.
+- [x] Word 16.0.20625 opened, saved and PDF-exported two synthetic exports; the strict importer reads Word's resaved copies with equal semantics.
+- [ ] Typelior Open/Save As with coverage UI and atomic destination handling; fields, numbering, hyperlinks, comments/revisions, headers/footers, images and floating objects; the 30-document external corpus and a compatibility score; non-Windows qualification.
+
+Completes the engine half of 4.2's initial profile; it is not general Word compatibility. See [QUALITY.md](../typelior/docs/QUALITY.md) for evidence and limits.

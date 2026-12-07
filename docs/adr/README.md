@@ -136,3 +136,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 [ADR 091: DOCX compatibility corpora](091-docx-compatibility-corpora.md): reuse pinned, provenance-qualified cases with separate schema, semantic, visual and editing measurements.
 
 [ADR 092: shared floating placement](092-shared-floating-placement.md): reuse canonical frames, atomic model edits, explicit layout/UI boundary and table-specific Word mapping.
+
+[ADR 093: bounded headless DOCX interchange](093-docx-interchange-component.md): optional `turjan::docx` reusing pinned MIT pugixml/miniz, strict-by-default coverage reports, bounded packages and host-owned file policy.
