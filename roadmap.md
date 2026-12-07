@@ -1082,3 +1082,11 @@ See [ADR 090](docs/adr/090-recursive-nested-row-fragments.md) and the host table
 - [ ] Admit an initial 30-document manifest, implement the declared DOCX import/export profile and run schema/semantic/Word-rendering tests.
 
 See [the host review](../typelior/docs/DOCX-COMPATIBILITY-CORPORA.md). Research is complete; external-corpus execution and a Typelior DOCX compatibility score are not yet delivered.
+
+## Floating units and first external fixtures (2026-12-07)
+
+- [x] SDK 0.19.3 atomic reanchor/move/resize/wrap/z-order command for existing image/text/table-containing frames, with model/history/recovery and installed-core evidence.
+- [x] Opt-in offline qualification of three pinned external DOCX fixtures and cache corruption/path/expectation guards.
+- [ ] Common physical placement/exclusion, floating-table layout, native selection/dragging and Word import/export mapping.
+
+See [ADR 092](docs/adr/092-shared-floating-placement.md) and [the ordered host plan](../typelior/docs/FLOATING-OBJECTS-PLAN.md). Current rendering still rejects anchored objects; fixture qualification is not a DOCX compatibility score.
