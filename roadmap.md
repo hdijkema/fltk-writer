@@ -71,8 +71,8 @@ remain later. [Evidence and limits](../typelior/docs/PHASE4-PROGRESS.md#first-ed
 
 Completed research does not mean the corresponding production feature exists.
 Initial native text-caret editing is implemented. The engine has an optional bounded
-DOCX import/export component (SDK 0.20), but Typelior has no Open/Save As workflow;
-there is also no Scheme runtime or AI provider. The native paginated viewport is implemented. Basic headless
+DOCX import/export component (SDK 0.20.1) and Typelior opens and saves DOCX files;
+there is no Scheme runtime or AI provider yet. The native paginated viewport is implemented. Basic headless
 pagination is implemented; rich-object layout is still later work. No Word parity or performance target is
 claimed as achieved.
 
@@ -250,7 +250,7 @@ Word/rich-object compatibility remain later work.
 - Read/write a declared initial DOCX profile: paragraphs, styles, breaks, tabs and
   page setup. Introduce loss/preservation reports before advanced objects arrive.
   Engine-level import/export with reports is delivered in SDK 0.20 (ADR 093);
-  Typelior Open/Save As and the remaining objects are open.
+  Typelior Open/Save As exists since 2026-12-07; the remaining objects are open (see DOCX-PLAN).
 - Connect one optional host-selected AI provider to snapshot-based proposals and
   ordinary commands; add preview/apply/cancel without inventing a second model.
 - Acceptance: basic DOCX survives an independent-reader roundtrip; unsupported
@@ -1102,3 +1102,13 @@ See [ADR 092](docs/adr/092-shared-floating-placement.md) and [the ordered host p
 - [ ] Typelior Open/Save As with coverage UI and atomic destination handling; fields, numbering, hyperlinks, comments/revisions, headers/footers, images and floating objects; the 30-document external corpus and a compatibility score; non-Windows qualification.
 
 Completes the engine half of 4.2's initial profile; it is not general Word compatibility. See [QUALITY.md](../typelior/docs/QUALITY.md) for evidence and limits.
+
+## DOCX Open/Save As in Typelior and the step plan (2026-12-07)
+
+- [x] SDK 0.20.1: `Edit::replace_document` (atomic, undoable, ID-frontier safe) and `DocxOptions::first_id`; installed-consumer symbol check.
+- [x] Typelior File menu: Open DOCX, Save, Save as DOCX with native choosers, replacement confirmation, omission dialog, atomic save, title/status, Dutch and English; headless workflow test and native smoke stage.
+- [x] Normalizations that keep the visible result are information: autofit tables, theme colors, character styles (flattened).
+- [x] [DOCX-PLAN.md](../typelior/docs/DOCX-PLAN.md): ordered steps D2-D14 with gates; table interchange status in the table plan, section F.
+- [ ] D2 remainder (readable report, missing-font notice, settings, background I/O, 30-document manifest), then hyperlinks, lists, fields (blocked by inline field layout), headers/footers, images, notes, styles, review, preservation of unknown parts.
+
+Typelior's DOCX path is not remembered across sessions and import/export run on the GUI thread; both are listed in the plan.

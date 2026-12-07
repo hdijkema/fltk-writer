@@ -53,3 +53,24 @@ later host and engine work; see the [floating plan](../../../typelior/docs/FLOAT
 
 See the engine's [DOCX profile](../../../../turjan-docengine/docs/DOCX-PROFILE.md) and
 [dependency provenance](../../../../turjan-docengine/third_party/README.md).
+
+## Update 2026-12-07: opening into a live document and the information policy
+
+SDK 0.20.1 adds `Edit::replace_document` and `DocxOptions::first_id`. A host opens a
+file as one undoable edit of its live document, so views, layout sessions, recovery
+and history keep working; imported identities start at the document's ID frontier, so
+none is ever reused, and tracked selections collapse to the new body (Undo restores
+them). Reusing the existing edit/history machinery, instead of a second "replace the
+Document object" path, avoids new lifetime rules for views and observers.
+
+The report policy gets an explicit rule: a difference is **information** when the
+visible result is kept and only a behavior or link is lost, and **unsupported** when
+content or visible formatting would be lost. Applied to three cases that blocked
+almost every real Word document: autofit tables (the saved grid is kept), theme-relative
+colors (the explicit RGB fallback is used) and character styles (flattened into direct
+formatting). Fields and objects stay unsupported on purpose: `layout_document` cannot
+lay them out yet, so importing them would create documents the engine cannot display.
+
+Typelior's File menu (Open DOCX, Save, Save as DOCX) uses this API with a dialog for
+unsupported content and atomic saving. The ordered plan for the rest of the format is
+in [DOCX-PLAN.md](../../../typelior/docs/DOCX-PLAN.md).
