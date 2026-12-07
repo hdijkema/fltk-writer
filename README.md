@@ -11,7 +11,7 @@ Turjan++. [Typelior](../typelior/README.md) supplies the word processor, chrome,
 shared windows and automatic SQLite recovery.
 
 ```cmake
-find_package(fltk-writer 0.1.16 CONFIG REQUIRED COMPONENTS paged-view)
+find_package(fltk-writer 0.2.0 CONFIG REQUIRED COMPONENTS paged-view)
 target_link_libraries(my_application PRIVATE fltk-writer::paged-view)
 ```
 
@@ -39,7 +39,7 @@ configuration downloads nothing. Installed widgets discover the separate engine.
 
 Temporary engine header forwards and fltk-writer::core/shaping/layout/renderer
 aliases preserve existing source consumers. New headless code uses turjan headers
-and targets directly. Rebuild binaries: the 0.1 C++ ABI remains experimental.
+and targets directly. Rebuild binaries: the C++ ABI remains experimental.
 Persisted checkpoint bytes are unchanged by the repository/namespace split.
 
 Step 4.1 remains in progress: basic editing/recovery works, while real platform
@@ -89,3 +89,5 @@ printable bytes behind even when dispatch was suppressed. Normal application
 compose/key behavior and canonical state are unchanged. A source-invariant,
 installed two-window regression covers both rotations, reverse/Shift arrows and
 zoom. Source designs and Typelior ROADMAP/QUALITY retain scope and evidence.
+
+Writer 0.2.0 requires Turjan++ 0.21.0 for the public outline-level style extension. Rebuild all static consumers; no new widget authority or layout policy is introduced.
