@@ -249,3 +249,11 @@ Per-fragment vertical cell alignment: see [ADR 086](adr/086-fragment-cell-vertic
 - [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
 
 See [ADR 090](adr/090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.
+
+## Fractional-DPI document tile presentation
+
+Writer 0.3.1 keeps rendered tile dimensions and origins in agreement with Windows
+GDI's physical image placement. The correction belongs to paged_view.cpp, where
+GUI scale, scroll and native images are known. Engine layout/render and file
+formats remain unchanged. See the adjacent paged_view design and Typelior's
+QUALITY record for the controlled regression and actual display qualification.

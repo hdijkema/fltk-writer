@@ -161,3 +161,9 @@ insertion. Writer 0.3 routes document selection/geometry to that authority. All
 static consumers rebuild together; recovery/DOCX wire formats are unchanged.
 The host adds core-only block-selection contracts and a serial native Ctrl+A/
 physical-drag regression without private document fixtures.
+
+## Fractional-DPI patch package
+
+Writer 0.3.1 fixes private physical tile image sizing and Windows placement phases.
+Public types and the engine 0.22 boundary are unchanged. Static applications must
+relink to receive the correction; normal configuration remains offline.

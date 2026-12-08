@@ -281,3 +281,28 @@ engine's mixed scope; same-table rectangular cell dragging remains separate.
 Overlays choose the BlockSelection geometry overload, retaining cached document
 ink and theme contrast. Arrow collapse uses source order, not a stale physical goal.
 No host-specific document traversal or copied text buffer is introduced.
+
+## Physical tile pixels at fractional Windows DPI (0.3.1)
+
+TileImage is a private Fl_RGB_Image subclass with the same borrowed RGB ownership:
+Tile owns the bytes and destroys the image before its RasterImage. Its cache_size_
+override retains data_w/data_h as physical dimensions. FLTK 1.4 GDI normally adds
+an extra image pixel at fractional DPI to avoid gaps; stretching an already
+rasterized document tile makes text blurry and clips strokes when the next tile
+is drawn. Other application images and FLTK's global image policy are unchanged.
+
+Windows GDI also truncates scaled window coordinates toward zero. A tile at a
+negative window coordinate after scrolling can overlap the next positive tile by
+one physical pixel. tile_phase records this signed placement residual for each
+axis. The raster origin includes residual/device/scale, so every tile samples the
+same page-to-physical-pixel transform even where native rectangles overlap. Phase
+is part of the LRU key; scrolling can reuse matching variants without repainting
+or rerunning layout. The existing 16 MiB RGB bound still applies. Default paper and
+selected-ink images use the same path. There is no model, PDF, DOCX or history change.
+
+The host's installed native repaint test reproduces a 13 pt cell baseline at a
+256-pixel tile boundary beside an 11 pt cell. It compares retained text ink with
+an untiled production raster across four scroll offsets. The original implementation
+loses roughly 21% of ink in this fixture at 125% Windows scale. Whole-widget redraw
+alone cannot detect this bug because it repeats the same image tiling. Other
+platforms and a complete per-monitor DPI campaign remain unqualified.

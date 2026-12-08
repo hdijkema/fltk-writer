@@ -19,6 +19,27 @@ namespace fltk_writer {
 namespace {
 constexpr int border = 18, gap = 20, tile_size = 256, bar = 16;
 constexpr std::size_t cache_limit = 16 * 1024 * 1024;
+// Tiles already contain physical pixels. FLTK's GDI image cache otherwise adds
+// an extra pixel at fractional DPI, stretching ink past the next tile's clip.
+struct TileImage final : Fl_RGB_Image {
+    using Fl_RGB_Image::Fl_RGB_Image;
+private:
+    void cache_size_(int& width, int& height) override {
+        width = data_w();
+        height = data_h();
+    }
+};
+// FLTK 1.4 GDI truncates scaled window positions toward zero. A scrolled tile
+// above the window can therefore overlap its positive neighbor by one pixel.
+double tile_phase(int position, double density) {
+#ifdef _WIN32
+    const double physical = position * density;
+    const int pixel = static_cast<int>(std::abs(physical) + .001);
+    return (physical < 0 ? -pixel : pixel) - physical;
+#else
+    return 0;
+#endif
+}
 // Match the user's Windows text smoothing preference. Export renderers remain
 // grayscale; RGB/BGR LCD sampling belongs only to the opaque physical screen.
 TextAntialias display_antialias() {
@@ -78,6 +99,7 @@ struct Fl_Paged_Writer_View::Data {
         RasterImage raster;
         std::unique_ptr<Fl_RGB_Image> image;
         bool selected;
+        double phase_x, phase_y;
     };
     Fl_Paged_Writer_View& view;
     std::shared_ptr<LayoutSession> session;
@@ -183,8 +205,12 @@ struct Fl_Paged_Writer_View::Data {
     // Page-aligned tiles survive scrolling and never allocate an entire zoomed page.
     // FLTK receives high-resolution image data with a separate logical drawing size.
     Tile& tile(std::size_t page, int x, int y, int width, int height, bool selected) {
+        const auto rect = page_rectangle(page);
+        const auto phase_x = tile_phase(static_cast<int>(std::round(rect.x)) + x, device);
+        const auto phase_y = tile_phase(static_cast<int>(std::round(rect.y)) + y, device);
         auto found = std::find_if(tiles.begin(), tiles.end(), [&](const auto& t) {
-            return t->page == page && t->x == x && t->y == y && t->width == width && t->height == height && t->selected == selected;
+            return t->page == page && t->x == x && t->y == y && t->width == width && t->height == height && t->selected == selected &&
+                t->phase_x == phase_x && t->phase_y == phase_y;
         });
         if (found != tiles.end()) {
             tiles.splice(tiles.begin(), tiles, found);
@@ -193,10 +219,11 @@ struct Fl_Paged_Writer_View::Data {
         auto value = std::make_unique<Tile>();
         value->page = page; value->x = x; value->y = y; value->width = width; value->height = height;
         value->selected = selected;
+        value->phase_x = phase_x; value->phase_y = phase_y;
         const auto palette = selected ? selection_palette : RasterPalette{};
-        value->raster = renderer.rasterize(*layout, page, x / scale(), y / scale(),
+        value->raster = renderer.rasterize(*layout, page, (x + phase_x / device) / scale(), (y + phase_y / device) / scale(),
             static_cast<int>(std::ceil(width * device)), static_cast<int>(std::ceil(height * device)), scale() * device, palette);
-        value->image = std::make_unique<Fl_RGB_Image>(value->raster.rgb.data(), value->raster.width, value->raster.height, 3);
+        value->image = std::make_unique<TileImage>(value->raster.rgb.data(), value->raster.width, value->raster.height, 3);
         value->image->scale(width, height, 0, 1);
         const auto size = value->raster.rgb.size();
         while (!tiles.empty() && bytes + size > cache_limit) {
