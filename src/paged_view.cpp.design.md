@@ -306,3 +306,26 @@ an untiled production raster across four scroll offsets. The original implementa
 loses roughly 21% of ink in this fixture at 125% Windows scale. Whole-widget redraw
 alone cannot detect this bug because it repeats the same image tiling. Other
 platforms and a complete per-monitor DPI campaign remain unqualified.
+
+## Formatting-mark screen overlay (writer 0.4)
+
+Data::show_marks is local presentation state. draw_marks asks formatting_marks.h
+for transient canonical-page geometry from each visible retained line/source pair.
+After normal page/selected-ink tiles are painted, it projects marks through the
+existing page/zoom/scroll transform, applies page/cell/line clipping and paints
+neutral glyphs or arrow/dot strokes. Selection chooses contrasting marker ink.
+Pilcrow/cell-end glyphs use FLTK's standard UI font; they do not load or change
+engine font bindings. Stale retained pages use their own immutable document.
+
+replace_layout compares both ordinary ink and marker geometry when enabled. The
+existing changed-line prefix/suffix reconciliation includes old/new marker bounds
+in local damage, so empty-paragraph/whitespace-only edits erase old marks even
+when no glyph ink changed. Blink/selection and unchanged lines retain ordinary
+clipping/cache behavior. The flag itself is not a cache key and does not invalidate
+shared layout; only explicitly toggling the display requests a full canvas paint.
+
+The installed public-API fixture checks actual marker pixels, view independence,
+source/layout/cache/selection/scroll invariance, zooms, dark workspace, whitespace
+Undo and partial-versus-full repaint. Normal raster output remains identical and
+normal PDF contains no diagnostic symbols. Device/platform and broader control
+character coverage remain explicit limits.

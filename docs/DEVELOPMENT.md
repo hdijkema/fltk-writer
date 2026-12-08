@@ -257,3 +257,11 @@ GDI's physical image placement. The correction belongs to paged_view.cpp, where
 GUI scale, scroll and native images are known. Engine layout/render and file
 formats remain unchanged. See the adjacent paged_view design and Typelior's
 QUALITY record for the controlled regression and actual display qualification.
+
+## Formatting-mark diagnosis, writer 0.4
+
+The new view-local flag stays outside the canonical document/session and print
+renderer. An installed consumer tests actual screen pixels and invariants, plus
+whitespace-only/Undo damage against complete redraw. Mark geometry is derived
+from retained carets/clusters, LF boundaries and owning stories, with no second
+line-breaking algorithm. Source/installed host qualification is in Typelior QUALITY.

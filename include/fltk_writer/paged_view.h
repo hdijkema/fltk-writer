@@ -42,6 +42,11 @@ public:
     double scroll_y() const noexcept;
     void dark_workspace(bool dark); // Paper/content remain unchanged.
     bool dark_workspace() const noexcept;
+    // Screen-only paragraph/LF/tab/space/cell-end markers; default off, view-local.
+    // Owner-thread only. Retained geometry, document/history, selection, scroll,
+    // normal renderer/PDF and the page-tile cache are unchanged by this toggle.
+    void formatting_marks(bool visible);
+    bool formatting_marks() const noexcept;
     // Null in page gaps, outside the canvas or while current layout is pending.
     std::optional<Hit> hit_at(double x, double y) const;
     PageRectangle page_rectangle(std::size_t page) const;

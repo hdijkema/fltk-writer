@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-only WITH FLTK-exception
 #include "fltk_writer/paged_view.h"
 #include "fltk_writer/render.h"
+#include "formatting_marks.h"
 #include <FL/Fl.H>
 #include <FL/Fl_Scrollbar.H>
 #include <FL/Fl_Window.H>
@@ -115,7 +116,7 @@ struct Fl_Paged_Writer_View::Data {
     Fl_Scrollbar* vertical;
     PageRenderer renderer;
     double zoom = 1, device = 1, sx = 0, sy = 0;
-    bool dark = false, dragging = false;
+    bool dark = false, dragging = false, show_marks = false;
     Anchor drag_anchor{};
     bool cell_dragging=false;
     TableSelectionKind cell_drag_kind=TableSelectionKind::cells;
@@ -180,6 +181,7 @@ struct Fl_Paged_Writer_View::Data {
     void invalidate(std::size_t page, const InkRectangle& ink);
     void draw_tiles(std::size_t page, bool selected = false);
     void update_palette();
+    void draw_marks(std::size_t page);
     std::optional<std::pair<std::size_t,LayoutCell>> cell_at(int x,int y) const;
     void context(int x,int y);
     std::optional<std::pair<LayoutCell,TableSelectionKind>> selector_at(int x,int y) const;
@@ -584,14 +586,16 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
         }
         const auto& before = previous->pages[page].lines;
         const auto& after = layout->pages[page].lines;
+        auto same=[&](const LineBox& a,const LineBox& b) {
+            return same_ink(a,b) && (!show_marks || detail::formatting_marks(*previous->document,a)==detail::formatting_marks(*layout->document,b));
+        };
         std::size_t first = 0, old_last = before.size(), new_last = after.size();
-        while (first < old_last && first < new_last && same_ink(before[first], after[first])) ++first;
-        while (old_last > first && new_last > first && same_ink(before[old_last - 1], after[new_last - 1])) {
+        while (first < old_last && first < new_last && same(before[first], after[first])) ++first;
+        while (old_last > first && new_last > first && same(before[old_last - 1], after[new_last - 1])) {
             --old_last; --new_last;
         }
         std::optional<InkRectangle> changed;
-        auto include = [&](const LineBox& line) {
-            const auto ink = renderer.ink_bounds(line);
+        auto include_ink = [&](const std::optional<InkRectangle>& ink) {
             if (!ink) return;
             if (!changed) { changed = ink; return; }
             const double right = std::max(changed->x + changed->width, ink->x + ink->width);
@@ -601,8 +605,13 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
             changed->width = right - changed->x;
             changed->height = bottom - changed->y;
         };
-        for (auto line = first; line < old_last; ++line) include(before[line]);
-        for (auto line = first; line < new_last; ++line) include(after[line]);
+        auto include=[&](const DocumentState& source,const LineBox& line) {
+            include_ink(renderer.ink_bounds(line));
+            if(show_marks) for(const auto& mark:detail::formatting_marks(source,line))
+                include_ink(InkRectangle{mark.left,mark.top,mark.width,mark.height});
+        };
+        for (auto line = first; line < old_last; ++line) include(*previous->document,before[line]);
+        for (auto line = first; line < new_last; ++line) include(*layout->document,after[line]);
         if (!changed) continue;
         invalidate(page, *changed);
     }
@@ -786,6 +795,12 @@ double Fl_Paged_Writer_View::zoom() const noexcept { return data_->zoom; }
 double Fl_Paged_Writer_View::scroll_x() const noexcept { return data_->sx; }
 double Fl_Paged_Writer_View::scroll_y() const noexcept { return data_->sy; }
 std::size_t Fl_Paged_Writer_View::cached_bytes() const noexcept { return data_->bytes; }
+bool Fl_Paged_Writer_View::formatting_marks() const noexcept { return data_->show_marks; }
+void Fl_Paged_Writer_View::formatting_marks(bool visible) {
+    if(data_->show_marks==visible) return;
+    data_->show_marks=visible;
+    data_->canvas->redraw();
+}
 bool Fl_Paged_Writer_View::dark_workspace() const noexcept { return data_->dark; }
 void Fl_Paged_Writer_View::dark_workspace(bool dark) {
     if (data_->dark == dark) return;
@@ -1055,6 +1070,47 @@ void Fl_Paged_Writer_View::select_paragraph(ParagraphId id) {
     throw std::out_of_range("Unknown body paragraph");
 }
 
+// Paint diagnostic glyphs/vectors over existing page/selection rasters. Every
+// anchor and clip is projected from the retained result, never a second layout.
+void Fl_Paged_Writer_View::Data::draw_marks(std::size_t page) {
+    if(!show_marks) return;
+    const auto paper=page_rectangle(page);
+    fl_push_clip(static_cast<int>(std::floor(paper.x)),static_cast<int>(std::floor(paper.y)),
+        static_cast<int>(std::ceil(paper.width)),static_cast<int>(std::ceil(paper.height)));
+    for(const auto& line:layout->pages[page].lines) for(const auto& mark:detail::formatting_marks(*layout->document,line)) {
+        if(mark.width<=0 || mark.height<=0) continue;
+        const int left=static_cast<int>(std::floor(paper.x+mark.left*scale()));
+        const int top=static_cast<int>(std::floor(paper.y+mark.top*scale()));
+        const int width=static_cast<int>(std::ceil(mark.width*scale()))+2,height=static_cast<int>(std::ceil(mark.height*scale()))+2;
+        if(left>canvas->x()+canvas->w() || left+width<canvas->x() || top>canvas->y()+canvas->h() || top+height<canvas->y()) continue;
+        auto x=[&](int i) { return static_cast<int>(std::round(paper.x+mark.points[i*2]*scale())); };
+        auto y=[&](int i) { return static_cast<int>(std::round(paper.y+mark.points[i*2+1]*scale())); };
+        Fl_Color color=fl_rgb_color(110,110,110);
+        for(const auto& overlay:overlays) if(!overlay.caret && overlay.page==page) {
+            const auto& r=overlay.rectangle;
+            if(x(0)>=r.x && x(0)<r.x+r.width && y(0)>=r.y && y(0)<r.y+r.height) color=fl_contrast(color,view.selection_color());
+        }
+        fl_push_clip(left,top,width,height); fl_color(color);
+        if(mark.kind==detail::FormattingMark::space) {
+            const int diameter=std::max(1,static_cast<int>(std::round(zoom)));
+            fl_rectf(x(0),y(0),diameter,diameter);
+        } else if(mark.kind==detail::FormattingMark::nonbreaking_space) {
+            const int diameter=std::max(3,static_cast<int>(std::round(3*zoom)));
+            fl_arc(x(0)-diameter/2,y(0)-diameter/2,diameter,diameter,0,360);
+        } else if(mark.kind==detail::FormattingMark::tab) {
+            fl_line(x(0),y(0),x(1),y(1)); fl_line(x(1),y(1),x(2),y(2)); fl_line(x(1),y(1),x(3),y(3));
+        } else if(mark.kind==detail::FormattingMark::line_break) {
+            fl_line(x(0),y(0),x(1),y(1)); fl_line(x(1),y(1),x(2),y(2));
+            fl_line(x(2),y(2),x(3),y(3)); fl_line(x(2),y(2),x(4),y(4));
+        } else {
+            fl_font(FL_HELVETICA,std::clamp(static_cast<int>(std::round(mark.size*scale())),7,512));
+            fl_draw(mark.angle,mark.kind==detail::FormattingMark::paragraph ? "\xc2\xb6" : "\xc2\xa4",x(0),y(0));
+        }
+        fl_pop_clip();
+    }
+    fl_pop_clip();
+}
+
 // Only intersecting pages/tiles are sampled. Paper remains white in dark mode;
 // selection is a transient overlay and never enters the bitmap/PDF document output.
 void Fl_Paged_Writer_View::Data::Canvas::draw() {
@@ -1087,6 +1143,10 @@ void Fl_Paged_Writer_View::Data::Canvas::draw() {
                     catch (...) { fl_pop_clip(); throw; }
                     fl_pop_clip();
                 }
+            }
+            for(auto page=first;page<data.layout->pages.size();++page) {
+                if(data.page_rectangle(page).y>=y()+h()) break;
+                data.draw_marks(page);
             }
         } else {
             auto message = data.view.error();

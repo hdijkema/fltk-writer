@@ -11,7 +11,7 @@ Turjan++. [Typelior](../typelior/README.md) supplies the word processor, chrome,
 shared windows and automatic SQLite recovery.
 
 ```cmake
-find_package(fltk-writer 0.3.1 CONFIG REQUIRED COMPONENTS paged-view)
+find_package(fltk-writer 0.4.0 CONFIG REQUIRED COMPONENTS paged-view)
 target_link_libraries(my_application PRIVATE fltk-writer::paged-view)
 ```
 
@@ -96,3 +96,7 @@ Writer 0.3 requires Turjan++ 0.22. Ctrl+A/public select_all means the whole main
 document, including nested tables. Mixed pointer ranges retain intervening
 paragraphs; engine block_selection is the source of command and paint scope.
 The editor's explicitly scoped select_all remains available for cell-only hosts.
+
+Writer 0.4 adds optional screen-only formatting_marks(true) on the paged view:
+paragraph/LF, space/nonbreaking-space, tab and cell-end diagnostics. The flag is
+view-local and does not change document/history, layout, normal raster/PDF or DOCX.

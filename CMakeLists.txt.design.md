@@ -167,3 +167,8 @@ physical-drag regression without private document fixtures.
 Writer 0.3.1 fixes private physical tile image sizing and Windows placement phases.
 Public types and the engine 0.22 boundary are unchanged. Static applications must
 relink to receive the correction; normal configuration remains offline.
+
+Writer 0.4.0 adds the paged-view formatting_marks getter/setter. Its private
+formatting_marks.h is part of the target for build dependency/IDE discovery, not
+an installed/public header. No engine feature or dependency is added. Rebuild
+and reinstall/relink paged-view consumers to use the new API.

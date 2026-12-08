@@ -114,3 +114,15 @@ tables and intervening paragraphs. The editor's legacy scoped select_all remains
 available explicitly to embedding callers. Mixed block selection metadata is
 queried through editor().block_selection(); ordinary selection() retains the
 pointer endpoints. All operations stay on the owner thread.
+
+## Screen-only formatting marks (0.4)
+
+formatting_marks(bool) changes a GUI-thread, per-view display flag; its getter is
+noexcept and the default is false. The flag is independent across views sharing a
+LayoutSession. A toggle requests one canvas repaint without clearing tile rasters
+or changing document/history, selection, zoom, scroll or shared layout identity.
+Ordinary engine rendering/PDF/DOCX never receives this flag. Host applications
+choose controls, translation, persistence and whether their windows synchronize.
+Supported marks are paragraph ends, consumed LF, spaces, nonbreaking spaces, tabs
+and terminal cell-paragraph ends. This is diagnostic display, not paragraph-mark
+character formatting, hidden-text display, section-break banners or annotations.

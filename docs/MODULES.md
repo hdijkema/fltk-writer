@@ -143,3 +143,9 @@ struct changes require rebuilding static consumers. See engine TABLE-HEADERS.md.
 - [ ] Rotated/floating flow, general DOCX interoperability and full physical stress.
 
 See [ADR 090](adr/090-recursive-nested-row-fragments.md) and the host table plan for qualified scope. Writer remains 0.1.14; checkpoint remains v21.
+
+Formatting-mark ownership: paged_view.h owns the small view-local display API;
+[src/formatting_marks.h](../src/formatting_marks.h.design.md) derives immutable
+source/line-based mark geometry; paged_view.cpp paints it as a screen overlay and
+includes it in local damage. Engine model/render/export are not modified by the
+view setting. Typelior owns its ribbon/menu/shortcut and preference.

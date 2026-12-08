@@ -484,3 +484,17 @@ pointer endpoints and may therefore project different child stories; it is not a
 single cross-story LiveRange. Canonical boxes drive themed selection paint.
 Selection is view-local and source/PDF content is unchanged. Readonly allows
 selection/copy but rejects replacement. See ADR 098 for scope and limits.
+
+## Formatting marks (0.4)
+
+Fl_Paged_Writer_View::formatting_marks(true) shows screen-only paragraph ends,
+manual LF breaks, spaces, nonbreaking spaces, tabs and cell-end marks. The default
+is off. The value is local to each view, including read-only views. The owner GUI
+thread may toggle it without editing the document, adding Undo, changing layout/
+selection/scroll or clearing cached page tiles. Engine raster/PDF and DOCX remain
+ordinary authored output. The host chooses synchronization and persistence.
+
+Markers reuse canonical caret/cluster/quarter-turn/cell-clip geometry; trailing
+collapsed spaces receive diagnostic gutter dots without moving logical carets.
+This does not reveal hidden text or format/select paragraph marks as authored
+characters, and does not draw section/page-break banners or unsupported objects.
