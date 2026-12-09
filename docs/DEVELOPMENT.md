@@ -273,3 +273,12 @@ Writer 0.5.0 is a rebuild for engine 0.23 public paragraph aggregates. Source an
 ## Reusable content hooks
 
 The paged view resolves hyperlink hit/cursor/activation through retained canonical geometry. Generic content context precedes table callbacks, with copied callback and widget lifetime tracking. This supports a host such as Anathrion without importing Typelior menus or URI launch policy. Writer 0.6/engine 0.24 are rebuilt together.
+
+
+## Single-level numbering adapter baseline
+
+Writer 0.7 and engine 0.25 must be rebuilt together. Paragraph/DocumentState retain
+counter semantics; PlacedRun identifies generated label ink. Existing renderer,
+line invalidation, layout session and native TextEditor are reused. The adapter adds
+no list-specific renderer or application menu dependency. See ADR 101 and Typelior's
+single ROADMAP/QUALITY for qualified scope and remaining chapter-numbering gates.

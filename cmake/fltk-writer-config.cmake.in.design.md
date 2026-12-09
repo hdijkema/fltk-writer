@@ -155,3 +155,8 @@ Installed find_dependency now consistently requires engine 0.23.0, matching sour
 ## Installed hyperlink ABI (2026-12-09)
 
 Exported dependency discovery requires engine 0.24.0, matching source discovery and writer 0.6 static object code. Older paragraph aggregates must not satisfy this package.
+
+
+## Numbering SDK baseline
+
+Engine 0.25/writer 0.7 require rebuilt document/layout aggregate consumers. New host model/native/installed layout tests cover single-level lists. Existing source/installed dependency boundaries remain unchanged.

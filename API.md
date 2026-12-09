@@ -506,3 +506,12 @@ Writer 0.5.0 requires engine 0.23.0. Its view API is unchanged; rebuilt object c
 ## Content menus and hyperlink activation (0.6)
 
 context_menu(handler) receives ContentContext snapshot, canonical Position and window-local coordinates before table fallback. Return true to handle; false preserves existing table behavior. Empty handlers restore normal fallback. hyperlink_activation(handler) receives a synchronous owned link value on Ctrl+click; plain click selects, readonly links can activate. No widget URI launch or source mutation occurs. Callbacks run on the GUI owner thread and may be replaced/cleared; argument references must not escape. Engine 0.24 and all static consumers must match.
+
+
+## Simple list engine compatibility (0.7)
+
+Writer 0.7 requires rebuilt engine 0.25 aggregates. Existing editor()/native typing
+uses canonical list-aware Enter and Backspace; generated labels share the normal
+page paint/PDF pipeline and are not source text or additional caret positions.
+No list state or numbering algorithm is owned by the widget. Host buttons/menus
+should issue canonical list commands and choose paragraph indentation.
