@@ -142,3 +142,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 - [097: DOCX outline and private preservation](097-docx-outline-and-private-preservation.md).
 
 - [098: Mixed block selection](098-mixed-block-selection.md).
+
+- [ADR-099: contextual paragraph spacing](099-contextual-paragraph-spacing.md).

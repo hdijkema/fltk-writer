@@ -265,3 +265,7 @@ renderer. An installed consumer tests actual screen pixels and invariants, plus
 whitespace-only/Undo damage against complete redraw. Mark geometry is derived
 from retained carets/clusters, LF boundaries and owning stories, with no second
 line-breaking algorithm. Source/installed host qualification is in Typelior QUALITY.
+
+## Contextual spacing qualification (2026-12-09)
+
+Writer 0.5.0 is a rebuild for engine 0.23 public paragraph aggregates. Source and exported dependency discovery consistently require 0.23.0. No new view API or widget-side spacing algorithm is introduced; contextual layout remains engine-owned.

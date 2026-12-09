@@ -147,3 +147,7 @@ insertion. Writer 0.3 routes document selection/geometry to that authority. All
 static consumers rebuild together; recovery/DOCX wire formats are unchanged.
 The host adds core-only block-selection contracts and a serial native Ctrl+A/
 physical-drag regression without private document fixtures.
+
+## Contextual spacing qualification (2026-12-09)
+
+Installed find_dependency now consistently requires engine 0.23.0, matching source discovery and the aggregate ABI of writer 0.5.0. This prevents a different-minor engine SDK from satisfying widget discovery accidentally.

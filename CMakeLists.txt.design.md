@@ -172,3 +172,7 @@ Writer 0.4.0 adds the paged-view formatting_marks getter/setter. Its private
 formatting_marks.h is part of the target for build dependency/IDE discovery, not
 an installed/public header. No engine feature or dependency is added. Rebuild
 and reinstall/relink paged-view consumers to use the new API.
+
+## Engine aggregate compatibility (2026-12-09)
+
+Writer 0.5.0 requires engine 0.23.0 in installed mode. The writer API is unchanged; the version bump identifies static binaries rebuilt for the enlarged engine ParagraphLayout/Patch aggregates. Never mix older writer object code with new engine headers.

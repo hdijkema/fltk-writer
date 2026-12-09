@@ -498,3 +498,7 @@ Markers reuse canonical caret/cluster/quarter-turn/cell-clip geometry; trailing
 collapsed spaces receive diagnostic gutter dots without moving logical carets.
 This does not reveal hidden text or format/select paragraph marks as authored
 characters, and does not draw section/page-break banners or unsupported objects.
+
+## Engine 0.23 aggregate compatibility
+
+Writer 0.5.0 requires engine 0.23.0. Its view API is unchanged; rebuilt object code matches the enlarged canonical ParagraphLayout/Patch aggregate. Contextual spacing is engine geometry, not a second widget-side spacing rule. Screen/PDF/carets/selection continue to use retained layout.
