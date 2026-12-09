@@ -183,3 +183,9 @@ The enlarged AnchoredObject carries managed inline note ownership. Require rebui
 matching static packages. The host model suite adds typelior-note-reference-model,
 covering ordinary and mixed/table selection, Unicode tailoring, history, immutable
 readers and conditional v28 recovery. No runtime library/download/widget is added.
+
+## Note policy/appearance increment (2026-12-09)
+
+Installed discovery now requires turjan-docengine 0.29, matching writer 0.11 and
+DocumentState.notes. Component forwarding and target aliases remain unchanged.
+A stale installed SDK must fail discovery instead of mixing static ABI versions.

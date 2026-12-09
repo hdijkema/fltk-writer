@@ -213,3 +213,9 @@ The enlarged AnchoredObject carries managed inline note ownership. Require rebui
 matching static packages. The host model suite adds typelior-note-reference-model,
 covering ordinary and mixed/table selection, Unicode tailoring, history, immutable
 readers and conditional v28 recovery. No runtime library/download/widget is added.
+
+## Note policy/appearance increment (2026-12-09)
+
+Writer 0.11 requires SDK 0.29 for the enlarged DocumentState/NoteSettings ABI.
+Core/optional target ownership is unchanged; notes.h remains engine-owned.
+Source and installed discovery use the same minimum without new downloads.
