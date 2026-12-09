@@ -148,3 +148,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 - [ADR-100: semantic hyperlink spans and host-owned navigation](100-semantic-hyperlink-spans.md).
 
 - [101: Single-level numbering before chapter hierarchy](101-single-level-numbering.md)
+
+- [102: Explicit optional ligatures through reused shaping](102-optional-ligature-policy.md).

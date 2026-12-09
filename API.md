@@ -515,3 +515,10 @@ uses canonical list-aware Enter and Backspace; generated labels share the normal
 page paint/PDF pipeline and are not source text or additional caret positions.
 No list state or numbering algorithm is owned by the widget. Host buttons/menus
 should issue canonical list commands and choose paragraph indentation.
+
+## Ligature aggregate compatibility (0.8)
+
+Writer 0.8 requires engine 0.26 aggregates. Ligature policy remains canonical engine
+formatting and HarfBuzz geometry; the view owns no alternate font-feature state.
+Rebuild static applications and installed consumers. Native caret/selection and
+screen/PDF continue to consume the same retained source-to-glyph layout.

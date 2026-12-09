@@ -282,3 +282,10 @@ counter semantics; PlacedRun identifies generated label ink. Existing renderer,
 line invalidation, layout session and native TextEditor are reused. The adapter adds
 no list-specific renderer or application menu dependency. See ADR 101 and Typelior's
 single ROADMAP/QUALITY for qualified scope and remaining chapter-numbering gates.
+
+## SDK 0.26 / writer 0.8
+
+Rebuild against the enlarged CharacterStyle/Patch/State and RunProperties
+aggregates. Optional ligatures are resolved/shaped by Turjan, never reimplemented
+in the view. Typelior qualifies all masks, font fallback, native editing and
+installed viewport regressions. ADR 102 records the reuse decision.
