@@ -522,3 +522,12 @@ Writer 0.8 requires engine 0.26 aggregates. Ligature policy remains canonical en
 formatting and HarfBuzz geometry; the view owns no alternate font-feature state.
 Rebuild static applications and installed consumers. Native caret/selection and
 screen/PDF continue to consume the same retained source-to-glyph layout.
+
+## Endnote ownership prerequisite (2026-12-09)
+
+SDK 0.27 / writer 0.9 distinguish endnote ownership while reusing existing note
+stories, anchor maps and atomic history. Typelior recovery v27 preserves the new
+roles. Numbering, inline reference geometry, note navigation/editing UI and DOCX
+mapping are still separate gates. The renderer and strict DOCX path continue to
+report/reject unimplemented note content; no invisible note is called supported.
+The preceding ligature preview remains an independently qualified delivery.

@@ -150,3 +150,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 - [101: Single-level numbering before chapter hierarchy](101-single-level-numbering.md)
 
 - [102: Explicit optional ligatures through reused shaping](102-optional-ligature-policy.md).
+
+- [103: Reuse canonical endnote ownership before file/render admission](103-distinct-endnote-ownership.md).

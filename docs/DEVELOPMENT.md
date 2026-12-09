@@ -289,3 +289,12 @@ Rebuild against the enlarged CharacterStyle/Patch/State and RunProperties
 aggregates. Optional ligatures are resolved/shaped by Turjan, never reimplemented
 in the view. Typelior qualifies all masks, font fallback, native editing and
 installed viewport regressions. ADR 102 records the reuse decision.
+
+## Endnote ownership prerequisite (2026-12-09)
+
+SDK 0.27 / writer 0.9 distinguish endnote ownership while reusing existing note
+stories, anchor maps and atomic history. Typelior recovery v27 preserves the new
+roles. Numbering, inline reference geometry, note navigation/editing UI and DOCX
+mapping are still separate gates. The renderer and strict DOCX path continue to
+report/reject unimplemented note content; no invisible note is called supported.
+The preceding ligature preview remains an independently qualified delivery.
