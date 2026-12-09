@@ -176,3 +176,12 @@ and reinstall/relink paged-view consumers to use the new API.
 ## Engine aggregate compatibility (2026-12-09)
 
 Writer 0.5.0 requires engine 0.23.0 in installed mode. The writer API is unchanged; the version bump identifies static binaries rebuilt for the enlarged engine ParagraphLayout/Patch aggregates. Never mix older writer object code with new engine headers.
+
+## Engine 0.24 static rebuild (2026-12-09)
+
+Writer 0.6 requires engine 0.24 public Paragraph layout. Native context/activation APIs add no dependency; source and installed targets are rebuilt together.
+
+
+## Hyperlink ABI baseline (2026-12-09)
+
+Installed consumers require engine 0.24 and rebuilt writer 0.6 where used. Source mode uses matching sibling targets. New model/input executables qualify semantic link ranges and native host callback routing. No dependency download or application database enters these consumers.

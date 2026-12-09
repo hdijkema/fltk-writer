@@ -11,7 +11,7 @@ Turjan++. [Typelior](../typelior/README.md) supplies the word processor, chrome,
 shared windows and automatic SQLite recovery.
 
 ```cmake
-find_package(fltk-writer 0.5.0 CONFIG REQUIRED COMPONENTS paged-view)
+find_package(fltk-writer 0.6.0 CONFIG REQUIRED COMPONENTS paged-view)
 target_link_libraries(my_application PRIVATE fltk-writer::paged-view)
 ```
 

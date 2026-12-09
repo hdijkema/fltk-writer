@@ -7,6 +7,11 @@
 #include <functional>
 
 namespace fltk_writer {
+struct ContentContext {
+    Snapshot state;
+    turjan::Position at;
+    int x,y; // Window-local logical coordinates; snapshot owns all queried data.
+};
 struct TableContext {
     Snapshot state;
     ObjectId table;
@@ -79,6 +84,15 @@ public:
     // Host owns the entire context menu, labels and workflows. Empty disables it;
     // replace freely for embedding. Invoked for right-click/Menu/Shift-F10 in cells.
     void table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler);
+    // Replace content menus for embedding. Invoked at current hit geometry before
+    // table fallback; return true when handled. No implicit selection change.
+    // A copied callback runs synchronously on the GUI thread; an empty callback
+    // restores table-only behavior. Do not retain references to callback arguments.
+    void context_menu(std::function<bool(Fl_Paged_Writer_View&,const ContentContext&)> handler);
+    // Ctrl+left click activates a canonical link only through this host callback.
+    // The widget never opens a URI. Plain click selects text; no callback means
+    // ordinary input. The supplied link value is owned for the synchronous call.
+    void hyperlink_activation(std::function<void(Fl_Paged_Writer_View&,const turjan::HyperlinkSpan&)> handler);
     void merge_cells(); // One canonical edit; read-only rejects before mutation.
     void split_cell(std::size_t rows,std::size_t columns); // Exactly one owner.
     // Split before selected/caret row, or join compatible next sibling. One

@@ -329,3 +329,7 @@ source/layout/cache/selection/scroll invariance, zooms, dark workspace, whitespa
 Undo and partial-versus-full repaint. Normal raster output remains identical and
 normal PDF contains no diagnostic symbols. Device/platform and broader control
 character coverage remain explicit limits.
+
+## Hyperlink input routing (2026-12-09)
+
+Canonical hit geometry finds Paragraph hyperlink metadata for hand cursor and Ctrl-click activation. The widget never parses or launches a URI. Generic content context callbacks are copied before invocation and guarded for widget deletion before table fallback. Existing table selection/resize and keyboard-context coordinate projection stay intact; source/layout/export are unchanged by browsing.

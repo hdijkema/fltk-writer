@@ -126,3 +126,7 @@ choose controls, translation, persistence and whether their windows synchronize.
 Supported marks are paragraph ends, consumed LF, spaces, nonbreaking spaces, tabs
 and terminal cell-paragraph ends. This is diagnostic display, not paragraph-mark
 character formatting, hidden-text display, section-break banners or annotations.
+
+## Content context and activation hooks (0.6) (2026-12-09)
+
+context_menu provides snapshot-owned source, canonical hit and window-local coordinates before table fallback. Return true to handle, false to continue; an empty handler disables the generic hook. hyperlink_activation receives a synchronous owned link value on Ctrl+left click, including readonly views. Plain click selects text; no callback means ordinary input. The host owns menus, URL policy and any launch. Callbacks are replaceable and arguments must not be retained by reference.

@@ -121,6 +121,8 @@ struct Fl_Paged_Writer_View::Data {
     bool cell_dragging=false;
     TableSelectionKind cell_drag_kind=TableSelectionKind::cells;
     std::function<void(Fl_Paged_Writer_View&,const TableContext&)> context_menu;
+    std::function<bool(Fl_Paged_Writer_View&,const ContentContext&)> content_context;
+    std::function<void(Fl_Paged_Writer_View&,const turjan::HyperlinkSpan&)> activate_link;
     struct TableDrag {
         std::shared_ptr<const LayoutResult> original;
         ObjectId table;
@@ -278,6 +280,11 @@ std::optional<std::pair<LayoutCell,TableSelectionKind>> Fl_Paged_Writer_View::Da
 // Preserve an existing rectangle when opening a menu within it. A click outside
 // it moves the text caret first; the host receives immutable identity/context.
 void Fl_Paged_Writer_View::Data::context(int x,int y) {
+    if(content_context) if(const auto hit=view.hit_at(x,y)) {
+        auto callback=content_context;const auto state=layout->document;
+        Fl_Widget_Tracker alive(&view);
+        if(callback(view,{state,hit->at,x,y}) || alive.deleted()) return;
+    }
     const auto found=cell_at(x,y); if(!found || !context_menu) return;
     const auto& cell=found->second; const auto grid=editor.table_selection();
     const bool inside=grid && grid->table==cell.table && cell.row>=grid->row && cell.row<grid->row+grid->rows && cell.column>=grid->column && cell.column<grid->column+grid->columns;
@@ -866,6 +873,8 @@ void Fl_Paged_Writer_View::select_cells(ObjectId id,StoryId first,StoryId last,T
 std::optional<TableCellRange> Fl_Paged_Writer_View::table_selection() const { return data_->editor.table_selection(); }
 void Fl_Paged_Writer_View::clear_table_selection() { data_->editor.clear_table_selection(); data_->moved(); }
 void Fl_Paged_Writer_View::table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler) { data_->context_menu=std::move(handler); }
+void Fl_Paged_Writer_View::context_menu(std::function<bool(Fl_Paged_Writer_View&,const ContentContext&)> handler) { data_->content_context=std::move(handler); }
+void Fl_Paged_Writer_View::hyperlink_activation(std::function<void(Fl_Paged_Writer_View&,const turjan::HyperlinkSpan&)> handler) { data_->activate_link=std::move(handler); }
 
 // The engine owns coverage/content/history; the view only enforces input policy.
 void Fl_Paged_Writer_View::merge_cells() {
@@ -1235,7 +1244,10 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
         }
         if(event==FL_ENTER || event==FL_MOVE) {
             const auto resize=data.table_resize_at(Fl::event_x(),Fl::event_y(),false);
-            if(window()) window()->cursor(resize ? resize->kind==TableDrag::row_edge ? FL_CURSOR_NS : resize->kind==TableDrag::table_corner ? FL_CURSOR_NWSE : FL_CURSOR_WE : data.selector_at(Fl::event_x(),Fl::event_y()) ? FL_CURSOR_DEFAULT : FL_CURSOR_INSERT);
+            bool link=false;
+            if(data.activate_link) if(const auto hit=data.view.hit_at(Fl::event_x(),Fl::event_y()))
+                link=hyperlink_at(find_paragraph(*data.layout->document,hit->at.paragraph),hit->at.byte_offset)!=nullptr;
+            if(window()) window()->cursor(resize ? resize->kind==TableDrag::row_edge ? FL_CURSOR_NS : resize->kind==TableDrag::table_corner ? FL_CURSOR_NWSE : FL_CURSOR_WE : data.selector_at(Fl::event_x(),Fl::event_y()) ? FL_CURSOR_DEFAULT : link ? FL_CURSOR_HAND : FL_CURSOR_INSERT);
             return 1;
         }
         if(event==FL_LEAVE) { if(!data.table_drag && window()) window()->cursor(FL_CURSOR_DEFAULT); return 1; }
@@ -1319,6 +1331,10 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             }
         }
         if (event == FL_PUSH && Fl::event_button() == FL_LEFT_MOUSE) {
+            if(data.activate_link && Fl::event_state(FL_CTRL)) if(const auto hit=data.view.hit_at(Fl::event_x(),Fl::event_y()))
+                if(const auto* link=hyperlink_at(find_paragraph(*data.layout->document,hit->at.paragraph),hit->at.byte_offset)) {
+                    const auto value=*link;auto callback=data.activate_link;callback(data.view,value);return 1;
+                }
             take_focus();
             Fl::compose_reset(); data.editor.break_group(); data.goal_x.reset();
             if(const auto selector=data.selector_at(Fl::event_x(),Fl::event_y())) {

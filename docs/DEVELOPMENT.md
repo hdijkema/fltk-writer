@@ -269,3 +269,7 @@ line-breaking algorithm. Source/installed host qualification is in Typelior QUAL
 ## Contextual spacing qualification (2026-12-09)
 
 Writer 0.5.0 is a rebuild for engine 0.23 public paragraph aggregates. Source and exported dependency discovery consistently require 0.23.0. No new view API or widget-side spacing algorithm is introduced; contextual layout remains engine-owned.
+
+## Reusable content hooks
+
+The paged view resolves hyperlink hit/cursor/activation through retained canonical geometry. Generic content context precedes table callbacks, with copied callback and widget lifetime tracking. This supports a host such as Anathrion without importing Typelior menus or URI launch policy. Writer 0.6/engine 0.24 are rebuilt together.

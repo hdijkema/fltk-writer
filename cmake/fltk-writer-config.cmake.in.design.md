@@ -151,3 +151,7 @@ physical-drag regression without private document fixtures.
 ## Contextual spacing qualification (2026-12-09)
 
 Installed find_dependency now consistently requires engine 0.23.0, matching source discovery and the aggregate ABI of writer 0.5.0. This prevents a different-minor engine SDK from satisfying widget discovery accidentally.
+
+## Installed hyperlink ABI (2026-12-09)
+
+Exported dependency discovery requires engine 0.24.0, matching source discovery and writer 0.6 static object code. Older paragraph aggregates must not satisfy this package.

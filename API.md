@@ -502,3 +502,7 @@ characters, and does not draw section/page-break banners or unsupported objects.
 ## Engine 0.23 aggregate compatibility
 
 Writer 0.5.0 requires engine 0.23.0. Its view API is unchanged; rebuilt object code matches the enlarged canonical ParagraphLayout/Patch aggregate. Contextual spacing is engine geometry, not a second widget-side spacing rule. Screen/PDF/carets/selection continue to use retained layout.
+
+## Content menus and hyperlink activation (0.6)
+
+context_menu(handler) receives ContentContext snapshot, canonical Position and window-local coordinates before table fallback. Return true to handle; false preserves existing table behavior. Empty handlers restore normal fallback. hyperlink_activation(handler) receives a synchronous owned link value on Ctrl+click; plain click selects, readonly links can activate. No widget URI launch or source mutation occurs. Callbacks run on the GUI owner thread and may be replaced/cleared; argument references must not escape. Engine 0.24 and all static consumers must match.
