@@ -238,3 +238,8 @@ Writer 0.14 requires SDK 0.32 for enlarged AnchoredObject/NoteMarker values and 
 ## Header/image integration
 
 Writer 0.15 requires SDK 0.33 for header/image line geometry. No new widget, host persistence or runtime GUI dependency is introduced.
+
+
+## Editable memo stories (qualified Windows profile)
+
+Writer 0.16 requires engine SDK 0.34 for first/default headers, page-relative text stories, typed fields and mathematical line rules. FLTK dependencies and widget/application ownership are unchanged.

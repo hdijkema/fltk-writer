@@ -208,3 +208,6 @@ Installed discovery requires SDK 0.32, matching writer 0.14 static values. Compo
 ## Header/image integration
 
 Installed consumers require SDK 0.33 so they cannot compile header/image-aware adapters against older struct layouts.
+
+
+Writer 0.16 exports an explicit SDK 0.34 dependency, matching its public/retained geometry ABI. Source and installed consumers must resolve the same SDK minor profile; package discovery must not retain the older 0.33 requirement.

@@ -355,3 +355,8 @@ existing scope. Image geometry/pixel ownership participates in tile invalidation
 No separate FLTK image/header widget or persistence authority is introduced. See
 [ADR 109](adr/109-owned-headers-inline-images.md) and the paged_view design. Typelior
 owns native two-window and actual host/ribbon integration qualification.
+
+
+## First-page frames and typed source atoms (writer 0.16)
+
+Owned text-box stories use the same local input/formatting/range model as notes and headers. Physical hit tests choose a containing frame before neighboring main text; keyboard navigation and Select All stay inside the frame. Generated formula rules participate in retained-ink invalidation. The host still owns menus, file paths and recovery. See [ADR 110](adr/110-editable-memo-stories-and-fields.md).

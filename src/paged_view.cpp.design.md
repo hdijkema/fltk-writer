@@ -347,3 +347,8 @@ No host-specific note buffer, painter or persisted counter is introduced.
 ## Header/image integration
 
 Header stories participate in story-local navigation/Select All and cross-story pointer-selection guards. Image geometry/pixel ownership participates in same_ink so tile reuse cannot hide a resized/replaced picture. Existing caret occurrence hints retain the selected physical page; repeating headers keep one source identity.
+
+
+## Editable memo stories (qualified Windows profile)
+
+Frame stories use isolated source selection/navigation like header/note stories. Retained mathematical rule geometry participates in same_ink invalidation alongside runs/images, preventing semantic formula edits from retaining stale overbars.
