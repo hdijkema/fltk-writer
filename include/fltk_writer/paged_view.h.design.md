@@ -130,3 +130,7 @@ character formatting, hidden-text display, section-break banners or annotations.
 ## Content context and activation hooks (0.6) (2026-12-09)
 
 context_menu provides snapshot-owned source, canonical hit and window-local coordinates before table fallback. Return true to handle, false to continue; an empty handler disables the generic hook. hyperlink_activation receives a synchronous owned link value on Ctrl+left click, including readonly views. Plain click selects text; no callback means ordinary input. The host owns menus, URL policy and any launch. Callbacks are replaceable and arguments must not be retained by reference.
+
+## Managed endnote profile (2026-12-10)
+
+Selection accepts current body/cell/note editing boundaries. Owned note contexts share existing input/view APIs; source ranges still stay in one story. No new widget, buffer or persisted counter exists.

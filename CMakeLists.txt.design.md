@@ -219,3 +219,7 @@ readers and conditional v28 recovery. No runtime library/download/widget is adde
 Writer 0.11 requires SDK 0.29 for the enlarged DocumentState/NoteSettings ABI.
 Core/optional target ownership is unchanged; notes.h remains engine-owned.
 Source and installed discovery use the same minimum without new downloads.
+
+## Managed endnote profile (2026-12-10)
+
+Writer 0.12 requires SDK 0.30 for the bounded endnote geometry and independent text contexts. Source and installed consumers retain the same existing targets and dependencies.

@@ -556,3 +556,16 @@ restarts. The host persists nondefault policy via conditional v29 and translates
 new DOCX diagnostic groups. Actual note paint/pagination, native note contexts,
 body-marker/separator mapping and rich clipboard remain explicit roadmap gates.
 No runtime dependency or new widget is introduced. See ADR 105 and QUALITY.
+
+## Owned note-story input (writer 0.12 / SDK 0.30)
+
+The paged view uses canonical endnote glyph/story geometry from the shared layout.
+Existing select/select_paragraph, editor, hit_at and context_menu APIs expose actual
+note positions. Ctrl+A/Ctrl+Home/End and vertical motion stay local to the active
+note. Body Ctrl+A keeps whole-body mixed table behavior. Drag/Shift-click cannot
+manufacture a range between different notes or between body and note stories.
+
+Independent views share immutable layout/history but retain their own live selection.
+Deleting the owned reference closes its story and restores/collapses those ranges
+through existing Undo maps. Native insertion/return-to-reference controls and actual
+DOCX note parts remain future host workflows. Footnote rendering remains unsupported.

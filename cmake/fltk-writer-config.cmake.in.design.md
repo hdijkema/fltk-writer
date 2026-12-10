@@ -189,3 +189,7 @@ readers and conditional v28 recovery. No runtime library/download/widget is adde
 Installed discovery now requires turjan-docengine 0.29, matching writer 0.11 and
 DocumentState.notes. Component forwarding and target aliases remain unchanged.
 A stale installed SDK must fail discovery instead of mixing static ABI versions.
+
+## Managed endnote profile (2026-12-10)
+
+Package discovery forwards the existing requested components to SDK 0.30, matching writer 0.12 endnote behavior. No new target/dependency or public wrapper is introduced.

@@ -156,3 +156,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 - [104: Source-addressable note references through UTF-8 editing](104-source-addressable-note-references.md).
 
 - [105: Note policy, derived numbering and reference appearance](105-note-numbering-and-reference-appearance.md).
+
+- [106: shared endnote geometry](106-shared-endnote-geometry.md) ? accepted; reuse canonical paragraph flow and source atoms.

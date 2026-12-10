@@ -323,3 +323,12 @@ restarts. The host persists nondefault policy via conditional v29 and translates
 new DOCX diagnostic groups. Actual note paint/pagination, native note contexts,
 body-marker/separator mapping and rich clipboard remain explicit roadmap gates.
 No runtime dependency or new widget is introduced. See ADR 105 and QUALITY.
+
+## Endnote input/profile (2026-12-10)
+
+Writer 0.12 requires SDK 0.30. The paged view consumes ordinary retained endnote lines,
+reuses existing raster tiles/caret/selection overlays and scopes navigation to the
+active canonical note story. Real cell kinds alone select cell context clipping.
+There is no new widget, note buffer or numbering owner. See ADR 106, the installed
+two-window native probe and host QUALITY for actual qualification and remaining
+DOCX/footnote/navigation-control gates.

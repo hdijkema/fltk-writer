@@ -333,3 +333,12 @@ character coverage remain explicit limits.
 ## Hyperlink input routing (2026-12-09)
 
 Canonical hit geometry finds Paragraph hyperlink metadata for hand cursor and Ctrl-click activation. The widget never parses or launches a URI. Generic content context callbacks are copied before invocation and guarded for widget deletion before table fallback. Existing table selection/resize and keyboard-context coordinate projection stay intact; source/layout/export are unchanged by browsing.
+
+## Independent note-story interaction (2026-12-10)
+
+Note hits use canonical retained line/story positions and the normal TextEditor.
+Ctrl+A and Ctrl+Home/End stay inside an active note; body Ctrl+A retains whole-body
+mixed table behavior. Vertical navigation stays inside the same note, while body/
+cell navigation excludes note lines. Shift-click across a note boundary starts a
+new local selection; dragging across that boundary leaves the local range intact.
+No host-specific note buffer, painter or persisted counter is introduced.
