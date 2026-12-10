@@ -228,3 +228,8 @@ Writer 0.12 requires SDK 0.30 for the bounded endnote geometry and independent t
 
 Writer 0.13 requires SDK 0.31 for footer reservation/continuation. The same existing
 targets and input implementation serve footnotes and endnotes; no dependency is added.
+
+
+## DOCX note parts and authored markers (2026-12-10, SDK 0.32)
+
+Writer 0.14 requires SDK 0.32 for enlarged AnchoredObject/NoteMarker values and canonical navigation. Existing targets and input implementation are reused; no new dependency.

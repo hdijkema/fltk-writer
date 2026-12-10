@@ -198,3 +198,8 @@ Package discovery forwards the existing requested components to SDK 0.30, matchi
 
 Installed discovery requires SDK 0.31, matching writer 0.13 footer behavior. Component
 forwarding and exported targets remain unchanged; stale SDK discovery must fail.
+
+
+## DOCX note parts and authored markers (2026-12-10, SDK 0.32)
+
+Installed discovery requires SDK 0.32, matching writer 0.14 static values. Component forwarding/exported targets remain unchanged.

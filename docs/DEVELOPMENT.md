@@ -341,3 +341,8 @@ kinds; no second widget, painter, buffer or numbering owner is added. The serial
 installed two-window input fixture now runs both modes. Actual note-part DOCX
 mapping, insertion/return controls and rich clipboard remain open. See ADR 107
 and Typelior's single ROADMAP/QUALITY for qualified scope and remaining limits.
+
+
+## Managed DOCX notes (2026-12-10, SDK 0.32)
+
+Writer 0.14 requires SDK 0.32 for enlarged note-marker values. The same paged-view select/reveal/input consumes canonical note_navigation_target. DOCX remains headless engine work; Typelior owns navigation menus and v30 recovery. Custom rules/marks, full linked styles, rich clipboard and insertion UI remain open. See ADR 108 and host QUALITY.

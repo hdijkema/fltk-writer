@@ -159,3 +159,4 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 
 - [106: shared endnote geometry](106-shared-endnote-geometry.md) — accepted; reuse canonical paragraph flow and source atoms.
 - [107: shared footnote allocation](107-shared-footnote-allocation.md) — accepted; reserve footers over shared canonical text and glyphs.
+- [108: owned DOCX note parts](108-owned-docx-note-parts.md) — accepted; reuse stories, source atoms and the existing OPC converter.

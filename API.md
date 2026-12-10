@@ -578,3 +578,12 @@ Local selection, typing, Undo and replaceable context callbacks retain real note
 positions in independent views. No new widget, input mode or host painter is needed.
 Actual DOCX note parts, authored marker/separator fidelity and insertion/return UI
 remain separate gates. See ADR 107 and host QUALITY for bounded table/page limits.
+
+## DOCX note component (writer 0.14 / SDK 0.32)
+
+Managed note parts now roundtrip through the existing headless DOCX API. Enlarged
+AnchoredObject retains explicit NoteMarker appearance; rebuild matching static
+consumers. Canonical note_navigation_target supplies outbound/return positions for
+ordinary select/reveal; Typelior exposes localized context actions. Custom rules/
+marks, note tables, linked character-style identity, rich clipboard and insertion
+UI remain separate gates. See ADR 108 and host QUALITY for qualified scope.
