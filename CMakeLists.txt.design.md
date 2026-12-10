@@ -223,3 +223,8 @@ Source and installed discovery use the same minimum without new downloads.
 ## Managed endnote profile (2026-12-10)
 
 Writer 0.12 requires SDK 0.30 for the bounded endnote geometry and independent text contexts. Source and installed consumers retain the same existing targets and dependencies.
+
+## Managed footnote profile (2026-12-10)
+
+Writer 0.13 requires SDK 0.31 for footer reservation/continuation. The same existing
+targets and input implementation serve footnotes and endnotes; no dependency is added.

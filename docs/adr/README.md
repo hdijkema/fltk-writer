@@ -157,4 +157,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 
 - [105: Note policy, derived numbering and reference appearance](105-note-numbering-and-reference-appearance.md).
 
-- [106: shared endnote geometry](106-shared-endnote-geometry.md) ? accepted; reuse canonical paragraph flow and source atoms.
+- [106: shared endnote geometry](106-shared-endnote-geometry.md) — accepted; reuse canonical paragraph flow and source atoms.
+- [107: shared footnote allocation](107-shared-footnote-allocation.md) — accepted; reserve footers over shared canonical text and glyphs.

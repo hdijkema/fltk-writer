@@ -193,3 +193,8 @@ A stale installed SDK must fail discovery instead of mixing static ABI versions.
 ## Managed endnote profile (2026-12-10)
 
 Package discovery forwards the existing requested components to SDK 0.30, matching writer 0.12 endnote behavior. No new target/dependency or public wrapper is introduced.
+
+## Managed footnote profile (2026-12-10)
+
+Installed discovery requires SDK 0.31, matching writer 0.13 footer behavior. Component
+forwarding and exported targets remain unchanged; stale SDK discovery must fail.

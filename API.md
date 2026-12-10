@@ -569,3 +569,12 @@ Independent views share immutable layout/history but retain their own live selec
 Deleting the owned reference closes its story and restores/collapses those ranges
 through existing Undo maps. Native insertion/return-to-reference controls and actual
 DOCX note parts remain future host workflows. Footnote rendering remains unsupported.
+
+## Footnote geometry/input (writer 0.13 / SDK 0.31)
+
+Footnote rendering now shares the same retained view/input APIs. The engine reserves
+page-bottom/beneath-text footers and continues original note lines in source order.
+Local selection, typing, Undo and replaceable context callbacks retain real note
+positions in independent views. No new widget, input mode or host painter is needed.
+Actual DOCX note parts, authored marker/separator fidelity and insertion/return UI
+remain separate gates. See ADR 107 and host QUALITY for bounded table/page limits.

@@ -332,3 +332,12 @@ active canonical note story. Real cell kinds alone select cell context clipping.
 There is no new widget, note buffer or numbering owner. See ADR 106, the installed
 two-window native probe and host QUALITY for actual qualification and remaining
 DOCX/footnote/navigation-control gates.
+
+## Footnote input/profile (2026-12-10)
+
+Writer 0.13 requires SDK 0.31 for page-bottom/beneath-text footnote allocation and
+ordered continuations. The same paged-view input/overlay code serves both note
+kinds; no second widget, painter, buffer or numbering owner is added. The serial
+installed two-window input fixture now runs both modes. Actual note-part DOCX
+mapping, insertion/return controls and rich clipboard remain open. See ADR 107
+and Typelior's single ROADMAP/QUALITY for qualified scope and remaining limits.
