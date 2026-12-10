@@ -346,3 +346,12 @@ and Typelior's single ROADMAP/QUALITY for qualified scope and remaining limits.
 ## Managed DOCX notes (2026-12-10, SDK 0.32)
 
 Writer 0.14 requires SDK 0.32 for enlarged note-marker values. The same paged-view select/reveal/input consumes canonical note_navigation_target. DOCX remains headless engine work; Typelior owns navigation menus and v30 recovery. Custom rules/marks, full linked styles, rich clipboard and insertion UI remain open. See ADR 108 and host QUALITY.
+
+
+Writer 0.15 / SDK 0.33 repeats independently owned default-header source and paints
+owned inline image atoms using canonical LineBox geometry. Header keyboard and
+pointer selection remain local to the header; body/cell/note navigation keeps its
+existing scope. Image geometry/pixel ownership participates in tile invalidation.
+No separate FLTK image/header widget or persistence authority is introduced. See
+[ADR 109](adr/109-owned-headers-inline-images.md) and the paged_view design. Typelior
+owns native two-window and actual host/ribbon integration qualification.

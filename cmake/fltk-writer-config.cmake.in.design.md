@@ -203,3 +203,8 @@ forwarding and exported targets remain unchanged; stale SDK discovery must fail.
 ## DOCX note parts and authored markers (2026-12-10, SDK 0.32)
 
 Installed discovery requires SDK 0.32, matching writer 0.14 static values. Component forwarding/exported targets remain unchanged.
+
+
+## Header/image integration
+
+Installed consumers require SDK 0.33 so they cannot compile header/image-aware adapters against older struct layouts.

@@ -233,3 +233,8 @@ targets and input implementation serve footnotes and endnotes; no dependency is 
 ## DOCX note parts and authored markers (2026-12-10, SDK 0.32)
 
 Writer 0.14 requires SDK 0.32 for enlarged AnchoredObject/NoteMarker values and canonical navigation. Existing targets and input implementation are reused; no new dependency.
+
+
+## Header/image integration
+
+Writer 0.15 requires SDK 0.33 for header/image line geometry. No new widget, host persistence or runtime GUI dependency is introduced.

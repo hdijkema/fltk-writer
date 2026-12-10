@@ -342,3 +342,8 @@ mixed table behavior. Vertical navigation stays inside the same note, while body
 cell navigation excludes note lines. Shift-click across a note boundary starts a
 new local selection; dragging across that boundary leaves the local range intact.
 No host-specific note buffer, painter or persisted counter is introduced.
+
+
+## Header/image integration
+
+Header stories participate in story-local navigation/Select All and cross-story pointer-selection guards. Image geometry/pixel ownership participates in same_ink so tile reuse cannot hide a resized/replaced picture. Existing caret occurrence hints retain the selected physical page; repeating headers keep one source identity.

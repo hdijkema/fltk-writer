@@ -68,7 +68,7 @@ struct Overlay {
 // Compare paint inputs, not paragraph IDs/byte positions: editing an earlier line
 // can change logical offsets without changing the pixels of a later line.
 bool same_ink(const LineBox& a, const LineBox& b) {
-    if (a.rotation != b.rotation || a.horizontal_clip != b.horizontal_clip || a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.vertical_clip != b.vertical_clip || a.runs.size() != b.runs.size()) return false;
+    if (a.rotation != b.rotation || a.horizontal_clip != b.horizontal_clip || a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.vertical_clip != b.vertical_clip || a.runs.size() != b.runs.size() || a.images!=b.images) return false;
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
@@ -737,7 +737,7 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
     if (control && (key == FL_Home || key == FL_End)) {
         const auto state = session->document()->snapshot();
         const auto& owner=find_story(*state,paragraph_story(*state,range.last.position.paragraph));
-        const bool note=owner.kind==StoryKind::endnote || owner.kind==StoryKind::footnote;
+        const bool note=owner.kind==StoryKind::endnote || owner.kind==StoryKind::footnote || owner.kind==StoryKind::header;
         const auto& blocks = find_story(*state, note ? owner.id : body_story).blocks;
         const auto selected = key == FL_Home
             ? std::find_if(blocks.begin(), blocks.end(), [](const auto& block) { return block.kind == BlockKind::paragraph; })->id
@@ -766,8 +766,8 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
                     const auto visible=visible_vertical_bounds(next); if(visible.bottom<=visible.top) continue;
                     const auto active_kind=find_story(*layout->document,line.story).kind;
                     const auto next_kind=find_story(*layout->document,next.story).kind;
-                    const bool active_note=active_kind==StoryKind::endnote || active_kind==StoryKind::footnote;
-                    const bool next_note=next_kind==StoryKind::endnote || next_kind==StoryKind::footnote;
+                    const bool active_note=active_kind==StoryKind::endnote || active_kind==StoryKind::footnote || active_kind==StoryKind::header;
+                    const bool next_note=next_kind==StoryKind::endnote || next_kind==StoryKind::footnote || next_kind==StoryKind::header;
                     if((active_note && next.story!=line.story) || (!active_note && next_note)) continue;
                     if (!next_note && next.story != body_story) {
                         const auto cell = std::find_if(geometry.cells.begin(), geometry.cells.end(), [&](const auto& box) { return box.story == next.story; });
@@ -833,7 +833,7 @@ void Fl_Paged_Writer_View::focus_editor() { data_->canvas->take_focus(); }
 void Fl_Paged_Writer_View::select_all() {
     const auto state=data_->session->document()->snapshot();
     const auto kind=find_story(*state,paragraph_story(*state,data_->editor.selection().last.position.paragraph)).kind;
-    if(kind==StoryKind::endnote || kind==StoryKind::footnote) data_->editor.select_all();
+    if(kind==StoryKind::endnote || kind==StoryKind::footnote || kind==StoryKind::header) data_->editor.select_all();
     else data_->editor.select_document();
     data_->goal_x.reset(); data_->moved();
 }
@@ -1373,7 +1373,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
                 auto first=Fl::event_state(FL_SHIFT) ? data.editor.selection().first : data.drag_anchor;
                 const auto& a=find_story(*data.layout->document,paragraph_story(*data.layout->document,first.position.paragraph));
                 const auto& b=find_story(*data.layout->document,paragraph_story(*data.layout->document,hit->at.paragraph));
-                if(a.id!=b.id && (a.kind==StoryKind::endnote || a.kind==StoryKind::footnote || b.kind==StoryKind::endnote || b.kind==StoryKind::footnote)) first=data.drag_anchor;
+                if(a.id!=b.id && (a.kind==StoryKind::endnote || a.kind==StoryKind::footnote || b.kind==StoryKind::endnote || b.kind==StoryKind::footnote || a.kind==StoryKind::header || b.kind==StoryKind::header)) first=data.drag_anchor;
                 data.view.select({first,data.drag_anchor});
                 data.drag_anchor = data.editor.selection().first;
                 data.caret_hint = hit;
@@ -1386,7 +1386,7 @@ int Fl_Paged_Writer_View::Data::Canvas::handle(int event) {
             if (auto hit = data.view.hit_at(Fl::event_x(), Fl::event_y())) {
                 const auto& anchor=find_story(*data.layout->document,paragraph_story(*data.layout->document,data.drag_anchor.position.paragraph));
                 const auto& target=find_story(*data.layout->document,paragraph_story(*data.layout->document,hit->at.paragraph));
-                if(anchor.id!=target.id && (anchor.kind==StoryKind::endnote || anchor.kind==StoryKind::footnote || target.kind==StoryKind::endnote || target.kind==StoryKind::footnote)) return 1;
+                if(anchor.id!=target.id && (anchor.kind==StoryKind::endnote || anchor.kind==StoryKind::footnote || target.kind==StoryKind::endnote || target.kind==StoryKind::footnote || anchor.kind==StoryKind::header || target.kind==StoryKind::header)) return 1;
                 if(anchor.kind==StoryKind::table_cell && target.kind==StoryKind::table_cell && anchor.owner==target.owner && (anchor.id!=target.id || data.cell_dragging)) {
                     data.view.select_cells(anchor.owner,anchor.id,target.id,data.cell_drag_kind); data.cell_dragging=true; return 1;
                 }
