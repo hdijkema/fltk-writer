@@ -365,3 +365,12 @@ Owned text-box stories use the same local input/formatting/range model as notes 
 Writer 0.17 / SDK 0.35 add editable footer roles and retained frame appearance.
 Engine page_stories owns final header/footer/frame geometry; the widget keeps
 selection/navigation local and reuses bounded invalidation. See ADR 111.
+
+
+## Structured report integration (writer 0.18 / SDK 0.36)
+
+Rebuild installed consumers for section-local header/control/index model values and
+final retained page labels. Existing source-story selection/navigation and generated
+ink invalidation consume stabilized geometry; no parallel widget or field rendering
+model is added. Typelior owns the local control value dialog/context command. See
+ADR 112 for module boundaries, local binding normalization and qualification limits.

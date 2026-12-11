@@ -248,3 +248,8 @@ Writer 0.16 requires engine SDK 0.34 for first/default headers, page-relative te
 ## Book page stories (Windows profile qualified)
 
 Writer 0.17 consumes the SDK 0.35 story/geometry ABI. Optional core/view/paged-view packaging boundaries remain unchanged.
+
+
+## Structured-report compatibility (implementation in qualification)
+
+Writer 0.18 requires rebuilt SDK 0.36 for typed local controls, section headers, contents ranges and retained page labels. Native ownership and optional dependency separation remain unchanged.

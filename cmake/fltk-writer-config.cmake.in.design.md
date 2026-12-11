@@ -216,3 +216,8 @@ Writer 0.16 exports an explicit SDK 0.34 dependency, matching its public/retaine
 ## Book page stories (Windows profile qualified)
 
 Installed paged-view consumers discover SDK 0.35 so footer roles and retained frame rectangles match the compiled widget ABI.
+
+
+## Structured-report compatibility (implementation in qualification)
+
+Discover the required SDK 0.36 model/geometry ABI for installed consumers; no implicit dependency download or GUI engine coupling is introduced.
