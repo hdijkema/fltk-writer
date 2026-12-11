@@ -374,3 +374,11 @@ final retained page labels. Existing source-story selection/navigation and gener
 ink invalidation consume stabilized geometry; no parallel widget or field rendering
 model is added. Typelior owns the local control value dialog/context command. See
 ADR 112 for module boundaries, local binding normalization and qualification limits.
+
+## Text-column input (writer 0.19 / SDK 0.37)
+
+Body lines retain physical text-column identities from the engine. Multi-column
+Up/Down follows retained reading order, carrying preferred x relative to the column
+origin. Single-column/table/rotated/secondary-story navigation retains its physical
+path. No canonical story split, alternate renderer or widget-specific reflow is
+introduced. See ADR 113 for bounded layout/balancing and qualification limits.

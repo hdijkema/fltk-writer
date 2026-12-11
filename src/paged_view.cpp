@@ -758,6 +758,27 @@ void Fl_Paged_Writer_View::Data::navigate(int key, bool extend, bool control) {
             goal_x.reset();
         } else {
             if (!goal_x) goal_x = line_point(line,line.carets[hit->stop].x,line.top).x;
+            // Text columns follow body reading order across their bottom/top
+            // boundary. Translate the preferred x to the next physical column.
+            if(layout->document->page.columns.count>1 && line.story==body_story) {
+                std::optional<std::pair<std::size_t,std::size_t>> next_line;
+                const auto current=std::pair{hit->page,hit->line};
+                for(std::size_t page=0;page<layout->pages.size();++page) for(std::size_t n=0;n<layout->pages[page].lines.size();++n) {
+                    const auto& candidate=layout->pages[page].lines[n];
+                    if(candidate.story!=body_story || candidate.height<=0) continue;
+                    const auto position=std::pair{page,n};
+                    if(key==FL_Up && position<current) next_line=position;
+                    if(key==FL_Down && position>current && !next_line) next_line=position;
+                }
+                if(!next_line) return;
+                const auto& next=layout->pages[next_line->first].lines[next_line->second];
+                const auto& setup=layout->document->page;const auto& columns=setup.columns;
+                const auto width=(double(setup.width)-setup.margin_left-setup.margin_right-(columns.count-1)*double(columns.gap))/columns.count;
+                *goal_x+=(int(next.text_column)-int(line.text_column))*(width+columns.gap);
+                hit=hit_test(*layout,next_line->first,*goal_x,next.top+next.height/2);
+                at=hit->at;editor.select({extend ? range.first : Anchor{at},{at}});
+                moved();caret_hint=hit;update_overlays();return;
+            }
             // Follow physical vertical position and the preferred column, rather
             // than row-major storage (which would jump sideways between cells).
             const double stride = layout->document->page.height + gap / scale();

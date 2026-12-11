@@ -253,3 +253,7 @@ Writer 0.17 consumes the SDK 0.35 story/geometry ABI. Optional core/view/paged-v
 ## Structured-report compatibility (implementation in qualification)
 
 Writer 0.18 requires rebuilt SDK 0.36 for typed local controls, section headers, contents ranges and retained page labels. Native ownership and optional dependency separation remain unchanged.
+
+## Equal-width column delivery
+
+SDK 0.37 / writer 0.19 require rebuilt consumers for authored column metadata and retained input geometry. Column conversion/layout modules remain in the headless engine; independent synthetic model/native/OPC tests remain in Typelior. Normal configuration adds no downloads or dependencies.

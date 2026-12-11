@@ -357,3 +357,7 @@ Frame stories use isolated source selection/navigation like header/note stories.
 ## Book page stories (Windows profile qualified)
 
 Footer stories participate in local Home/End/vertical/Select All and cross-story pointer guards. Changes to frame rectangles invalidate only their old/new page-local bounds; no complete-document redraw is introduced. Rotated image ink bounds come from the engine.
+
+## Equal-width text columns (SDK 0.37 / writer 0.19)
+
+Multi-column body Up/Down follows retained reading order and translates the preferred x across column origins. Ordinary table/rotated/secondary-story physical navigation keeps its prior path. Source geometry and stable paragraph offsets remain engine-owned.
