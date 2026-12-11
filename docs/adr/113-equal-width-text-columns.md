@@ -50,3 +50,15 @@ No Word PDF accompanies the current private input, so actual native PDF inspecti
 and exact save/reopen geometry cannot establish Word raster/balancing equivalence.
 Unequal widths, manual column breaks, changing section columns and rich-object/note/
 field interaction remain explicit later profiles. Results belong in shared QUALITY.
+
+## Reference correction (SDK 0.37.1 / writer 0.19.1)
+
+The supplied Word PDF disproved automatic balancing at an ordinary document end.
+Use full-height left-to-right fill by default; only the declared continuous-tail
+profile activates bounded balancing. Retain that tail's standard section metadata
+through DOCX/recovery. Rule height follows occupied flow and the default stroke is
+three-quarter point. Pointer/keyboard and canonical model ownership stay unchanged.
+The original no-PDF qualification is historical; current reference measurements,
+remaining font-metric differences and save/input evidence are in QUALITY.
+The behavior distinction is also described in Microsoft's Word support discussion:
+https://learn.microsoft.com/en-us/answers/questions/5298306/word-document-with-columns-auto-aligns-last-page-v
