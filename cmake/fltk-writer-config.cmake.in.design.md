@@ -211,3 +211,8 @@ Installed consumers require SDK 0.33 so they cannot compile header/image-aware a
 
 
 Writer 0.16 exports an explicit SDK 0.34 dependency, matching its public/retained geometry ABI. Source and installed consumers must resolve the same SDK minor profile; package discovery must not retain the older 0.33 requirement.
+
+
+## Book page stories (Windows profile qualified)
+
+Installed paged-view consumers discover SDK 0.35 so footer roles and retained frame rectangles match the compiled widget ABI.

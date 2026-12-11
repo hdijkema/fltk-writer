@@ -360,3 +360,8 @@ owns native two-window and actual host/ribbon integration qualification.
 ## First-page frames and typed source atoms (writer 0.16)
 
 Owned text-box stories use the same local input/formatting/range model as notes and headers. Physical hit tests choose a containing frame before neighboring main text; keyboard navigation and Select All stay inside the frame. Generated formula rules participate in retained-ink invalidation. The host still owns menus, file paths and recovery. See [ADR 110](adr/110-editable-memo-stories-and-fields.md).
+
+
+Writer 0.17 / SDK 0.35 add editable footer roles and retained frame appearance.
+Engine page_stories owns final header/footer/frame geometry; the widget keeps
+selection/navigation local and reuses bounded invalidation. See ADR 111.

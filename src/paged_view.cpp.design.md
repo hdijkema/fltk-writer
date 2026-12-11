@@ -352,3 +352,8 @@ Header stories participate in story-local navigation/Select All and cross-story 
 ## Editable memo stories (qualified Windows profile)
 
 Frame stories use isolated source selection/navigation like header/note stories. Retained mathematical rule geometry participates in same_ink invalidation alongside runs/images, preventing semantic formula edits from retaining stale overbars.
+
+
+## Book page stories (Windows profile qualified)
+
+Footer stories participate in local Home/End/vertical/Select All and cross-story pointer guards. Changes to frame rectangles invalidate only their old/new page-local bounds; no complete-document redraw is introduced. Rotated image ink bounds come from the engine.
