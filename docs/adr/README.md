@@ -162,3 +162,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 - [108: owned DOCX note parts](108-owned-docx-note-parts.md) — accepted; reuse stories, source atoms and the existing OPC converter.
 
 - [114: Structured scientific formulas and offline linked pictures](114-scientific-math-and-linked-pictures.md).
+
+- [115: Margin-relative editable sidebars](115-margin-relative-sidebars.md).

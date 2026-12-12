@@ -232,3 +232,8 @@ SDK 0.37.1 / writer 0.19.1 pin the Word-reference column-flow correction; rebuil
 ## Scientific document delivery
 
 Writer 0.20.0 requires SDK 0.38.0 for the extended formula/image/style ABI. No new UI dependency is introduced; all static consumers must rebuild.
+
+
+## Margin-relative sidebar increment
+
+The installed writer resolves SDK 0.39.0 so old static consumers cannot accidentally use the new frame model with earlier public headers.
