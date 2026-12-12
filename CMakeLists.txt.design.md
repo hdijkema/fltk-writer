@@ -269,3 +269,8 @@ Writer 0.20.0 requires SDK 0.38.0 for the extended formula/image/style ABI. No n
 ## Margin-relative sidebar increment
 
 Writer 0.21.0 requires SDK 0.39.0 and a consistent rebuild of the new frame/policy model. The widget continues consuming retained engine geometry; no application-specific sidebar widget is added.
+
+
+## SDK 0.40 / writer 0.22
+
+Matching static rebuilds are required for new paragraph fill/spacing and derived publication/measurement data. Engine core owns document_index; layout owns paragraph_cache. Host CTest adds independent repeated-image/paragraph fixtures, cold-versus-cached phase measurement and serial owned native event-to-flush checks. Installed consumers require the same SDK generation; normal configuration adds no downloads.

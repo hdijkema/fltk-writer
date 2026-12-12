@@ -164,3 +164,4 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 - [114: Structured scientific formulas and offline linked pictures](114-scientific-math-and-linked-pictures.md).
 
 - [115: Margin-relative editable sidebars](115-margin-relative-sidebars.md).
+- [116: Shared resources and bounded paragraph measurements](116-large-document-measurement-reuse.md).

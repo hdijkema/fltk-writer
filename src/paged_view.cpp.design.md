@@ -361,3 +361,8 @@ Footer stories participate in local Home/End/vertical/Select All and cross-story
 ## Equal-width text columns (SDK 0.37 / writer 0.19)
 
 Multi-column body Up/Down follows retained reading order and translates the preferred x across column origins. Ordinary table/rotated/secondary-story physical navigation keeps its prior path. Source geometry and stable paragraph offsets remain engine-owned.
+
+
+## Large-document increment (SDK 0.40)
+
+Paint equality includes paragraph fill color/band so fill-only changes invalidate retained tiles. Measured ink bounds include the full band; input and cache placement still consume canonical line coordinates.
