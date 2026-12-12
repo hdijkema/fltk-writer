@@ -382,3 +382,6 @@ Up/Down follows retained reading order, carrying preferred x relative to the col
 origin. Single-column/table/rotated/secondary-story navigation retains its physical
 path. No canonical story split, alternate renderer or widget-specific reflow is
 introduced. See ADR 113 for bounded layout/balancing and qualification limits.
+
+
+Scientific documents reuse typed engine MathNode boxes and offline linked-image geometry. docx_fonts owns standard font-alternative metadata, the host FontCatalog owns actual OS choice, and conditional checkpoint v36 retains it. No widget-specific formula/XML logic is added. See writer ADR 114 and the consolidated ROADMAP/QUALITY for scope and measured acceptance.
