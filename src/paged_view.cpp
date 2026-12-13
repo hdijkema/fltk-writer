@@ -225,7 +225,10 @@ struct Fl_Paged_Writer_View::Data {
             if(t.dirty) {
                 // Repair only the changed physical strip, retaining its exact
                 // page-aligned sampling phase and the original RGB allocation.
-                const auto r=*t.dirty;
+                // Keep the original horizontal sampling transform for LCD ink.
+                // Diagnostic marks can damage only a fringe of a neighboring
+                // line; restore the entire touched tile in that display mode.
+                const PixelRectangle r{0,show_marks ? 0 : t.dirty->y,t.raster.width,show_marks ? t.raster.height : t.dirty->height};
                 const auto palette=selected ? selection_palette : RasterPalette{};
                 auto patch=renderer.rasterize(*layout,page,(x+(phase_x+r.x)/device)/scale(),
                     (y+(phase_y+r.y)/device)/scale(),r.width,r.height,scale()*device,palette);

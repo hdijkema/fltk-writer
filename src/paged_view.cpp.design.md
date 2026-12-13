@@ -388,3 +388,19 @@ mutable detachment. Replacing one page line therefore shares the other lines'
 shaped glyph payloads instead of deep-copying them. This is derived layout state;
 canonical UTF-8, source offsets and serialized formats are unchanged. Static
 consumers must rebuild for the SDK 0.41 ABI. Existing vector borrow rules apply.
+
+## Fractional-DPI LCD repair qualification (2026-12-13)
+
+Dirty repair retains the original tile's horizontal raster origin by restoring
+full-width horizontal strips. Moving the horizontal origin for a narrow patch can
+change LCD fringe pixels at fractional display scales even though geometry is
+unchanged. With diagnostic formatting marks visible, a tiny mark-only invalidation
+may intersect just a neighbor glyph's fringe; restore the entire touched tile in
+that mode. Other tiles, the retained RGB allocation, sampling phase, selection
+palette and local screen damage are preserved. Normal typing still uses strips.
+
+Installed native repaint and formatting-mark Undo compare every physical pixel
+with freshly rasterized output at the active display scale. This correction was
+qualified at 125 percent; existing 75/100/150 percent logical-zoom, selection,
+rotated and shared-view controls remain required. No engine glyph/layout/PDF
+coordinates or antialias policy changed.

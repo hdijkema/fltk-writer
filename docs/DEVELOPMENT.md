@@ -415,3 +415,12 @@ linear. Const iteration/indexing preserves source order, identities and ownershi
 The registry is random access, not contiguous. Foreign admission still isolates
 pre-existing mutable aliases. The adjacent paragraph_registry.h design documents
 these public borrow/failure contracts. Checkpoint v38 and DOCX fields are unchanged.
+
+## Cell-split qualification: LCD tile repair (2026-12-13)
+
+The host's structural-latency regression campaign also checks retained paint at
+fractional display scale. Dirty normal tiles repair full-width horizontal strips
+to preserve their horizontal Cairo sampling origin. Formatting-mark diagnostics
+restore each touched tile completely because a shallow marker-only region may
+overlap a neighbor glyph's fringe. See paged_view.cpp.design.md. Cache size, local
+window damage, source/geometry and normal screen/PDF antialias policy are unchanged.
