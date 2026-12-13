@@ -74,5 +74,5 @@ payload version changes. Underline/color/other font effects remain separate work
   subset selection). Reuse is based on actual source/probes, not just API names.
 
 See [host behavior](../../../typelior/docs/FONTS.md),
-[engine API](../../../../turjan-docengine/API.md#missing-face-synthesis-sdk-032) and
+[engine API](../../../turjan-docengine/API.md#missing-face-synthesis-sdk-032) and
 [independent proof](../../../typelior/tests/fonts/verify.py.design.md).

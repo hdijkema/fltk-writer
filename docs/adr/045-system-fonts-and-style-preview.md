@@ -97,4 +97,4 @@ warnings remain.
 
 Implementation also follows installed Windows SDK dwrite_3.h contracts for face5
 coordinates/resource ranges. See [host fonts](../../../typelior/docs/FONTS.md) and
-[engine API](../../../../turjan-docengine/API.md) for executable ownership contracts.
+[engine API](../../../turjan-docengine/API.md) for executable ownership contracts.

@@ -32,7 +32,7 @@ shadow/outline/relief/hidden/caps, rich color dialogs, named character styles an
 Word precedence/accessibility/shortcuts remain open. No inert advanced effects are
 presented. Anathrion menu/marker hooks remain a separate future contract.
 
-See [engine](../../../../turjan-docengine/docs/CHARACTER-APPEARANCE.md),
+See [engine](../../../turjan-docengine/docs/CHARACTER-APPEARANCE.md),
 [style limits](../../../typelior/docs/STYLE-CAPABILITIES.md) and
 [progress](../../../typelior/docs/ROADMAP.md#stage4-phase-41-progress---initial-editor-and-typelior-application).
 

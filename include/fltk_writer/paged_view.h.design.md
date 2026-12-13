@@ -74,7 +74,7 @@ set_table_column_widths(table,widths) exposes the canonical physical command to
 hosts (numeric dialogs, scripts and reset). Read-only rejects, text selection stays
 registered and no implicit scroll follows. Internal separator dragging is native
 canvas behavior, with guide-only feedback, release-only commit and cancellation.
-See ../../../../turjan-docengine/docs/TABLE-WIDTHS.md for ownership/model constraints.
+See ../../../turjan-docengine/docs/TABLE-WIDTHS.md for ownership/model constraints.
 
 ## Structural tables, 0.1.3 (2026-12-04)
 

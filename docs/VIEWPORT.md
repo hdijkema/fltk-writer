@@ -117,4 +117,4 @@ view compares old/new cell boxes and damages their changed border rectangles as
 well as glyph ink, preserving unrelated tiles. Vertical movement follows physical
 y and preferred x across pages, excluding other columns; cross-story Shift/drag
 selection is refused. See [ADR-035](adr/035-editable-tables.md) and the engine's
-[explicit profile](../../../turjan-docengine/docs/LAYOUT.md).
+[explicit profile](../../turjan-docengine/docs/LAYOUT.md).

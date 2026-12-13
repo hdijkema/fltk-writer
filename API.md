@@ -144,7 +144,7 @@ share ordinary atomic undo and snapshots; equal values do not commit.
 Character and layout groups each record a StyleOrigin plus a display style name.
 This is group-level provenance only: named styles are copied values, not dynamic
 links. Sparse selected-character spans store full resolved family/size/B/I values;
-see [current engine API](../../turjan-docengine/API.md#character-formatting-sdk-02).
+see [current engine API](../turjan-docengine/API.md#character-formatting-sdk-02).
 Cascading inheritance, per-property origins, authored language and style-sheet
 mutation remain future work. Optional bidi/shaping/layout APIs are described below. This small implemented
 contract must not be mistaken for complete Word style semantics.
@@ -305,7 +305,7 @@ hosts choose dimension UI and handle invalid contexts. Tab/Shift+Tab navigate
 row-major inside cells; Ctrl+A selects the current cell text. Cross-cell text
 selection is not yet supported. Engine LayoutPage::cells supplies the rectangles
 used for text hit-testing, clipping and grid paint. Changed grids join existing
-glyph/overlay tile damage. [Exact profile](../../turjan-docengine/docs/LAYOUT.md).
+glyph/overlay tile damage. [Exact profile](../turjan-docengine/docs/LAYOUT.md).
 
 The paged view also exposes insert_table_row(after) and
 insert_table_column(after). They require an editable cell context, delegate canonical
@@ -347,13 +347,13 @@ See [ADR-056](docs/adr/056-screen-font-sampling.md).
 
 ## Book character geometry
 
-The adapter consumes Turjan 0.6 character scale/tracking/raise/kerning through canonical snapshots and LayoutSession. Existing full CharacterStyle paint comparisons include the new fields; no independent widget reflow is introduced. See [engine contract](../../turjan-docengine/docs/BOOK-TYPOGRAPHY.md).
+The adapter consumes Turjan 0.6 character scale/tracking/raise/kerning through canonical snapshots and LayoutSession. Existing full CharacterStyle paint comparisons include the new fields; no independent widget reflow is introduced. See [engine contract](../turjan-docengine/docs/BOOK-TYPOGRAPHY.md).
 
 ## Canonical paragraph line spacing
 
 Turjan SDK 0.7 owns authored line heights and exact clipping. The viewport consumes
 that geometry, including clipping-only cache invalidation; it does not calculate
-another line layout. See [engine contract](../../turjan-docengine/docs/PARAGRAPH-FORMATTING.md).
+another line layout. See [engine contract](../turjan-docengine/docs/PARAGRAPH-FORMATTING.md).
 
 ## Table band commands, 0.1.1
 

@@ -44,5 +44,5 @@ Primary implementation references: [HarfBuzz features](https://harfbuzz.github.i
 [OOXML kerning](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.kern).
 OOXML informs authored dimensions; it does not prove equivalent Word layout.
 
-See [engine contract](../../../../turjan-docengine/docs/BOOK-TYPOGRAPHY.md) and
+See [engine contract](../../../turjan-docengine/docs/BOOK-TYPOGRAPHY.md) and
 [host evidence](../../../typelior/docs/QUALITY.md).

@@ -30,7 +30,7 @@ used by source builds.
 Synthetic engine/host/native/PDF tests qualify the stated initial policy. Full
 Word parity, DOCX mappings, accessibility, large-book incremental layout, row
 splitting and remaining paragraph controls are separate gates. See the
-[engine policy](../../../../turjan-docengine/docs/PARAGRAPH-PAGINATION.md) and
+[engine policy](../../../turjan-docengine/docs/PARAGRAPH-PAGINATION.md) and
 [delivery plan](../../../typelior/docs/ROADMAP.md#formatting-formatting-dialogs-delivery-plan).
 
 ## Word reference evidence (2026-12-03)

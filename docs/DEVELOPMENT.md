@@ -1,6 +1,6 @@
 # Widget development and package boundary
 
-fltk-writer now owns native views only. [Turjan++](../../../turjan-docengine/README.md)
+fltk-writer now owns native views only. [Turjan++](../../turjan-docengine/README.md)
 owns the standalone engine; [Typelior](../../typelior/README.md) owns the app and
 integration/reference tests. Source/data behavior remains at the current roadmap
 profile; moving repositories does not complete open input/format qualifications.
@@ -8,7 +8,7 @@ profile; moving repositories does not complete open input/format qualifications.
 ## Source checkout mode
 
 CMake >= 3.24, C++20 and FLTK >= 1.4.5 are required. The default engine checkout
-is ../../turjan-docengine (outside FLTK). Override FLTK_WRITER_ENGINE_SOURCE when
+is ../turjan-docengine (a sibling repository inside FLTK). Override FLTK_WRITER_ENGINE_SOURCE when
 needed. Ordinary configuration performs no downloads.
 
 ```bat
@@ -443,3 +443,13 @@ Single corner release below the gesture threshold requests host modeless UI afte
 LibreOffice inputs from Word-authoritative behavior and failing compatibility
 targets. Future Lua/Scheme bindings expose existing native objects outside writer;
 DOCM/VBA preservation and migration remain in the single Typelior roadmap.
+
+
+## Complete reusable editor boundary
+The current native canvas is reusable; property dialogs, styles panels and some
+selection-aware controllers still reside in Typelior. This is tracked as an
+ownership correction, not the intended final embedding contract. See Typelior's
+[13 December audit](../../typelior/docs/ARCHITECTURE.md#ownership-audit-2026-12-13)
+and the single shared roadmap. An optional writer editor-UI target should reuse
+the generic FLTK libraries without forcing ribbon/dock/application recovery onto
+canvas-only consumers. No new UI API is delivered by this audit.

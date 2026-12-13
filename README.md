@@ -1,7 +1,7 @@
 # fltk-writer
 
 Reusable native FLTK document editor widgets over the independent
-**[Turjan++ document engine](../../turjan-docengine/README.md)**.
+**[Turjan++ document engine](../turjan-docengine/README.md)**.
 
 This repository owns the diagnostic Fl_Writer_View and paginated
 Fl_Paged_Writer_View: native input/composition/clipboard, focus/caret/selection,
@@ -33,7 +33,7 @@ views consume exact immutable engine geometry.
 - [Build development](docs/DEVELOPMENT.md)
 - [Module map](docs/MODULES.md)
 
-Source mode finds ../../turjan-docengine; override FLTK_WRITER_ENGINE_SOURCE or
+Source mode finds ../turjan-docengine; override FLTK_WRITER_ENGINE_SOURCE or
 use FLTK_WRITER_USE_INSTALLED_ENGINE=ON. Independently provision SDKs; normal
 configuration downloads nothing. Installed widgets discover the separate engine.
 

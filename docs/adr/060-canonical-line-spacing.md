@@ -24,6 +24,6 @@ height, pagination and clipping-only native cache invalidation/Undo. The initial
 policy is not Word metric parity. Widow/keep rules and other paragraph capabilities
 remain independently open in the roadmap.
 
-See [engine contract](../../../../turjan-docengine/docs/PARAGRAPH-FORMATTING.md),
+See [engine contract](../../../turjan-docengine/docs/PARAGRAPH-FORMATTING.md),
 [Microsoft's OOXML reference](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.spacingbetweenlines.line)
 and [host architecture](../../../typelior/docs/ARCHITECTURE.md).

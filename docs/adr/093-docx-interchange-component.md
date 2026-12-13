@@ -51,8 +51,8 @@ compatibility score, XSD validation, pagination/pixel equivalence, a security pr
 or Linux/macOS evidence. Open/Save As, coverage UI and floating-object mapping are
 later host and engine work; see the [floating plan](../../../typelior/docs/ROADMAP.md#floating-floating-units-shared-foundation-and-delivery-plan).
 
-See the engine's [DOCX profile](../../../../turjan-docengine/docs/DOCX-PROFILE.md) and
-[dependency provenance](../../../../turjan-docengine/third_party/README.md).
+See the engine's [DOCX profile](../../../turjan-docengine/docs/DOCX-PROFILE.md) and
+[dependency provenance](../../../turjan-docengine/third_party/README.md).
 
 ## Update 2026-12-07: opening into a live document and the information policy
 

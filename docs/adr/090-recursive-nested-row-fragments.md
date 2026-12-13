@@ -30,4 +30,4 @@ physical DPI/sustained OS-window/performance gates remain open.
 
 See [host plan](../../../typelior/docs/ROADMAP.md#tables-table-editing-plan),
 [qualification](../../../typelior/docs/QUALITY.md) and
-[engine contract](../../../../turjan-docengine/docs/TABLE-ROW-CONTINUATIONS.md).
+[engine contract](../../../turjan-docengine/docs/TABLE-ROW-CONTINUATIONS.md).
