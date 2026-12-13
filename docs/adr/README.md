@@ -165,3 +165,7 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 
 - [115: Margin-relative editable sidebars](115-margin-relative-sidebars.md).
 - [116: Shared resources and bounded paragraph measurements](116-large-document-measurement-reuse.md).
+
+
+[ADR 117: Immediate canonical text and local layout publication](117-immediate-visible-typing.md):
+COW registers, fixed text commands, existing paginator checkpoints and retained tile strips.

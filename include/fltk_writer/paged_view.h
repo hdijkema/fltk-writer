@@ -25,7 +25,7 @@ struct PageRectangle { double x, y, width, height; }; // Absolute FLTK logical p
 // pre: All widget operations on the FLTK/Document owner thread. Parent owns the
 //      widget; it shares its session/document. Editing is enabled by default.
 // result: Native page editing, tracked selection, keyboard/compose/clipboard and zoom.
-// internals: Poll shared background layout; cache only visible 256-pixel tiles
+// internals: Publish local layout immediately; cache bounded page-aligned tiles
 //            within 16 MiB per view. Retain the last picture while pending, then
 //            damage changed glyph ink/overlays only; interaction needs current layout.
 //            Inherited selection_color() supplies the themed selection background;

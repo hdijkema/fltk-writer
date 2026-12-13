@@ -366,3 +366,25 @@ Multi-column body Up/Down follows retained reading order and translates the pref
 ## Large-document increment (SDK 0.40)
 
 Paint equality includes paragraph fill color/band so fill-only changes invalidate retained tiles. Measured ink bounds include the full band; input and cache placement still consume canonical line coordinates.
+
+## Immediate typing increment (SDK 0.41)
+
+Unchanged page payload identities skip deep paint comparison. Caret lookup first checks the known physical page. Owned document observers refresh directly on the owner thread so shared views receive a local publication without the 30-ms polling delay. Selection normalization repositions its existing live range without registering a new one during notification; the connection expires with the view. The initiating view also refreshes after its edit returns.
+
+
+## Immediate input refinement (SDK 0.41)
+
+Changed canonical ink marks physical subrectangles in retained RGB tiles instead of evicting whole tiles. On next paint, Cairo renders only the union of dirty strips at the identical page/device sampling phase; rows are copied into the existing allocation and the native image cache is invalidated. Both selection palettes follow the same path. Zoom/DPI/palette changes retain their full-cache rules; offscreen damage remains lazy.
+
+
+Changed pages completely outside the canvas retire their retained tiles directly.
+They do not measure old/new glyph outlines or schedule visible damage. Geometry
+publication and scrollbar/caret updates remain current; a later scroll rasterizes
+the changed page afresh. A two-logical-pixel border fringe protects exposure edges.
+
+
+LineBox run, caret and cluster vectors also use immutable shared values with
+mutable detachment. Replacing one page line therefore shares the other lines'
+shaped glyph payloads instead of deep-copying them. This is derived layout state;
+canonical UTF-8, source offsets and serialized formats are unchanged. Static
+consumers must rebuild for the SDK 0.41 ABI. Existing vector borrow rules apply.

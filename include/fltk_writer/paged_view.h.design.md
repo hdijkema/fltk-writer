@@ -134,3 +134,9 @@ context_menu provides snapshot-owned source, canonical hit and window-local coor
 ## Managed endnote profile (2026-12-10)
 
 Selection accepts current body/cell/note editing boundaries. Owned note contexts share existing input/view APIs; source ranges still stay in one story. No new widget, buffer or persisted counter exists.
+
+
+The view now consumes immediate bounded local publications as well as worker
+results. Tile extent is a private rendering choice, not a public API guarantee.
+Damage clips bound sampling/traversal; monitor density and canonical positions
+remain authoritative. See the implementation design and ADR 117 for qualification.

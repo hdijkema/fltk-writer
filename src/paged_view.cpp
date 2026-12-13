@@ -70,6 +70,7 @@ struct Overlay {
 bool same_ink(const LineBox& a, const LineBox& b) {
     if(a.background!=b.background || a.background_band!=b.background_band) return false;
     if (a.rotation != b.rotation || a.horizontal_clip != b.horizontal_clip || a.top != b.top || a.height != b.height || a.baseline != b.baseline || a.clip_to_line != b.clip_to_line || a.vertical_clip != b.vertical_clip || a.runs.size() != b.runs.size() || a.images!=b.images || a.rules!=b.rules) return false;
+    if(a.runs.shares_storage(b.runs)) return true;
     for (std::size_t i = 0; i < a.runs.size(); ++i) {
         const auto& x = a.runs[i];
         const auto& y = b.runs[i];
@@ -102,6 +103,7 @@ struct Fl_Paged_Writer_View::Data {
         std::unique_ptr<Fl_RGB_Image> image;
         bool selected;
         double phase_x, phase_y;
+        std::optional<PixelRectangle> dirty; // Physical pixels within this retained raster.
     };
     Fl_Paged_Writer_View& view;
     std::shared_ptr<LayoutSession> session;
@@ -151,6 +153,7 @@ struct Fl_Paged_Writer_View::Data {
     std::string failure;
     std::string layout_failure;
     std::string pending_label = "Laying out document...";
+    Connection connection; // Disconnect before other Data members are destroyed.
 
     // Register transient selection before creating children; FLTK alone owns them.
     Data(Fl_Paged_Writer_View& owner, std::shared_ptr<LayoutSession> input)
@@ -173,7 +176,7 @@ struct Fl_Paged_Writer_View::Data {
     double content_height() const { return layout ? 2 * border + layout->pages.size() * (page_height() + gap) - gap : 0; }
     bool current() const { return layout && layout->document == session->document()->snapshot(); }
     void clear_cache() { tiles.clear(); bytes = 0; }
-    std::optional<Hit> caret() const;
+    std::optional<Hit> caret();
     void ensure_caret();
     void moved();
     void navigate(int key, bool extend, bool control);
@@ -218,6 +221,19 @@ struct Fl_Paged_Writer_View::Data {
                 t->phase_x == phase_x && t->phase_y == phase_y;
         });
         if (found != tiles.end()) {
+            auto& t=**found;
+            if(t.dirty) {
+                // Repair only the changed physical strip, retaining its exact
+                // page-aligned sampling phase and the original RGB allocation.
+                const auto r=*t.dirty;
+                const auto palette=selected ? selection_palette : RasterPalette{};
+                auto patch=renderer.rasterize(*layout,page,(x+(phase_x+r.x)/device)/scale(),
+                    (y+(phase_y+r.y)/device)/scale(),r.width,r.height,scale()*device,palette);
+                for(int row=0;row<r.height;++row)
+                    std::copy_n(patch.rgb.data()+std::size_t(row)*r.width*3,std::size_t(r.width)*3,
+                        t.raster.rgb.data()+(std::size_t(row+r.y)*t.raster.width+r.x)*3);
+                t.image->uncache();t.dirty.reset();
+            }
             tiles.splice(tiles.begin(), tiles, found);
             return **tiles.begin();
         }
@@ -539,7 +555,7 @@ void Fl_Paged_Writer_View::Data::update_overlays() {
     overlays = std::move(next);
 }
 
-// Evict both palette variants intersecting changed canonical ink/grid geometry.
+// Mark physical strips in both retained palette variants for exact repair.
 // Offscreen invalidations update the cache without scheduling screen paint.
 void Fl_Paged_Writer_View::Data::invalidate(std::size_t page, const InkRectangle& ink) {
     // Two logical pixels also cover device antialias rounding at supported DPI.
@@ -547,12 +563,18 @@ void Fl_Paged_Writer_View::Data::invalidate(std::size_t page, const InkRectangle
     const int top = static_cast<int>(std::floor(ink.y * scale())) - 2;
     const int right = static_cast<int>(std::ceil((ink.x + ink.width) * scale())) + 2;
     const int bottom = static_cast<int>(std::ceil((ink.y + ink.height) * scale())) + 2;
-    for (auto tile = tiles.begin(); tile != tiles.end();) {
-        const auto& t = **tile;
-        if (t.page == page && t.x < right && t.x + t.width > left && t.y < bottom && t.y + t.height > top) {
-            bytes -= t.raster.rgb.size();
-            tile = tiles.erase(tile);
-        } else ++tile;
+    for(auto& value:tiles) {
+        auto& t=*value;
+        if(t.page!=page || t.x>=right || t.x+t.width<=left || t.y>=bottom || t.y+t.height<=top) continue;
+        int x=std::clamp(int(std::floor((left-t.x)*device-t.phase_x)),0,t.raster.width);
+        int y=std::clamp(int(std::floor((top-t.y)*device-t.phase_y)),0,t.raster.height);
+        int end_x=std::clamp(int(std::ceil((right-t.x)*device-t.phase_x)),0,t.raster.width);
+        int end_y=std::clamp(int(std::ceil((bottom-t.y)*device-t.phase_y)),0,t.raster.height);
+        if(t.dirty) {
+            x=std::min(x,t.dirty->x);y=std::min(y,t.dirty->y);
+            end_x=std::max(end_x,t.dirty->x+t.dirty->width);end_y=std::max(end_y,t.dirty->y+t.dirty->height);
+        }
+        if(end_x>x && end_y>y) t.dirty=PixelRectangle{x,y,end_x-x,end_y-y};
     }
     const auto rect = page_rectangle(page);
     damage({static_cast<int>(std::round(rect.x)) + left, static_cast<int>(std::round(rect.y)) + top,
@@ -576,6 +598,20 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
     }
     const auto common = std::min(previous->pages.size(), layout->pages.size());
     for (std::size_t page = 0; page < common; ++page) {
+        const auto& a=previous->pages[page];const auto& b=layout->pages[page];
+        if(a.lines.shares_storage(b.lines) && a.cells.shares_storage(b.cells) && a.rows.shares_storage(b.rows) &&
+           a.frames.shares_storage(b.frames) && a.borders.shares_storage(b.borders)) continue;
+        const auto rect=page_rectangle(page);
+        if(rect.x+rect.width<canvas->x()-2 || rect.x>canvas->x()+canvas->w()+2 ||
+           rect.y+rect.height<canvas->y()-2 || rect.y>canvas->y()+canvas->h()+2) {
+            // No visible paint depends on this changed page. Retire retained
+            // tiles without measuring every old/new glyph outline offscreen.
+            for(auto tile=tiles.begin();tile!=tiles.end();) {
+                if((*tile)->page==page) {bytes-=(*tile)->raster.rgb.size();tile=tiles.erase(tile);}
+                else ++tile;
+            }
+            continue;
+        }
         const auto& old_cells = previous->pages[page].cells;
         const auto& new_cells = layout->pages[page].cells;
         for (std::size_t cell = 0; cell < std::max(old_cells.size(), new_cells.size()); ++cell) {
@@ -642,7 +678,7 @@ void Fl_Paged_Writer_View::Data::replace_layout(std::shared_ptr<const LayoutResu
 }
 
 // Preserve bidi/wrap ambiguity from a click while it still belongs to this result.
-std::optional<Hit> Fl_Paged_Writer_View::Data::caret() const {
+std::optional<Hit> Fl_Paged_Writer_View::Data::caret() {
     if (!current()) return {};
     const auto at = editor.selection().last.position;
     if (caret_hint && caret_hint->page < layout->pages.size()) {
@@ -653,6 +689,14 @@ std::optional<Hit> Fl_Paged_Writer_View::Data::caret() const {
                 line.carets[caret_hint->stop].byte_offset == at.byte_offset) return caret_hint;
         }
     }
+    // Typing normally stays on the known physical page. A changed caret/source
+    // may fall back to the full search, then retains its new page for next time.
+    if(caret_page && *caret_page<layout->pages.size()) {
+        const auto& lines=layout->pages[*caret_page].lines;
+        for(std::size_t line=0;line<lines.size();++line) if(lines[line].paragraph==at.paragraph)
+            for(std::size_t stop=0;stop<lines[line].carets.size();++stop) if(lines[line].carets[stop].byte_offset==at.byte_offset)
+                return Hit{at,*caret_page,line,stop};
+    }
     std::optional<Hit> closest; std::size_t distance=std::numeric_limits<std::size_t>::max();
     for (std::size_t page = 0; page < layout->pages.size(); ++page)
         for (std::size_t line = 0; line < layout->pages[page].lines.size(); ++line) {
@@ -662,12 +706,13 @@ std::optional<Hit> Fl_Paged_Writer_View::Data::caret() const {
                 if(value.carets[stop].byte_offset==at.byte_offset) {
                     // The usual unique/unchanged occurrence needs no whole-document
                     // scan. Only a moved preferred page needs nearest-copy search.
-                    if(!caret_page || page==*caret_page) return Hit{at,page,line,stop};
+                    if(!caret_page || page==*caret_page) {caret_page=page;return Hit{at,page,line,stop};}
                     const auto delta=page>*caret_page ? page-*caret_page : *caret_page-page;
                     if(!closest || delta<distance) { closest=Hit{at,page,line,stop}; distance=delta; }
                     break;
                 }
         }
+    if(closest) caret_page=closest->page;
     return closest;
 }
 
@@ -689,6 +734,7 @@ void Fl_Paged_Writer_View::Data::ensure_caret() {
     view.scroll_to(nx, ny);
 }
 void Fl_Paged_Writer_View::Data::moved() {
+    view.refresh(); // A synchronous local publication need not wait for polling.
     blink = true; reveal = true;
     if(caret_hint) caret_page=caret_hint->page;
     caret_hint.reset();
@@ -825,6 +871,12 @@ Fl_Paged_Writer_View::Fl_Paged_Writer_View(int x, int y, int width, int height,
     data_ = std::make_unique<Data>(*this, std::move(session));
     end();
     resizable(nullptr);
+    data_->connection=data_->session->document()->observe([](void* context,const Change&) noexcept {
+        auto& data=*static_cast<Data*>(context);
+        try {data.view.refresh();}
+        catch(const std::exception& error) {data.failure=error.what();data.canvas->redraw();}
+        catch(...) {data.canvas->redraw();}
+    },data_.get());
     Fl::add_timeout(.03, tick, this);
 }
 Fl_Paged_Writer_View::~Fl_Paged_Writer_View() { Fl::remove_timeout(tick, this); }

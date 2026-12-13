@@ -390,3 +390,28 @@ Scientific documents reuse typed engine MathNode boxes and offline linked-image 
 Margin sidebars reuse engine frame_layout for physical origins and bounded anchor-page convergence, with docx_drawing_color normalizing package theme appearance. Typelior owns conditional recovery v37 and qualification; the widget consumes retained geometry. See ADR 115 and the consolidated ROADMAP/QUALITY.
 
 SDK 0.40 / writer 0.22 adds publication indexes and private worker paragraph measurement reuse. Typelior owns conditional v38 resource-sharing/paragraph recovery, independent phase/native timing harnesses and the private Word reference campaign. Widget paint equality includes canonical solid paragraph bands. Complete page flow remains; see ADR 116 and the shared ROADMAP/QUALITY for measured scope.
+
+
+## Immediate input integration (0.23 / SDK 0.41)
+
+Rebuild all static consumers: DocumentState and LayoutPage registry containers
+change ABI and LayoutResult gains private derived flow checkpoints. The engine's
+SharedVector public header is installed with the package. Generic input/formatting
+APIs and UTF-8/twip authority remain unchanged. See [ADR 117](adr/117-immediate-visible-typing.md).
+
+The paged view refreshes from an owned committed-document observer on the UI
+thread, retains unchanged page payloads, and repairs only changed physical tile
+strips. Normal worker publication still uses the existing polling path. The host
+qualifies both the isolated two-view widget and the actual application including
+ribbon/status/style dock and isolated automatic recovery. No physical input or
+compositor latency is implied by event-to-flush measurements.
+
+
+## Paragraph reference blocks (SDK 0.41)
+
+Canonical revisions now share ParagraphRegistry blocks of 256 immutable paragraph
+references. Inline writes detach one block; structural insertion/erasure remains
+linear. Const iteration/indexing preserves source order, identities and ownership.
+The registry is random access, not contiguous. Foreign admission still isolates
+pre-existing mutable aliases. The adjacent paragraph_registry.h design documents
+these public borrow/failure contracts. Checkpoint v38 and DOCX fields are unchanged.
