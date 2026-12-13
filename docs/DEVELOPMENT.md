@@ -437,3 +437,9 @@ See table_handles.h.design.md and paged_view.cpp.design.md.
 
 ## Corner action ownership
 Single corner release below the gesture threshold requests host modeless UI after structural selection. Deliberate drag previews and commits a real engine move only after full private preflight. Existing bottom-right resize remains separate. Typelior supplies reusable font/size/palette controls in fltk-utils ModelessPopup; Anathrion can replace or disable both toolbar and context hooks. Engine rejects unsupported floating layouts instead of substituting a text box. See ADR 119 and the consolidated roadmap.
+
+## Word reference and scripting direction
+[ADR 120](adr/120-word-oracle-corpora-and-lua-direction.md) distinguishes pinned
+LibreOffice inputs from Word-authoritative behavior and failing compatibility
+targets. Future Lua/Scheme bindings expose existing native objects outside writer;
+DOCM/VBA preservation and migration remain in the single Typelior roadmap.
