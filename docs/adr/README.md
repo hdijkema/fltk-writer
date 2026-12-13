@@ -169,3 +169,5 @@ See [ADR 090](090-recursive-nested-row-fragments.md) and the host table plan for
 
 [ADR 117: Immediate canonical text and local layout publication](117-immediate-visible-typing.md):
 COW registers, fixed text commands, existing paginator checkpoints and retained tile strips.
+
+- [119: Real floating tables and modeless formatting](119-real-floating-tables-and-modeless-formatting.md).

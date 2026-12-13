@@ -159,3 +159,6 @@ seam indices and supplies immutable cursor artwork. TextEditor/Document remain
 the only source selection/edit authorities. Typelior owns the selection-aware
 design ribbon through existing CSS/ribbon/color components; neither widget
 geometry nor pen choices enter document persistence. See ADR 118.
+
+## Word corner/table movement
+The paged canvas separates corner click from deliberate drag, retaining source-neutral outline state until one preflighted expected-revision move. `table_toolbar` is an optional replaceable host hook, composed before the existing right-click context menu; it introduces no Typelior commands in writer. Lower-corner cell selection preserves text/caret priority. See [ADR 119](adr/119-real-floating-tables-and-modeless-formatting.md) for engine/UI/serialization boundaries and profile limits.

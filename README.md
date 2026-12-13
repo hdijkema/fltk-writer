@@ -100,3 +100,5 @@ The editor's explicitly scoped select_all remains available for cell-only hosts.
 Writer 0.4 adds optional screen-only formatting_marks(true) on the paged view:
 paragraph/LF, space/nonbreaking-space, tab and cell-end diagnostics. The flag is
 view-local and does not change document/history, layout, normal raster/PDF or DOCX.
+
+Writer 0.24 requires SDK 0.42. Corner clicks establish a whole-table selection and request an optional host modeless toolbar through table_toolbar(callback); deliberate drags preflight/commit real body-table movement. The existing opposite square resizes, including fitting floating tables. Lower-corner cell selection does not depend on authored padding. Hosts may replace/disable toolbar and context callbacks independently. See docs/adr/119-real-floating-tables-and-modeless-formatting.md for profile limits and ownership.

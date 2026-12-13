@@ -288,3 +288,5 @@ or normal-build download is introduced.
 Table affordance hit/geometry calculations live in private table_handles.h/.cpp,
 compiled only into paged-view. They add no public header, dependency or download.
 The existing installed public view API is sufficient for the native host tests.
+
+Writer 0.24 requires SDK 0.42 in both source and installed discovery. Rebuild static consumers together. The writer exposes host toolbar callbacks; it does not depend on host commands or fltk-utils.

@@ -140,3 +140,6 @@ The view now consumes immediate bounded local publications as well as worker
 results. Tile extent is a private rendering choice, not a public API guarantee.
 Damage clips bound sampling/traversal; monitor density and canonical positions
 remain authoritative. See the implementation design and ADR 117 for qualification.
+
+## Table toolbar request
+`table_toolbar(callback)` is optional, replaceable host policy. After a corner click releases below the drag threshold, it receives an immutable TableContext with established whole-table selection and window-local logical coordinates. A right-click invokes it immediately before the existing context-menu callback. Deliberate drag/cancellation never opens it. The writer owns gestures/engine commands; embedding apps own modeless toolbar contents and dismissal. An empty hook preserves selection without host UI.

@@ -84,6 +84,10 @@ public:
     // Host owns the entire context menu, labels and workflows. Empty disables it;
     // replace freely for embedding. Invoked for right-click/Menu/Shift-F10 in cells.
     void table_context_menu(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler);
+    // Request a host-owned modeless formatting toolbar after a corner-handle
+    // click, or immediately before its table context menu. Empty disables it.
+    // Selection is established first; no callback follows a move/cancel gesture.
+    void table_toolbar(std::function<void(Fl_Paged_Writer_View&,const TableContext&)> handler);
     // Replace content menus for embedding. Invoked at current hit geometry before
     // table fallback; return true when handled. No implicit selection change.
     // A copied callback runs synchronously on the GUI thread; an empty callback

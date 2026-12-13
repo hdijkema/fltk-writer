@@ -434,3 +434,6 @@ selection remains view-local; plus activation validates a private candidate and
 publishes one revision-checked source edit. Typelior owns ribbon appearance and
 menus, the engine owns shared edges/shading, and the widget owns input/overlays.
 See table_handles.h.design.md and paged_view.cpp.design.md.
+
+## Corner action ownership
+Single corner release below the gesture threshold requests host modeless UI after structural selection. Deliberate drag previews and commits a real engine move only after full private preflight. Existing bottom-right resize remains separate. Typelior supplies reusable font/size/palette controls in fltk-utils ModelessPopup; Anathrion can replace or disable both toolbar and context hooks. Engine rejects unsupported floating layouts instead of substituting a text box. See ADR 119 and the consolidated roadmap.

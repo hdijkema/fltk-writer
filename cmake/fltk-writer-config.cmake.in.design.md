@@ -252,3 +252,5 @@ local paragraph patching and flow checkpoints remain private implementation modu
 The host adds cold-versus-incremental inline-flow qualification and a test-only
 actual-application typing probe with explicit isolated recovery. No new dependency
 or normal-build download is introduced.
+
+Writer 0.24 requires SDK 0.42 in the installed find_dependency as well as the source build, because TableProperties has the new placement value. Older static libraries are ABI incompatible.

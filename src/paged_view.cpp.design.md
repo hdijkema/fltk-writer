@@ -432,3 +432,6 @@ cancels obsolete raw pointer-drag anchors while tracked selections still transfo
 through the engine. Right-clicking a corner/band gutter routes its structural
 scope through the existing replaceable table-context callback. Fragmented table
 ends do not advertise a resize action the existing resize path cannot perform.
+
+## Corner click/move and lower-corner cell selection
+A corner press selects first and records an immutable gesture picture. Motion under four logical pixels is still a click; release requests the host toolbar. Deliberate motion shows only an outline and bounded margin coordinates. Release freezes resolved column widths, privately preflights a real `move_table` candidate and commits once at the expected revision. Escape, source replacement, owner focus loss and read-only state prevent stale publication. Current complete body tables are movable; nested/fragmented tables retain selection. Lower-left (RTL: lower-right) cell corner hit zones do not depend on authored padding; actual text/caret bounds still take precedence. Existing resize square/row/column separator gestures remain separate.
