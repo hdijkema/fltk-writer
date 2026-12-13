@@ -404,3 +404,31 @@ with freshly rasterized output at the active display scale. This correction was
 qualified at 125 percent; existing 75/100/150 percent logical-zoom, selection,
 rotated and shared-view controls remain required. No engine glyph/layout/PDF
 coordinates or antialias policy changed.
+
+## Table affordances and selection (2026-12-13)
+
+Table handles are transient view overlays derived from the current physical page.
+The innermost hovered frame shows a top-left whole-table selection handle and a
+terminal bottom-right resize handle. Existing current-layout resizing remains the
+authority; the top-left control selects, it does not move/reorder the table.
+
+Inner row/column gutters and cell padding select source bands/cells without Ctrl.
+Dragging in a gutter extends the corresponding closed source range, including
+merged owners. The outer gutter is separate: a blue plus/guide inserts a canonical
+row or column at that visible seam. A private checkpoint/preflight precedes one
+expected-revision commit; only success enters the new owner. Read-only, pending
+geometry, repeated/continued/hidden seams and the engine dimension limit cannot
+author an insertion. Hover scans the current page; no text is measured on MOVE.
+
+Hover damage covers only old/new handles and seam guides. Source publication,
+zoom, scrolling and leaving the canvas remove stale controls. Nothing is stored
+in Document, history, normal raster tiles, PDF or DOCX. Installed native table
+controls qualify source scopes, drag, insertion/Undo, nested/RTL ownership and
+logical zoom; full platform/physical-input qualification remains separate.
+
+Text bounds and rounded first-caret positions take precedence over the narrow
+inside-cell selection gutter, including rotated/indented lines. Source publication
+cancels obsolete raw pointer-drag anchors while tracked selections still transform
+through the engine. Right-clicking a corner/band gutter routes its structural
+scope through the existing replaceable table-context callback. Fragmented table
+ends do not advertise a resize action the existing resize path cannot perform.

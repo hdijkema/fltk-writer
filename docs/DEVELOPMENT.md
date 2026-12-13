@@ -424,3 +424,13 @@ to preserve their horizontal Cairo sampling origin. Formatting-mark diagnostics
 restore each touched tile completely because a shallow marker-only region may
 overlap a neighbor glyph's fringe. See paged_view.cpp.design.md. Cache size, local
 window damage, source/geometry and normal screen/PDF antialias policy are unchanged.
+
+## Word-like table affordances (2026-12-13)
+
+The paged canvas composes private table_handles geometry with existing source
+selection and structural commands. Current page rows/cells determine handles and
+seam indices; no hover operation shapes text or changes document state. Pointer
+selection remains view-local; plus activation validates a private candidate and
+publishes one revision-checked source edit. Typelior owns ribbon appearance and
+menus, the engine owns shared edges/shading, and the widget owns input/overlays.
+See table_handles.h.design.md and paged_view.cpp.design.md.

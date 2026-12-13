@@ -149,3 +149,13 @@ Formatting-mark ownership: paged_view.h owns the small view-local display API;
 source/line-based mark geometry; paged_view.cpp paints it as a screen overlay and
 includes it in local damage. Engine model/render/export are not modified by the
 view setting. Typelior owns its ribbon/menu/shortcut and preference.
+
+## Table interaction module (2026-12-13)
+
+[paged_view.cpp](../src/paged_view.cpp.design.md) owns current-page hover/drag,
+selection cursors, handle/guide paint and preflight/commit. Private
+[table_handles](../src/table_handles.h.design.md) derives frames and visible source
+seam indices and supplies immutable cursor artwork. TextEditor/Document remain
+the only source selection/edit authorities. Typelior owns the selection-aware
+design ribbon through existing CSS/ribbon/color components; neither widget
+geometry nor pen choices enter document persistence. See ADR 118.

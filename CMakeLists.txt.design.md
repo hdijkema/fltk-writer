@@ -284,3 +284,7 @@ local paragraph patching and flow checkpoints remain private implementation modu
 The host adds cold-versus-incremental inline-flow qualification and a test-only
 actual-application typing probe with explicit isolated recovery. No new dependency
 or normal-build download is introduced.
+
+Table affordance hit/geometry calculations live in private table_handles.h/.cpp,
+compiled only into paged-view. They add no public header, dependency or download.
+The existing installed public view API is sufficient for the native host tests.
