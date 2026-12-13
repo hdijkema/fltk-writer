@@ -1,6 +1,37 @@
+# Reusable editor extraction (2026-12-13)
+
+Current ownership: [ADR-121](adr/121-reusable-editor-and-environment.md). The complete
+document UI/ribbon belongs here, while generic widgets remain in their libraries
+and application environment services remain replaceable. Migration is incremental.
+The first delivered component is formatting, version 0.24.1, with no GUI dependency:
+
+```cmake
+find_package(fltk-writer 0.24.1 CONFIG REQUIRED COMPONENTS formatting)
+target_link_libraries(my_editor PRIVATE fltk-writer::formatting)
+```
+
+Include fltk_writer/formatting.h and use canonical Document/Snapshot inputs. For
+example, `fltk_writer::ParagraphFormatPatch patch; patch.bold = true;` followed by
+`fltk_writer::apply_format(document, range, patch);` creates one atomic command.
+Use TextEditor for selected-run formatting; these helpers format whole paragraphs.
+Hosts own documents and enforce read-only policy. No files/fonts/runtime are owned.
+
+Configure tests/formatting-consumer independently with installed writer/engine and
+utf8proc prefixes; pass -DCMAKE_DISABLE_FIND_PACKAGE_FLTK=ON to prove the headless
+boundary. Source-build contracts use the same test. Existing chronological SDK and
+feature notes below do not mean every editor dialog/ribbon has already migrated.
+
+## Extraction verification (2026-12-13)
+
+Writer source-build contracts 3/3 and a fresh installed headless formatting consumer
+1/1 pass. Typelior rebuild plus its four formatting/style/model workflows and seven
+native smoke/style-pane/font tests pass (15 selected checks total across hosts).
+No engine behavior, persistence format or IO workflow changed. Detailed evidence:
+[Typelior QUALITY](../../typelior/docs/QUALITY.md#first-reusable-editor-extraction-2026-12-13).
+
 # Widget development and package boundary
 
-fltk-writer now owns native views only. [Turjan++](../../turjan-docengine/README.md)
+fltk-writer owns native views and reusable editor policy/UI. [Turjan++](../../turjan-docengine/README.md)
 owns the standalone engine; [Typelior](../../typelior/README.md) owns the app and
 integration/reference tests. Source/data behavior remains at the current roadmap
 profile; moving repositories does not complete open input/format qualifications.

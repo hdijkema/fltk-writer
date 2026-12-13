@@ -1,3 +1,13 @@
+# Complete reusable editor boundary (2026-12-13)
+
+[ADR-121](docs/adr/121-reusable-editor-and-environment.md) is the current ownership
+decision: writer owns the reusable editor, document dialogs/panels and document
+ribbon, built on the existing generic libraries. Typelior composes the standard
+component and environment adapters. Engine independence and bare-canvas use remain.
+The first delivered extraction is public headless formatting (0.24.1); the full UI,
+file/HTTP hooks and print workflow remain implementation work. The chronological
+architecture below does not mean all those capabilities are already extracted.
+
 # Architecture
 
 Current repository boundary (2026-11-29): canonical engine implementation now lives

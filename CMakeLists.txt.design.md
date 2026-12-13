@@ -1,3 +1,11 @@
+# Reusable formatting component (0.24.1)
+
+Export/install fltk-writer::formatting and its public header independently of native
+view components. It links only turjan::core and is included for COMPONENTS formatting
+without FLTK discovery. Source mode exposes the same target. BUILD_TESTS adds the
+headless formatting consumer even when native tests/views are disabled. The prior
+widget/component history below remains historical; exports now include formatting.
+
 # Native widget build and compatibility
 
 Build only view.cpp/paged_view.cpp, diagnostic example and native contracts.

@@ -1,3 +1,16 @@
+# Current editor ownership (2026-12-13)
+
+The component includes reusable editor policy and will own document dialogs/panels
+and its default ribbon; generic ribbon primitives remain fltk-ribbon. Current
+migration scope is [ADR-121](adr/121-reusable-editor-and-environment.md).
+
+- [formatting.h](../include/fltk_writer/formatting.h): public headless formatting queries/commands; [contract](../include/fltk_writer/formatting.h.design.md).
+- [formatting.cpp](../src/formatting.cpp): single canonical policy implementation; [design](../src/formatting.cpp.design.md).
+- [formatting consumer](../tests/formatting-consumer/main.cpp): independent source/installed second-host contract.
+
+The older module inventory below retains historical milestones, not the current
+ownership of all editor chrome or a second engine implementation.
+
 # Module map
 
 Current repository boundary (2026-11-29): canonical engine implementation now lives

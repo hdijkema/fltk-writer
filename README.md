@@ -1,17 +1,23 @@
 # fltk-writer
 
-Reusable native FLTK document editor widgets over the independent
+Reusable FLTK word-processing component over the independent
 **[Turjan++ document engine](../turjan-docengine/README.md)**.
 
 This repository owns the diagnostic Fl_Writer_View and paginated
 Fl_Paged_Writer_View: native input/composition/clipboard, focus/caret/selection,
 scroll/zoom, screen transforms and visible raster caching. Canonical document
 state, commands/history, shaping/layout and RGB/PDF rendering live once in
-Turjan++. [Typelior](../typelior/README.md) supplies the word processor, chrome,
-shared windows and automatic SQLite recovery.
+Turjan++. The component also owns reusable editor actions and, as they are extracted,
+document dialogs/panels and the document-specific ribbon. Generic ribbon widgets
+remain in fltk-ribbon. [Typelior](../typelior/README.md) composes the standard editor,
+application windows, environment adapters and automatic SQLite recovery.
+
+Writer 0.24.1 adds the independently usable headless `formatting` component.
+See [current ownership and migration](docs/adr/121-reusable-editor-and-environment.md)
+and [API/build usage](docs/DEVELOPMENT.md). Dialog/ribbon/print extraction is pending.
 
 ```cmake
-find_package(fltk-writer 0.14.0 CONFIG REQUIRED COMPONENTS paged-view)
+find_package(fltk-writer 0.24.1 CONFIG REQUIRED COMPONENTS paged-view)
 target_link_libraries(my_application PRIVATE fltk-writer::paged-view)
 ```
 

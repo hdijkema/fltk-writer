@@ -1,3 +1,40 @@
+# Reusable formatting component (0.24.1)
+
+`find_package(fltk-writer 0.24.1 CONFIG REQUIRED COMPONENTS formatting)` exports
+`fltk-writer::formatting`. Include `<fltk_writer/formatting.h>`. This component
+requires only canonical turjan::core; no FLTK/layout, storage or runtime discovery.
+
+```cpp
+fltk_writer::ParagraphFormatPatch patch;
+patch.after = 120; // authored twips
+fltk_writer::apply_format(document, range, patch);
+auto common = fltk_writer::paragraph_format(document.snapshot(), range);
+```
+
+Call commands on the Document owner thread and enforce the host editor's read-only
+policy before calling. Document/Snapshot and ranges are caller-owned; the module
+keeps no editor or environment service. Queries return independent common paragraph
+properties (empty means mixed); absent patch values preserve existing formatting.
+Selected-character commands remain TextEditor operations. Explicit paragraph IDs
+support structural table selections without flattening stories. Each command is
+atomic; canonical validation errors leave the prior snapshot published. Presets
+register/reuse stable-key editable named styles, not copies of UI labels.
+See [header contract](include/fltk_writer/formatting.h.design.md),
+[implementation](src/formatting.cpp.design.md) and
+[second-host consumer](tests/formatting-consumer/main.cpp).
+
+Character-query scope: paragraph_format_for currently aggregates family, size,
+bold/italic and character spacing/kerning/ligatures, plus paragraph layout/style
+properties. Its remaining character effect/color fields are not aggregated here;
+the editor must merge TextEditor::character_format() for selection-aware effects,
+colors and run formatting (as Typelior currently does). Extracting that combined
+selection-aware state/action layer is the next migration step, not part of this
+behavior-preserving move.
+
+Full ribbon/dialog/environment/printing API extraction is still pending under
+[ADR-121](docs/adr/121-reusable-editor-and-environment.md). The APIs below remain
+the existing native widget and engine-compatibility contracts.
+
 # C++ component API - experimental 0.1.9
 
 Current repository boundary (2026-11-29): canonical engine implementation now lives
